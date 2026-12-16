@@ -1,4 +1,4 @@
-const C = 'maeen-v2';
+const C = 'maeen-v4';
 const CORE = ['./', './index.html', './programs.html', './posters.html', './forms.html', './reports.html', './videos.html', './view.html', './report.html',
   './assets/site.css', './assets/site.js', './assets/data.js', './assets/slides.js', './assets/logo.png', './fonts/din-r.woff2', './fonts/din-m.woff2', './fonts/din-b.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))).catch(() => {})); self.skipWaiting(); });

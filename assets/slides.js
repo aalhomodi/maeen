@@ -1,0 +1,1 @@
+const SLIDES = {"skills": 13, "mental-health": 15, "prevention": 12, "takamul": 16, "digital": 10, "fikri": 13, "nazaha": 15, "excellence": 12, "orientation": 12, "behavior": 10, "or-b": 31, "or-g": 31, "or-i": 31, "or-p": 23};
