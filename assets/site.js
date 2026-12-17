@@ -2,6 +2,7 @@ const $ = id => document.getElementById(id);
 try { $('hdate').textContent = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date()); } catch (e) {}
 const bg = document.querySelector('.burger'), mn = $('mnav');
 bg.addEventListener('click', () => { const o = mn.classList.toggle('open'); bg.setAttribute('aria-expanded', o); });
+mn.addEventListener('click', e => { if (e.target.closest('a')) { mn.classList.remove('open'); bg.setAttribute('aria-expanded', false); const m = document.querySelector('.more'); m && m.classList.remove('open'); } });
 const mo = document.querySelector('.more');
 if (mo) { const mb = mo.querySelector('.mbtn'); mb.addEventListener('click', e => { e.stopPropagation(); const o = mo.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
   document.addEventListener('click', e => { if (!mo.contains(e.target)) { mo.classList.remove('open'); mb.setAttribute('aria-expanded', false); } });
@@ -195,3 +196,49 @@ if (document.getElementById('msgs')) {
   ch.onclick = e => { const b = e.target.closest('button'); if (b) show(b.dataset.s); };
   show(DECKS[0][2]);
 }
+
+// ===== تنبيه «جديد» منذ آخر زيارة (يُحفظ في جهاز المستخدم فقط) =====
+(function () {
+  if (typeof UPDATES === 'undefined' || !UPDATES.length) return;
+  let last = null; try { last = localStorage.getItem('maeen-last'); } catch (e) { return; }
+  const today = new Date().toISOString().slice(0, 10), page = (location.pathname.split('/').pop() || 'index.html');
+  if (!last) { try { localStorage.setItem('maeen-last', today); } catch (e) {} return; }
+  const news = UPDATES.filter(u => u.d > last);
+  if (!news.length) { try { localStorage.setItem('maeen-last', today); } catch (e) {} return; }
+  const secs = new Set(news.map(u => u.s));
+  document.querySelectorAll('a[href]').forEach(a => { const h = a.getAttribute('href'); if (secs.has(h) && a.closest('nav, .mnav, .mdrop, .more, .qk, .tiles, .cards, .grid')) a.classList.add('has-new'); });
+  if (!sessionStorage.getItem('maeen-nb')) {
+    const b = document.createElement('div'); b.className = 'newbar'; b.setAttribute('role', 'status');
+    b.innerHTML = `<div class="wrap"><b>جديد</b><span>${news[0].t}${news.length > 1 ? ` <small>و${news.length - 1} ${news.length - 1 === 1 ? 'تحديث آخر' : 'تحديثات أخرى'}</small>` : ''}</span><a href="${news[0].u}">عرض</a><button type="button" aria-label="إغلاق">×</button></div>`;
+    const close = () => { b.remove(); try { sessionStorage.setItem('maeen-nb', '1'); localStorage.setItem('maeen-last', today); } catch (e) {} };
+    b.querySelector('button').onclick = close; b.querySelector('a').addEventListener('click', close);
+    const hd = document.querySelector('header'); hd ? hd.after(b) : document.body.prepend(b);
+  }
+  if (secs.has(page)) document.querySelectorAll(`a[href="${page}"]`).forEach(a => a.classList.remove('has-new'));
+  addEventListener('pagehide', () => { if (sessionStorage.getItem('maeen-nb')) try { localStorage.setItem('maeen-last', today); } catch (e) {} });
+})();
+
+// ===== إشعارات الجوال (Web Push) =====
+(function () {
+  const box = document.getElementById('pushbox'); if (!box) return;
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent), standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const btn = box.querySelector('button'), msg = box.querySelector('p'), set = (t, b, dis) => { msg.textContent = t; if (b != null) btn.textContent = b; btn.disabled = !!dis; };
+  if (/github\.io$/.test(location.hostname)) { box.hidden = true; return; }
+  if (ios && !standalone) { set('على الآيفون: أضف مَعين إلى الشاشة الرئيسية أولاً (مشاركة ← إضافة إلى الصفحة الرئيسية)، ثم افتحه من الأيقونة وفعّل الإشعارات.', 'فعّل الإشعارات', true); return; }
+  if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) { set('جهازك أو متصفحك لا يدعم الإشعارات.', null, true); btn.hidden = true; return; }
+  const b64 = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); };
+  async function state() { const r = await navigator.serviceWorker.ready, s = await r.pushManager.getSubscription(); if (s && Notification.permission === 'granted') set('الإشعارات مفعّلة على هذا الجهاز ✓', 'إيقاف الإشعارات'); else set('يصلك تنبيه على جوالك عند إضافة محتوى جديد.', 'فعّل الإشعارات'); return s; }
+  state().catch(() => {});
+  btn.onclick = async () => {
+    btn.disabled = true;
+    try { const r = await navigator.serviceWorker.ready; let s = await r.pushManager.getSubscription();
+      if (s) { await fetch('api/subscribe', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint: s.endpoint }) }).catch(() => {}); await s.unsubscribe(); await state(); btn.disabled = false; return; }
+      if ((await Notification.requestPermission()) !== 'granted') { set('لم تُمنح الصلاحية. فعّلها من إعدادات الجهاز ثم حاول مرة أخرى.', null, false); return; }
+      const k = (await (await fetch('api/vapid', { cache: 'no-store' })).json()).key; if (!k) throw 0;
+      s = await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(k) });
+      const ok = (await fetch('api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(s.toJSON()) })).ok; if (!ok) throw 0;
+      await state();
+    } catch (e) { set('تعذّر التفعيل الآن. حاول لاحقًا.', 'فعّل الإشعارات'); }
+    btn.disabled = false;
+  };
+})();

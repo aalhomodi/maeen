@@ -16,8 +16,9 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--desk);color:var(--navy);font:15px/1.5 'DIN Next LT Arabic','IBM Plex Sans Arabic',Tahoma,sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.bk{display:inline-flex!important;align-items:center;gap:6px;background:#fff!important;color:#0B3345!important;font-weight:700;font-size:15px;padding:8px 16px 8px 14px;border-radius:999px;text-decoration:none!important;box-shadow:0 2px 8px #0003;margin-inline-end:12px!important;white-space:nowrap}.bk:hover{background:#C9962E!important}.bk svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0B3345"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="مَعين"><link rel="apple-touch-icon" href="../assets/icons/icon-180.png"><script>if('serviceWorker' in navigator && location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').catch(()=>{}));</script><script>(function(){if(!/(github\.io|pages\.dev)$/.test(location.hostname))return;var s=document.createElement('script');s.async=1;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://maeen-tvtc.goatcounter.com/count');document.head.appendChild(s);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[download]');if(!a)return;var n=a.getAttribute('download')||a.textContent.trim();if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'تحميل/'+n,title:'تحميل: '+n,event:true});},true);})();</script></head>
+<link rel="manifest" href="../manifest.json"><meta name="theme-color" content="#0B3345"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="مَعين"><link rel="apple-touch-icon" href="../assets/icons/icon-180.png"><script>if('serviceWorker' in navigator && location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').catch(()=>{}));</script><script>(function(){if(!/(github\.io|pages\.dev)$/.test(location.hostname))return;var s=document.createElement('script');s.async=1;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://maeen-tvtc.goatcounter.com/count');document.head.appendChild(s);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[download]');if(!a)return;var n=a.getAttribute('download')||a.textContent.trim();if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'تحميل/'+n,title:'تحميل: '+n,event:true});},true);})();</script></head>
 <body>
 <style>
 @font-face{font-family:'DIN Next LT Arabic';font-weight:400;font-display:swap;src:url(../fonts/din-r.woff2) format('woff2')}
@@ -38,7 +39,7 @@ body{font-family:'DIN Next LT Arabic',Tahoma,sans-serif!important}
 </style>
 <div class="mh-top"><div class="mh-in"><span>منصة مَعين · وحدة الخدمات الإرشادية</span><span>البيانات تبقى في جهازك ولا تُرسل لأي جهة</span></div></div>
 <header class="mh-hdr"><div class="mh-in"><a class="mh-brand" href="../index.html"><span><b>مَعين</b><small>منصة وحدة الخدمات الإرشادية</small></span></a>
-<nav class="mh-nav" aria-label="القائمة الرئيسية"><a href="../index.html">الرئيسية</a><a href="../programs.html">البرامج الإرشادية</a><a href="../posters.html">المنشورات</a><a href="../forms.html" class="on">النماذج الإرشادية</a><a href="../reports.html">منشئ التقارير</a><a href="../videos.html">المنصة الرقمية</a><a href="../calendar.html">التقويم التدريبي</a></nav></div></header>
+<nav class="mh-nav" aria-label="القائمة الرئيسية"><a href="../index.html">الرئيسية</a><a href="../programs.html">البرامج الإرشادية</a><a href="../posters.html">المنشورات</a><a href="../forms.html" class="on">النماذج الإرشادية</a><a href="../reports.html">إعداد التقارير</a><a href="../videos.html">المنصة الرقمية</a><a href="../calendar.html">التقويم التدريبي</a></nav></div></header>
 <style>
 .bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px max(4vw,14px);background:var(--navy);color:#fff}
 .bar a{color:var(--mint);text-decoration:none;margin-inline-end:10px}.bar b{font-size:15px}
@@ -49,9 +50,10 @@ body{font-family:'DIN Next LT Arabic',Tahoma,sans-serif!important}
 .msg{width:100%;font-size:13px;color:#BFE3E8}
 </style>
 <div class="bar" id="bar">
-  <div><a href="../forms.html">→ النماذج</a><b>استمارة تحويل متدرب حسب درجة المخالفة</b></div>
+  <div><a class="bk" href="../forms.html"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>رجوع للنماذج</a><b>استمارة تحويل متدرب حسب درجة المخالفة</b></div>
   <div class="acts">
     <a class="btn" id="word" href="../word/08.docx" download="استمارة تحويل متدرب حسب درجة المخالفة.docx" style="display:inline-flex;align-items:center;text-decoration:none">نسخة Word للتعديل</a>
+    <button class="btn" id="gender" type="button" aria-pressed="false" title="التبديل بين صيغة المذكر والمؤنث">♀ صيغة المؤنث</button>
     <button class="btn" id="clear" type="button">نموذج جديد</button>
     <button class="btn" id="save" type="button">حفظ نسخة للتعديل لاحقًا</button>
     <button class="btn pri" id="print" type="button">طباعة / حفظ PDF</button>
@@ -249,6 +251,23 @@ document.getElementById('clear').addEventListener('click', () => {
     if (a === 'ok') { if (inked) { box.innerHTML = `<img alt="توقيع" src="${cv.toDataURL('image/png')}">`; box.classList.add('has'); } close(); } });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) close(); });
   document.addEventListener('click', e => { const b = e.target.closest('.sgbox'); if (!b) return; box = b; m.hidden = false; fit(); });
+})();
+
+// gender toggle: مشرف/مشرفة، متدرب/متدربة
+(function(){
+  const gb=document.getElementById('gender'), ORIG=new WeakMap(), RX=/(متدرب|مشرف)(ين|ون)?(?![\u0621-\u064A])/g;
+  const conv=t=>t.replace(RX,(m,w,pl)=>w+(pl?'ات':'ة'));
+  let fem=false;
+  function walk(root){
+    const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest('script,style,#gender')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+    let n; while((n=tw.nextNode())){ if(!ORIG.has(n)) ORIG.set(n,n.nodeValue); const o=ORIG.get(n); const v=fem?conv(o):o; if(n.nodeValue!==v) n.nodeValue=v; }
+    root.querySelectorAll&&root.querySelectorAll('[placeholder],[aria-label]').forEach(el=>{['placeholder','aria-label'].forEach(a=>{ if(!el.hasAttribute(a))return; const k='data-o-'+a; if(!el.hasAttribute(k)) el.setAttribute(k,el.getAttribute(a)); el.setAttribute(a,fem?conv(el.getAttribute(k)):el.getAttribute(k)); });});
+  }
+  function apply(){ walk(document.body); document.title=fem?conv(document.title.replace(/ة(?= )/g,'ة')):document.title; gb.textContent=fem?'♂ صيغة المذكر':'♀ صيغة المؤنث'; gb.setAttribute('aria-pressed',fem); try{localStorage.setItem('maeen-fem',fem?'1':'0')}catch(e){} }
+  const T0=document.title;
+  gb.addEventListener('click',()=>{ fem=!fem; apply(); document.title=fem?conv(T0):T0; });
+  new MutationObserver(ms=>{ if(!fem)return; ms.forEach(m=>m.addedNodes.forEach(x=>{ if(x.nodeType===1&&!x.closest('#gender')) walk(x); })); }).observe(document.getElementById('sheet'),{childList:true,subtree:true});
+  try{ if(localStorage.getItem('maeen-fem')==='1'){ fem=true; apply(); document.title=conv(T0); } }catch(e){}
 })();
 </script>
 <footer class="mh-ftr"><div class="mh-in"><span>إعداد وتصميم: عبدالرحمن الحمودي</span><span>© 2026 جميع الحقوق محفوظة</span></div></footer>
