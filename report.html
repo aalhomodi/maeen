@@ -297,6 +297,8 @@ h3{font-size:15px;margin:18px 0 8px;color:var(--navy);border-inline-start:3px so
 .tC .mtp div{border:.25cqw solid #1D4D88}.tD .mtp div{border-radius:0;clip-path:polygon(0 0,calc(100% - 3cqw) 0,100% 3cqw,100% 100%,3cqw 100%,0 calc(100% - 3cqw))}.tD .mtp div::after{background:linear-gradient(90deg,var(--gold) 0 25%,var(--teal) 25%)}.tD .mks div{background:linear-gradient(135deg,var(--navy),#14506A)}
 .cv .og{font-size:3.1cqw;font-weight:700;margin-top:1.6cqw;line-height:1.3}.tA.cv .og,.tB.cv .og{color:#E9C77E}.tC.cv .og{color:#1B8FA3}.tD.cv .og{color:#E8C27A}
 .bk{display:inline-flex!important;align-items:center;gap:6px;background:#fff!important;color:#0B3345!important;font-weight:700;font-size:15px;padding:8px 16px 8px 14px;border-radius:999px;text-decoration:none!important;box-shadow:0 2px 8px #0003;margin-inline-end:12px!important;white-space:nowrap}.bk:hover{background:#C9962E!important}.bk svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#pdfm{position:fixed;inset:0;z-index:100;background:#0B3345b3;display:grid;place-items:center;padding:20px}#pdfm .pm{background:#fff;border-radius:16px;padding:22px;width:min(360px,100%);text-align:center;display:grid;gap:10px}#pdfm b{font-size:19px;color:#0B3345}#pdfm p{margin:0 0 6px;color:#5B6B75;font-size:14px;word-break:break-all}#pdfm button{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:12px;padding:13px;cursor:pointer}#pdfm .s{background:#0B3345;color:#fff}#pdfm .o{background:#E8F3F5;color:#0B3345}#pdfm .x{background:none;color:#5B6B75}
+@media (pointer:coarse){#print{display:none!important}}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0B3345"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="مَعين"><link rel="apple-touch-icon" href="assets/icons/icon-180.png"><script>if('serviceWorker' in navigator && location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script><script>(function(){if(!/(github\.io|pages\.dev)$/.test(location.hostname))return;var s=document.createElement('script');s.async=1;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://maeen-tvtc.goatcounter.com/count');document.head.appendChild(s);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[download]');if(!a)return;var n=a.getAttribute('download')||a.textContent.trim();if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'تحميل/'+n,title:'تحميل: '+n,event:true});},true);})();</script></head>
 <body>
@@ -637,6 +639,19 @@ $('reset').onclick = () => { if (!confirm('بدء تقرير جديد؟ سيُم
 
 // ----- PDF export (one slide per landscape page, no browser headers)
 const loadJS = src => new Promise((r, j) => { const s = document.createElement('script'); s.src = src; s.onload = r; s.onerror = j; document.head.appendChild(s); });
+
+// mobile: a fresh tap is needed to share (required inside the home-screen app)
+function pdfReady(file, blob, name) {
+  let d = document.getElementById('pdfm'); if (d) d.remove();
+  d = document.createElement('div'); d.id = 'pdfm';
+  d.innerHTML = '<div class="pm"><b>ملف PDF جاهز ✓</b><p>' + name + '</p><button type="button" class="s">مشاركة أو حفظ الملف</button><button type="button" class="o">فتح الملف</button><button type="button" class="x">إغلاق</button></div>';
+  document.body.appendChild(d);
+  const url = URL.createObjectURL(blob);
+  d.querySelector('.s').onclick = async () => { try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: name }); d.remove(); return; } } catch (e) { if (e && e.name === 'AbortError') return; } location.href = url; };
+  d.querySelector('.o').onclick = () => { const w = window.open(url, '_blank'); if (!w) location.href = url; };
+  d.querySelector('.x').onclick = () => d.remove();
+  if (!(navigator.canShare && navigator.canShare({ files: [file] }))) d.querySelector('.s').hidden = true;
+}
 $('pdf').onclick = async () => {
   const b = $('pdf'); if (b.disabled) return; b.disabled = true; const t0 = b.textContent;
   try {
@@ -649,7 +664,7 @@ $('pdf').onclick = async () => {
       const url = await window.modernScreenshot.domToJpeg(el, { scale: sc, quality: .9, backgroundColor: '#ffffff', style: { boxShadow: 'none', margin: '0' } });
       if (i) doc.addPage(); doc.addImage(url, 'JPEG', 0, 0, 297, 210, undefined, 'FAST'); }
     const name = `تقرير_${S.mode === 'p' ? progName() : 'ختامي'}.pdf`.replace(/[\\/:*?"<>|]/g, ''), blob = doc.output('blob'), file = new File([blob], name, { type: 'application/pdf' });
-    if (navigator.canShare && navigator.canShare({ files: [file] }) && /iPhone|iPad|Android/i.test(navigator.userAgent)) { try { await navigator.share({ files: [file], title: name }); } catch (e) {} }
+    if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) pdfReady(file, blob, name);
     else await saveBlob(blob, name);
     $('msg').textContent = 'تم تجهيز ملف PDF: كل شريحة في صفحة أفقية كاملة.';
   } catch (e) { $('msg').textContent = 'تعذّر تجهيز PDF. جرّب زر «طباعة».'; }
