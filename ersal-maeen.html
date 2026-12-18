@@ -11,7 +11,7 @@ main{max-width:620px;margin:18px auto 40px;padding:0 16px}
 .tabs button{flex:1;font:inherit;font-weight:700;font-size:14px;border:0;background:none;border-radius:10px;padding:10px 4px;color:#0B3345;cursor:pointer;position:relative}
 .tabs button[aria-selected=true]{background:#0B3345;color:#fff}.tabs .bd{position:absolute;top:2px;left:6px;background:#C9962E;color:#0B3345;border-radius:999px;font-size:11px;min-width:18px;padding:0 5px;line-height:18px}
 .card{background:#fff;border:1px solid #E1E8EC;border-radius:14px;padding:18px;margin-bottom:14px}.card h2{margin:0 0 12px;font-size:17px;color:#0B3345}
-label{display:block;margin:0 0 12px;font-size:14px;color:#5B6B75}input,textarea{width:100%;margin-top:5px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #CFDDE3;border-radius:10px;color:#0B3345}
+label{display:block;margin:0 0 12px;font-size:14px;color:#5B6B75}input,textarea,select{width:100%;margin-top:5px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #CFDDE3;border-radius:10px;color:#0B3345}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ck{display:flex;gap:8px;align-items:center;font-size:14px;color:#0B3345}.ck input{width:auto;margin:0}
 .seg{display:flex;gap:8px;margin-bottom:14px}.seg button{flex:1;font:inherit;font-weight:700;padding:10px;border-radius:10px;border:1px solid #CFDDE3;background:#fff;color:#0B3345;cursor:pointer}.seg button[aria-pressed=true]{background:#1B8FA3;border-color:#1B8FA3;color:#fff}
 button.p{font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 18px;background:#0B3345;color:#fff;cursor:pointer}button.g{font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 18px;background:#C9962E;color:#0B3345;cursor:pointer}button.l{font:inherit;border:1px solid #CFDDE3;border-radius:10px;padding:10px 14px;background:#fff;color:#0B3345;cursor:pointer}
@@ -24,6 +24,9 @@ code{display:block;direction:ltr;text-align:left;background:#0B3345;color:#E9C77
 .ph{display:flex;align-items:center;gap:12px;margin-bottom:12px}.ph .pv{width:60px;height:60px;border-radius:50%;background:#EAF3F5 center/cover;border:2px dashed #CFDDE3;flex:none}.ph .pv.on{border:2px solid #C9962E}
 .ph label{display:inline-flex;margin:0;cursor:pointer;color:#1B8FA3;font-weight:700;border:1px solid #CFDDE3;border-radius:10px;padding:8px 14px}.it .im{width:44px;height:44px;border-radius:50%;object-fit:cover;float:left;margin-right:8px;border:2px solid #C9962E}
 .alr{background:#FBF4E6;border:1px solid #EAD9B4;border-radius:12px;padding:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px;font-size:14px;color:#0B3345}
+.bank{border:1px solid #E1E8EC;border-radius:12px;padding:10px;margin-bottom:12px;max-height:420px;overflow:auto;background:#F8FAFB}
+.bf{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;position:sticky;top:-10px;background:#F8FAFB;padding:6px 0}.bf button{font:inherit;font-size:13px;border:1px solid #CFDDE3;background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;color:#0B3345}.bf button[aria-pressed=true]{background:#0B3345;color:#fff;border-color:#0B3345}
+.bi{background:#fff;border:1px solid #E1E8EC;border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer}.bi:hover{border-color:#1B8FA3}.bi em{font-style:normal;font-size:12px;font-weight:700;color:#0B3345;background:#FBF4E6;border-radius:6px;padding:1px 8px}.bi p{margin:6px 0 0;font-size:14px;line-height:1.7;color:#1F2D36}
 [hidden]{display:none!important}
 </style></head><body>
 <header><div><b>لوحة تحكم مَعين</b><small>صفحة خاصة. لا تشارك رابطها.</small></div><button id="out" hidden>خروج</button></header>
@@ -32,7 +35,7 @@ code{display:block;direction:ltr;text-align:left;background:#0B3345;color:#E9C77
 
 <main id="app" hidden>
 <div class="tabs" role="tablist">
- <button role="tab" data-t="word" aria-selected="true">كلمة الأسبوع</button>
+ <button role="tab" data-t="word" aria-selected="true">الهمسة</button>
  <button role="tab" data-t="inbox" aria-selected="false">الواردة <span class="bd" id="ib" hidden></span></button>
  <button role="tab" data-t="push" aria-selected="false">الإشعارات</button>
  <button role="tab" data-t="more" aria-selected="false">المزيد</button>
@@ -42,10 +45,13 @@ code{display:block;direction:ltr;text-align:left;background:#0B3345;color:#E9C77
 <div data-p="word">
  <div class="card"><h2>المنشورة الآن</h2><div class="cur" id="cur">—</div><div class="row"><button class="l" id="clearW">إخفاء الكلمة من الموقع</button></div></div>
  <div class="card"><h2>نشر كلمة جديدة</h2>
-  <div class="seg"><button type="button" data-m="me" aria-pressed="true">كلمتي</button><button type="button" data-m="guest" aria-pressed="false">ضيف الأسبوع</button></div>
+  <div class="seg"><button type="button" data-m="me" aria-pressed="true">باسمي</button><button type="button" data-m="guest" aria-pressed="false">كاتب ضيف</button></div>
+  <div class="two"><label>العنوان<select id="ttl"></select></label><label id="ttlOL" hidden>العنوان الخاص<input id="ttlO" maxlength="40" placeholder="اكتب العنوان"></label></div>
+  <div class="row" style="margin:-4px 0 10px"><button type="button" class="l" id="bankB">اختر من بنك الكلمات</button></div>
+  <div class="bank" id="bank" hidden><div class="bf" id="bf"></div><div id="bl"></div></div>
   <label>الكلمة<textarea id="wt" rows="4" maxlength="600"></textarea></label>
   <div class="two"><label>اسم الكاتب<input id="wn" maxlength="60"></label><label>الصفة<input id="wr" maxlength="80"></label></div>
-  <div class="two"><label>المنشأة (اختياري)<input id="wo" maxlength="100"></label><label>شارة الأسبوع (اختياري)<input id="ww" maxlength="20" placeholder="الأسبوع 15"></label></div>
+  <div class="two"><label>المنشأة (اختياري)<input id="wo" maxlength="100"></label><label>شارة (اختياري)<input id="ww" maxlength="20" placeholder="مثال: بداية الفصل"></label></div>
   <div class="ph"><span class="pv" id="wpv"></span><label>صورة الكاتب (اختياري)<input type="file" accept="image/*" id="wpf" hidden></label><button type="button" class="l" id="wpx" hidden>إزالة</button></div>
   <label class="ck" id="okL" hidden><input type="checkbox" id="ok"> أخذت موافقة الكاتب على نشر اسمه</label>
   <label class="ck" style="margin-top:8px"><input type="checkbox" id="wp" checked> أرسل إشعارًا للمشتركين بالكلمة الجديدة</label>
@@ -80,18 +86,22 @@ async function enter() { PW = $('pw').value || PW; $('lm').textContent = '…'; 
 $('enter').onclick = enter; $('pw').onkeydown = e => { if (e.key === 'Enter') enter(); }; $('out').onclick = logout; if (PW) enter();
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b)); document.querySelectorAll('[data-p]').forEach(p => p.hidden = p.dataset.p !== b.dataset.t); if (b.dataset.t === 'inbox') loadInbox(); });
 // word
-let mode = 'me'; const setMode = m => { mode = m; document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.m === m)); $('okL').hidden = m !== 'guest'; if (m === 'me') { $('wn').value = ME.n; $('wr').value = ME.r; $('wo').value = ME.o; $('wf').value = ''; try { WP = localStorage.getItem('maeen-myphoto') || ''; } catch (e) {} if (typeof showP === 'function') showP(); } else if (!$('wf').value) { $('wn').value = ''; $('wr').value = 'مشرف وحدة الخدمات الإرشادية'; $('wo').value = ''; WP = ''; if (typeof showP === 'function') showP(); } };
+const TT = { me: ['همسة إرشادية', 'وقفة إرشادية', 'كلمة مَعين', 'كلمة الأسبوع'], guest: ['همسة زميل', 'وقفة مع زميل', 'قلمٌ زائر', 'ضيف الأسبوع'] };
+const fillT = m => { $('ttl').innerHTML = TT[m].map(t => `<option>${t}</option>`).join('') + '<option value="__o">أخرى…</option>'; $('ttlOL').hidden = true; };
+$('ttl').onchange = () => { $('ttlOL').hidden = $('ttl').value !== '__o'; if (!$('ttlOL').hidden) $('ttlO').focus(); };
+const ttlV = () => $('ttl').value === '__o' ? ($('ttlO').value.trim() || TT[mode][0]) : $('ttl').value;
+let mode = 'me'; const setMode = m => { mode = m; fillT(m); document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.m === m)); $('okL').hidden = m !== 'guest'; if (m === 'me') { $('wn').value = ME.n; $('wr').value = ME.r; $('wo').value = ME.o; $('wf').value = ''; try { WP = localStorage.getItem('maeen-myphoto') || ''; } catch (e) {} if (typeof showP === 'function') showP(); } else if (!$('wf').value) { $('wn').value = ''; $('wr').value = 'مشرف وحدة الخدمات الإرشادية'; $('wo').value = ''; WP = ''; if (typeof showP === 'function') showP(); } };
 document.querySelectorAll('.seg button').forEach(b => b.onclick = () => setMode(b.dataset.m)); setMode('me');
-async function loadWord() { try { const w = await (await fetch('api/word', { cache: 'no-store' })).json(); $('cur').innerHTML = w.text ? '' : 'لا توجد كلمة منشورة.'; if (w.text) { $('cur').textContent = '«' + w.text + '»'; const s = document.createElement('small'); s.textContent = (w.guest ? 'ضيف الأسبوع: ' : 'كلمة الأسبوع: ') + w.name + (w.org ? ' — ' + w.org : '') + ' · ' + w.date; $('cur').appendChild(s); if (w.photo) { const im = document.createElement('img'); im.src = w.photo; im.style.cssText = 'width:44px;height:44px;border-radius:50%;object-fit:cover;float:left;border:2px solid #C9962E'; $('cur').prepend(im); } } } catch (e) {} }
+async function loadWord() { try { const w = await (await fetch('api/word', { cache: 'no-store' })).json(); $('cur').innerHTML = w.text ? '' : 'لا توجد كلمة منشورة.'; if (w.text) { $('cur').textContent = '«' + w.text + '»'; const s = document.createElement('small'); s.textContent = (w.title || (w.guest ? 'همسة زميل' : 'همسة إرشادية')) + ': ' + w.name + (w.org ? ' — ' + w.org : '') + ' · ' + w.date; $('cur').appendChild(s); if (w.photo) { const im = document.createElement('img'); im.src = w.photo; im.style.cssText = 'width:44px;height:44px;border-radius:50%;object-fit:cover;float:left;border:2px solid #C9962E'; $('cur').prepend(im); } } } catch (e) {} }
 $('clearW').onclick = async () => { if (!confirm('إخفاء الكلمة من الصفحة الرئيسية؟')) return; await api('api/word', { clear: 1 }); loadWord(); };
 async function pushAll(title, body, url, out) { let c = null, s = 0; do { const j = await api('api/send', { title, body, url, cursor: c }); s += j.sent; c = j.cursor; } while (c); out.textContent += `\nوصل الإشعار إلى ${s} جهاز`; }
 $('pub').onclick = async () => { const m = $('wm');
   if (!$('wt').value.trim() || !$('wn').value.trim()) { m.textContent = 'اكتب الكلمة واسم الكاتب.'; return; }
   if (mode === 'guest' && !$('ok').checked) { m.textContent = 'أكّد أخذ موافقة الكاتب.'; return; }
   $('pub').disabled = true; m.textContent = 'جارٍ النشر…';
-  try { await api('api/word', { text: $('wt').value, name: $('wn').value, role: $('wr').value, org: $('wo').value, week: $('ww').value, guest: mode === 'guest', fromId: $('wf').value, photo: WP });
+  try { await api('api/word', { text: $('wt').value, name: $('wn').value, role: $('wr').value, org: $('wo').value, week: $('ww').value, guest: mode === 'guest', title: ttlV(), fromId: $('wf').value, photo: WP });
     m.textContent = 'نُشرت الكلمة في الصفحة الرئيسية ✓';
-    if ($('wp').checked) await pushAll(mode === 'guest' ? 'ضيف الأسبوع في مَعين' : 'كلمة الأسبوع في مَعين', $('wn').value + ': ' + $('wt').value.slice(0, 110) + ($('wt').value.length > 110 ? '…' : ''), 'index.html#word', m);
+    if ($('wp').checked) await pushAll(ttlV() + ' في مَعين', $('wn').value + ': ' + $('wt').value.slice(0, 110) + ($('wt').value.length > 110 ? '…' : ''), 'index.html#word', m);
     $('wt').value = ''; $('ok').checked = false; $('wf').value = ''; loadWord(); loadInbox();
   } catch (e) { m.textContent = e.message; }
   $('pub').disabled = false; };
@@ -133,6 +143,41 @@ $('alrB').onclick = async () => { const B = $('alrB'); B.disabled = true;
       await api('api/admsub', { sub: s.toJSON() }); localStorage.setItem('maeen-adm', '1'); }
   } catch (e) { $('alrT').textContent = e.message || 'تعذّر التفعيل'; }
   B.disabled = false; alrState(); };
+
+const BANK = [
+ { w: 'بداية الفصل', t: 'الجلسة الأولى مع المتدرب المستجد تصنع انطباعه عن الوحدة كلها. ابدأ بالترحيب، واسأله عن نفسه قبل أن تسأله عن مشكلته.' },
+ { w: 'بداية الفصل', t: 'خطة الوحدة الواضحة من الأسبوع الأول توفّر عليك الكثير من الارتباك لاحقًا. حدّد برامجك ومواعيدها، وشاركها مع إدارة المنشأة مبكرًا.' },
+ { w: 'بداية الفصل', t: 'تعرّف على المتدرب الذي يحتاج متابعة قبل أن يتعثر. قائمة صغيرة بأسماء من لديهم ظروف خاصة تساعدك على التدخل في الوقت المناسب.' },
+ { w: 'بداية الفصل', t: 'التهيئة الجيدة للمتدرب المستجد تقلّل الغياب والانسحاب. اجعل لقاء التهيئة قصيرًا، وواضحًا، ومليئًا بالترحيب.' },
+ { w: 'منتصف الفصل', t: 'راجع سجل الغياب في منتصف الفصل. المتدرب الذي اقترب من الحرمان يحتاج اتصالك الهادئ قبل أن يصله إنذار رسمي.' },
+ { w: 'منتصف الفصل', t: 'التواصل مع ولي الأمر نصف الحل. اتصال قصير يحمل خبرًا طيبًا عن المتدرب يفتح بابًا يسهل معه الحديث عن أي مشكلة لاحقًا.' },
+ { w: 'منتصف الفصل', t: 'المتدرب الذي يتأخر كل صباح قد لا يكون مهملاً، ربما يحمل همَّه وحده ولم يجد من يسأله عنه. اسأل قبل أن تحكم.' },
+ { w: 'منتصف الفصل', t: 'وثّق كل جلسة فور انتهائها. ملاحظة من سطرين اليوم تغنيك عن محاولة التذكر بعد أسابيع، وتحفظ حق المتدرب وحقك.' },
+ { w: 'قبل الاختبارات', t: 'قلق الاختبار شعور طبيعي، والمطلوب أن يبقى في حدّه المعقول. علّم المتدرب تنظيم وقته، والنوم الكافي، والتنفس الهادئ قبل الدخول.' },
+ { w: 'قبل الاختبارات', t: 'جدول مذاكرة واقعي خير من جدول مثالي لا يُطبّق. ساعد المتدرب على تقسيم المقررات إلى أجزاء صغيرة يمكن إنجازها يوميًا.' },
+ { w: 'قبل الاختبارات', t: 'المتدرب المتعثر دراسيًا يحتاج خطة واضحة ومحددة. حدّد معه مقررًا واحدًا يبدأ به، ومدربًا يرجع إليه، وموعدًا لمتابعته.' },
+ { w: 'أسبوع الاختبارات', t: 'في أسبوع الاختبارات كن قريبًا من المتدرب. كلمة تشجيع عند باب القاعة قد تهدّئ قلقًا لم يُفصح عنه.' },
+ { w: 'أسبوع الاختبارات', t: 'نبّه المتدرب إلى أن نتيجة اختبار واحد لا تحدد مستقبله. التعثر فرصة للمراجعة، والفصل القادم بداية جديدة.' },
+ { w: 'نهاية الفصل', t: 'نهاية الفصل وقت مناسب لمراجعة ما أنجزته الوحدة. اكتب تقريرك الختامي وأرقامك حاضرة في ذهنك، فالتأجيل يُضعف التفاصيل.' },
+ { w: 'نهاية الفصل', t: 'اشكر من ساعدك خلال الفصل: المدرب الذي تعاون، والزميل الذي ساند، وولي الأمر الذي تجاوب. الشكر يقوّي التعاون في الفصل القادم.' },
+ { w: 'بعد الإجازة', t: 'العودة بعد الإجازة تحتاج إلى التدرج. توقّع ارتفاع الغياب في الأيام الأولى، وتابع من انقطع مبكرًا قبل أن يطول انقطاعه.' },
+ { w: 'أي وقت', t: 'الإصغاء الجيد نصف الإرشاد. امنح المتدرب وقتك كله في الجلسة، فالثقة التي تُبنى في الدقائق الأولى تصنع الفرق في كل ما بعدها.' },
+ { w: 'أي وقت', t: 'السرية أساس الثقة في العمل الإرشادي. ما يقوله المتدرب في الجلسة يبقى في الجلسة، إلا ما تفرضه حمايته أو حماية غيره.' },
+ { w: 'أي وقت', t: 'لا تحمل كل الحالات وحدك. الإحالة إلى المختص في الوقت المناسب قرار مهني يحمي المتدرب، ويحمي جودة عملك.' },
+ { w: 'أي وقت', t: 'المتدرب الهادئ في آخر القاعة يستحق انتباهك كما يستحقه كثير الحركة. الصمت أحيانًا رسالة تحتاج من يقرؤها.' },
+ { w: 'أي وقت', t: 'الكلمة الطيبة في وقتها لا تُنسى. قد لا تتذكر الموقف، لكن المتدرب يتذكره سنوات.' },
+ { w: 'العناية بالذات', t: 'من يعتني بغيره يحتاج أن يعتني بنفسه أيضًا. خصّص وقتًا للراحة، وتحدّث مع زميل تثق به حين تثقلك الحالات.' },
+ { w: 'العناية بالذات', t: 'لا يلزمك أن تحل كل مشكلة فورًا. أحيانًا يكفي أن يشعر المتدرب أن هناك من سمعه وفهمه.' },
+ { w: 'العناية بالذات', t: 'رسالتك أكبر من مهمة، وأثرك أبعد من مكتب. كل متدرب استعاد ثقته بنفسه إنجاز يُحسب لك.' },
+];
+
+let bw = 'الكل';
+function drawBank() { const ws = ['الكل', ...new Set(BANK.map(b => b.w))];
+  $('bf').innerHTML = ws.map(w => `<button type="button" aria-pressed="${w === bw}">${w}</button>`).join('');
+  $('bl').innerHTML = BANK.filter(b => bw === 'الكل' || b.w === bw).map((b, i) => `<div class="bi" data-i="${BANK.indexOf(b)}"><em>${b.w}</em><p>${b.t}</p></div>`).join(''); }
+$('bankB').onclick = () => { $('bank').hidden = !$('bank').hidden; if (!$('bank').hidden) drawBank(); };
+$('bf').onclick = e => { if (e.target.tagName === 'BUTTON') { bw = e.target.textContent; drawBank(); } };
+$('bl').onclick = e => { const it = e.target.closest('.bi'); if (!it) return; const b = BANK[+it.dataset.i]; $('wt').value = b.t; if (b.w !== 'أي وقت' && b.w !== 'العناية بالذات') $('ww').value = b.w; $('bank').hidden = true; $('wt').focus(); };
 
 $('gen').onclick = async () => { const kp = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign']); const enc = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   $('keys').innerHTML = `<p>VAPID_PUBLIC</p><code>${enc(await crypto.subtle.exportKey('raw', kp.publicKey))}</code><p>VAPID_PRIVATE</p><code>${(await crypto.subtle.exportKey('jwk', kp.privateKey)).d}</code>`; };

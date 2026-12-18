@@ -247,11 +247,11 @@ if (document.getElementById('msgs')) {
 (function () {
   const g = document.getElementById('greet'); if (!g) return;
   const h = new Date().getHours(), d = new Date(), day = Math.floor(d / 864e5);
-  const P = ['يومك مليء بالأثر الطيب، وكل متدرب تسمعه اليوم خطوة نحو مستقبل أفضل.', 'الكلمة الطيبة في وقتها تصنع فرقًا لا يُنسى.', 'خلف كل حالة قصة تستحق أن تُسمع بهدوء.', 'عملك يزرع الطمأنينة في نفوس لا تعرف كيف تشكرك.', 'ابدأ يومك بابتسامة، فهي أول جلسة إرشادية.', 'الإصغاء مهارة، والصبر عليها رسالة.', 'قليل دائم من العمل الإرشادي خير من كثير منقطع.', 'كل متدرب استعاد ثقته بنفسه إنجاز يُحسب لك.', 'نظّم يومك، وخصّص وقتًا لنفسك أيضًا.', 'الوقاية بالتوعية أيسر من العلاج بعد المشكلة.', 'التواصل مع ولي الأمر نصف الحل.', 'سجّل ما تنجزه، فالتوثيق يحفظ أثرك.', 'رسالتك أكبر من مهمة، وأثرك أبعد من مكتب.', 'جمعة مباركة، وأسبوع قادم مليء بالخير.'];
-  const fri = d.getDay() === 5;
+  const P = ['يومك مليء بالأثر الطيب، وكل متدرب تسمعه اليوم خطوة نحو مستقبل أفضل.', 'الكلمة الطيبة في وقتها لا تُنسى.', 'خلف كل حالة قصة تستحق أن تُسمع بهدوء.', 'عملك يزرع الطمأنينة في قلب قد لا يعرف كيف يشكرك.', 'ابدأ يومك بابتسامة، فهي أول جلسة إرشادية.', 'الإصغاء مهارة، والصبر عليها رسالة.', 'قليل دائم من العمل الإرشادي خير من كثير منقطع.', 'كل متدرب استعاد ثقته بنفسه إنجاز يُحسب لك.', 'نظّم يومك، وخصّص وقتًا لنفسك أيضًا.', 'الوقاية بالتوعية أيسر من العلاج بعد المشكلة.', 'التواصل مع ولي الأمر نصف الحل.', 'سجّل ما تنجزه، فالتوثيق يحفظ أثرك.', 'رسالتك أكبر من مهمة، وأثرك أبعد من مكتب.', 'جمعة مباركة، وأسبوع قادم مليء بالخير.'];
+  const dw = d.getDay(), fri = dw === 5;
   g.querySelector('b').textContent = h < 12 ? 'صباح الخير' : 'مساء الخير';
   g.querySelector('.sun').textContent = h >= 5 && h < 18 ? '☀' : '☾';
-  g.querySelector('.gt').textContent = fri ? P[13] : P[day % 13];
+  g.querySelector('.gt').textContent = fri ? P[13] : dw === 0 ? 'بداية أسبوع موفقة، وخطوة جديدة في أثرك الطيب.' : dw === 4 ? 'ختام أسبوع مبارك، وشكرًا على كل جهد قدّمته.' : P[day % 13];
   g.hidden = false;
 })();
 
@@ -260,7 +260,7 @@ if (document.getElementById('msgs')) {
   const W = document.getElementById('word'); if (!W || /github\.io$/.test(location.hostname)) return;
   fetch('api/word', { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).then(w => {
     if (!w || !w.text) return;
-    W.querySelector('.wt').textContent = w.guest ? 'ضيف الأسبوع' : 'كلمة الأسبوع';
+    W.querySelector('.wt').textContent = w.title || (w.guest ? 'همسة زميل' : 'همسة إرشادية');
     if (w.week) { const e = W.querySelector('.wn'); e.textContent = w.week; e.hidden = false; }
     W.querySelector('.wx').textContent = w.text; W.querySelector('.wa').textContent = w.name; W.querySelector('.wr').textContent = w.role || ''; W.querySelector('.wo').textContent = w.org || '';
     const wi = W.querySelector('.wi'); if (w.photo) { wi.textContent = ''; const im = new Image(); im.src = w.photo; im.alt = w.name; wi.appendChild(im); wi.classList.add('ph'); } else wi.textContent = (w.name || 'م').trim().replace(/^(ال)/, '').charAt(0);
