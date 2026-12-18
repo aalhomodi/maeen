@@ -181,7 +181,7 @@ if ($('cal')) {
     if (!open) { p.hidden = false; x.classList.add('on'); p.scrollIntoView({behavior:'smooth'}); } });
   const lb = $('lb'); document.querySelectorAll('.cimg').forEach(b => b.onclick = () => { $('lbimg').src = b.dataset.src; $('lbimg').alt = b.dataset.t; lb.hidden = false; $('lbx').focus(); });
   const lclose = () => { lb.hidden = true; }; $('lbx').onclick = lclose; lb.addEventListener('click', e => { if (e.target === lb) lclose(); }); addEventListener('keydown', e => { if (e.key === 'Escape') lclose(); });
-  $('calDl').addEventListener('click', async e => { if (dl) { e.preventDefault(); await save('calendar/1448.pdf', 'التقويم التدريبي 1448.pdf', $('calNow')); } });
+  document.querySelectorAll('.cdl, .chint a').forEach(a => a.addEventListener('click', async e => { if (dl) { e.preventDefault(); await save(a.getAttribute('href'), a.getAttribute('download'), $('calNow')); } }));
 }
 
 if (document.getElementById('msgs')) {
@@ -241,4 +241,42 @@ if (document.getElementById('msgs')) {
     } catch (e) { set('تعذّر التفعيل الآن. حاول لاحقًا.', 'فعّل الإشعارات'); }
     btn.disabled = false;
   };
+})();
+
+// ===== التحية التلقائية =====
+(function () {
+  const g = document.getElementById('greet'); if (!g) return;
+  const h = new Date().getHours(), d = new Date(), day = Math.floor(d / 864e5);
+  const P = ['يومك مليء بالأثر الطيب، وكل متدرب تسمعه اليوم خطوة نحو مستقبل أفضل.', 'الكلمة الطيبة في وقتها تصنع فرقًا لا يُنسى.', 'خلف كل حالة قصة تستحق أن تُسمع بهدوء.', 'عملك يزرع الطمأنينة في نفوس لا تعرف كيف تشكرك.', 'ابدأ يومك بابتسامة، فهي أول جلسة إرشادية.', 'الإصغاء مهارة، والصبر عليها رسالة.', 'قليل دائم من العمل الإرشادي خير من كثير منقطع.', 'كل متدرب استعاد ثقته بنفسه إنجاز يُحسب لك.', 'نظّم يومك، وخصّص وقتًا لنفسك أيضًا.', 'الوقاية بالتوعية أيسر من العلاج بعد المشكلة.', 'التواصل مع ولي الأمر نصف الحل.', 'سجّل ما تنجزه، فالتوثيق يحفظ أثرك.', 'رسالتك أكبر من مهمة، وأثرك أبعد من مكتب.', 'جمعة مباركة، وأسبوع قادم مليء بالخير.'];
+  const fri = d.getDay() === 5;
+  g.querySelector('b').textContent = h < 12 ? 'صباح الخير' : 'مساء الخير';
+  g.querySelector('.sun').textContent = h >= 5 && h < 18 ? '☀' : '☾';
+  g.querySelector('.gt').textContent = fri ? P[13] : P[day % 13];
+  g.hidden = false;
+})();
+
+// ===== كلمة الأسبوع / ضيف الأسبوع =====
+(function () {
+  const W = document.getElementById('word'); if (!W || /github\.io$/.test(location.hostname)) return;
+  fetch('api/word', { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).then(w => {
+    if (!w || !w.text) return;
+    W.querySelector('.wt').textContent = w.guest ? 'ضيف الأسبوع' : 'كلمة الأسبوع';
+    if (w.week) { const e = W.querySelector('.wn'); e.textContent = w.week; e.hidden = false; }
+    W.querySelector('.wx').textContent = w.text; W.querySelector('.wa').textContent = w.name; W.querySelector('.wr').textContent = w.role || ''; W.querySelector('.wo').textContent = w.org || '';
+    const wi = W.querySelector('.wi'); if (w.photo) { wi.textContent = ''; const im = new Image(); im.src = w.photo; im.alt = w.name; wi.appendChild(im); wi.classList.add('ph'); } else wi.textContent = (w.name || 'م').trim().replace(/^(ال)/, '').charAt(0);
+    W.hidden = false;
+  }).catch(() => {});
+  const dlg = document.getElementById('wdlg'), f = document.getElementById('wform'), msg = f.querySelector('.wm');
+  document.getElementById('shareW').onclick = () => { dlg.hidden = false; msg.textContent = ''; f.querySelector('textarea').focus(); };
+  document.getElementById('wclose').onclick = () => { dlg.hidden = true; };
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.hidden = true; });
+  let PH = '';
+  const shrink = file => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { const S = 240, c = document.createElement('canvas'); c.width = c.height = S; const m = Math.min(im.width, im.height), x = c.getContext('2d'); x.drawImage(im, (im.width - m) / 2, (im.height - m) / 2, m, m, 0, 0, S, S); ok(c.toDataURL('image/jpeg', .82)); }; im.onerror = no; im.src = r.result; }; r.onerror = no; r.readAsDataURL(file); });
+  document.getElementById('wpf').onchange = async e => { const fl = e.target.files[0]; if (!fl) return; try { PH = await shrink(fl); const pv = document.getElementById('wpv'); pv.style.backgroundImage = `url(${PH})`; pv.classList.add('on'); document.getElementById('wpx').hidden = false; } catch (x) {} e.target.value = ''; };
+  document.getElementById('wpx').onclick = () => { PH = ''; const pv = document.getElementById('wpv'); pv.style.backgroundImage = ''; pv.classList.remove('on'); document.getElementById('wpx').hidden = true; };
+  f.onsubmit = async e => { e.preventDefault(); const b = f.querySelector('[type=submit]'); b.disabled = true; msg.textContent = 'جارٍ الإرسال…';
+    try { const r = await fetch('api/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign(Object.fromEntries(new FormData(f)), { photo: PH })) }); const j = await r.json();
+      if (!r.ok) throw new Error(j.error || ''); msg.textContent = 'وصلت كلمتك، شكرًا لك ✓'; f.reset(); document.getElementById('wpx').click(); setTimeout(() => { dlg.hidden = true; }, 1600);
+    } catch (x) { msg.textContent = x.message || 'تعذّر الإرسال، حاول لاحقًا.'; }
+    b.disabled = false; };
 })();

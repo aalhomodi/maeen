@@ -17,7 +17,7 @@ def page(fn, title, body, lead=None, crumb=True, scripts=''):
     head = '' if not crumb else f'''<div class="phead"><div class="wrap"><nav class="crumb" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a><span>/</span><span>{title}</span></nav><h1>{title}</h1></div></div>'''
     return f'''<!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} | مَعين — وحدة الخدمات الإرشادية</title><link rel="stylesheet" href="assets/site.css?v=38"><link rel="icon" href="assets/icons/icon-192.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0B3345"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="مَعين"><link rel="apple-touch-icon" href="assets/icons/icon-180.png"><script>if('serviceWorker' in navigator && location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{{}}));</script><script>(function(){{if(!/(github\\.io|pages\\.dev)$/.test(location.hostname))return;var s=document.createElement('script');s.async=1;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://maeen-tvtc.goatcounter.com/count');document.head.appendChild(s);document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[download]');if(!a)return;var n=a.getAttribute('download')||a.textContent.trim();if(window.goatcounter&&goatcounter.count)goatcounter.count({{path:'تحميل/'+n,title:'تحميل: '+n,event:true}});}},true);}})();</script></head>
+<title>{title} | مَعين — وحدة الخدمات الإرشادية</title><link rel="stylesheet" href="assets/site.css?v=41"><link rel="icon" href="assets/icons/icon-192.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0B3345"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="مَعين"><link rel="apple-touch-icon" href="assets/icons/icon-180.png"><script>if('serviceWorker' in navigator && location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{{}}));</script><script>(function(){{if(!/(github\\.io|pages\\.dev)$/.test(location.hostname))return;var s=document.createElement('script');s.async=1;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://maeen-tvtc.goatcounter.com/count');document.head.appendChild(s);document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[download]');if(!a)return;var n=a.getAttribute('download')||a.textContent.trim();if(window.goatcounter&&goatcounter.count)goatcounter.count({{path:'تحميل/'+n,title:'تحميل: '+n,event:true}});}},true);}})();</script></head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <div class="top"><div class="wrap"><span>منصة مَعين · وحدة الخدمات الإرشادية</span><span class="tr"><span id="hdate"></span><span class="by">© عبدالرحمن الحمودي</span></span></div></div>
@@ -35,7 +35,7 @@ def page(fn, title, body, lead=None, crumb=True, scripts=''):
  <a href="mailto:a.alhomodi@tvtc.gov.sa">{ic('mail',18)}<bdi dir="ltr">a.alhomodi@tvtc.gov.sa</bdi></a></div>
  <div class="fcol"><h2>الخصوصية</h2><p>جميع البيانات في خصوصية وسرية تامة، تبقى في جهازك ولا يتم تخزينها أو إرسالها لأي مكان.</p></div>
 </div><div class="fbar"><div class="wrap"><span>إعداد وتصميم: عبدالرحمن الحمودي</span><span>© 2026 جميع الحقوق محفوظة</span></div></div></footer>
-<script src="assets/data.js?v=8"></script><script src="assets/slides.js?v=6"></script><script src="assets/site.js?v=22"></script>{scripts}
+<script src="assets/data.js?v=10"></script><script src="assets/slides.js?v=6"></script><script src="assets/site.js?v=25"></script>{scripts}
 </body></html>'''
 
 W = {}
@@ -46,7 +46,7 @@ cards = [('programs.html', 'presentation', 'البرامج الإرشادية', 
          ('reports.html', 'file-chart-column', 'إعداد التقارير', 'أدخل بيانات البرنامج وارفع الصور، ويُخرج لك تقريرًا بشرائح احترافية.', 'تلقائي'),
          ('videos.html', 'circle-play', 'المنصة الرقمية', 'مكتبة مقاطع مرئية توعوية مرتبطة ببرامج الوحدة.', 'مرئيات')]
 home = f'''<section class="hero"><div class="wrap">
- <div class="htxt"><h1>منصة مَعين<br>للخدمات الإرشادية</h1>
+ <div class="htxt"><div class="greet" id="greet" hidden><span class="sun" aria-hidden="true"></span><b></b><span class="gt"></span></div><h1>منصة مَعين<br>للخدمات الإرشادية</h1>
  <p>دليل شامل لمشرف وحدة الخدمات الإرشادية</p>
  <div class="hbtns"><a class="b pri" href="programs.html">استعرض البرامج</a><a class="b ghost" href="forms.html">النماذج الإرشادية</a></div>
  <div class="pushbox" id="pushbox"><p>يصلك تنبيه على جوالك عند إضافة محتوى جديد.</p><button type="button">فعّل الإشعارات</button></div>
@@ -61,7 +61,14 @@ home = f'''<section class="hero"><div class="wrap">
   <path d="M74 136 C 70 214 118 250 160 250" fill="none" stroke="url(#gg)" stroke-width="16" stroke-linecap="round"/>
   <path d="M246 136 C 250 214 202 250 160 250" fill="none" stroke="#E8C27A" stroke-width="16" stroke-linecap="round"/>
  </svg><div class="hwm"><b>مَعين</b><span>وحدة الخدمات الإرشادية</span></div></div>
-</div></section>
+</div></section><section class="wk3" id="word" hidden><div class="in"><span class="t"><span class="wt">كلمة الأسبوع</span><em class="wn" hidden></em></span><p class="wx"></p><span class="s"><i class="wi"></i><span><b class="wa"></b><small class="wr"></small><small class="wo"></small></span></span><div class="ar">هل لديك كلمة لزملائك؟ <button type="button" class="lnk" id="shareW">شارك كلمتك</button></div></div></section>
+<div class="wdlg" id="wdlg" hidden><form class="wf" id="wform"><h3>شارك كلمة مع زملائك</h3><p class="wh">تصل كلمتك إلى مشرف المنصة، وقد تُنشر في «ضيف الأسبوع» باسمك.</p>
+<label>كلمتك<textarea name="text" rows="4" maxlength="600" required placeholder="نصيحة مهنية، تجربة، أو كلمة تحفيزية للزملاء المشرفين"></textarea></label>
+<div class="w2"><label>الاسم<input name="name" maxlength="60" required></label><label>الصفة<input name="role" maxlength="80" value="مشرف وحدة الخدمات الإرشادية"></label></div>
+<label>المنشأة<input name="org" maxlength="100"></label><div class="wph"><span class="pv" id="wpv"></span><label class="pb">صورتك (اختياري)<input type="file" accept="image/*" id="wpf" hidden></label><button type="button" class="lnk" id="wpx" hidden>إزالة</button></div><label>للتواصل (اختياري)<input name="contact" maxlength="80" placeholder="جوال أو بريد"></label>
+<input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="wn2">بإرسالك توافق على نشر كلمتك واسمك وصفتك ومنشأتك وصورتك (إن أرفقتها) في المنصة. تُحفظ مؤقتًا حتى تُنشر أو تُحذف، ولا يُنشر رقم التواصل.</p>
+<div class="wb"><button type="submit" class="b pri">إرسال</button><button type="button" class="b ghost2" id="wclose">إلغاء</button></div><p class="wm" role="status"></p></form></div>
 <section class="sec"><div class="wrap"><div class="shead"><h2>خدمات المنصة</h2><p>اختر الخدمة للانتقال إلى صفحتها.</p></div>
 <div class="svc">{''.join(f'<a class="card" href="{h}"><span class="ico">{ic(i, 28)}</span><h3>{t}</h3><p>{d}</p><span class="more"><em>{m}</em>الدخول {ic("arrow-left", 18)}</span></a>' for h, i, t, d, m in cards)}</div></div></section>
 <section class="sec alt"><div class="wrap about">
@@ -115,9 +122,12 @@ W['view.html'] = page('view.html', 'عرض البرنامج', '''<section class=
 <div class="stage" id="stage"><img id="vimg" alt=""><button class="nv nx" id="vnext" aria-label="الشريحة التالية">''' + ic('chevron-left', 30) + '''</button><button class="nv pv" id="vprev" aria-label="الشريحة السابقة">''' + ic('chevron-right', 30) + '''</button><span class="vc" id="vc"></span></div>
 <div class="thumbs" id="vth"></div><p class="note" id="vnote" role="status"></p></div></section>''', crumb=False)
 W['calendar.html'] = page('calendar.html', 'التقويم التدريبي', '''<section class="sec"><div class="wrap">
-<div class="cimgs"><button class="cimg" data-src="calendar/p-1.jpg" data-t="الفصل التدريبي الأول"><img src="calendar/p-1.jpg" alt="توزيع أسابيع الفصل التدريبي الأول"><span>الفصل التدريبي الأول</span></button>
-<button class="cimg" data-src="calendar/p-2.jpg" data-t="الفصل التدريبي الثاني"><img src="calendar/p-2.jpg" alt="توزيع أسابيع الفصل التدريبي الثاني"><span>الفصل التدريبي الثاني</span></button>
-<div class="cside"><p>اضغط على الصورة لعرض توزيع الأسابيع كاملاً.</p><a class="b pri" href="calendar/1448.pdf" download="التقويم التدريبي 1448.pdf" id="calDl">تحميل التقويم PDF</a></div></div>
+<div class="cimgs">
+<div class="cc"><button class="cimg" data-src="calendar/p-1.jpg" data-t="الفصل التدريبي الأول"><img src="calendar/p-1.jpg" alt="توزيع أسابيع الفصل التدريبي الأول"><span>الفصل التدريبي الأول</span></button><a class="cdl" href="calendar/p-1.jpg" download="الفصل التدريبي الأول 1448.jpg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>تحميل</a></div>
+<div class="cc"><button class="cimg" data-src="calendar/p-2.jpg" data-t="الفصل التدريبي الثاني"><img src="calendar/p-2.jpg" alt="توزيع أسابيع الفصل التدريبي الثاني"><span>الفصل التدريبي الثاني</span></button><a class="cdl" href="calendar/p-2.jpg" download="الفصل التدريبي الثاني 1448.jpg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>تحميل</a></div>
+<div class="cc"><button class="cimg" data-src="calendar/tvtc-1448.jpg" data-t="تقويم المؤسسة الرسمي"><img src="calendar/tvtc-1448.jpg" alt="التقويم التدريبي الرسمي للعام 1448/1449هـ"><span>تقويم المؤسسة الرسمي</span></button><a class="cdl" href="calendar/tvtc-1448.jpg" download="التقويم التدريبي الرسمي 1448.jpg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>تحميل</a></div>
+</div>
+<p class="chint">اضغط على أي تقويم لعرضه كاملاً. <a href="calendar/1448.pdf" download="توزيع أسابيع العام التدريبي 1448.pdf">تحميل توزيع الأسابيع كاملاً PDF</a></p>
 <nav class="cjump"><a href="#s1">الفصل التدريبي الأول</a><a href="#s2">الفصل التدريبي الثاني</a><a href="#s3">تقويم المؤسسة الرسمي</a></nav>
 <div id="calNow" class="calnow"></div><div id="cal"></div>
 <p class="calnote">* تُعتمد ضمن هذا التقويم الإجازات الإضافية التي تصدر من وزارة التعليم.</p></div></section>

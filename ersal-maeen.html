@@ -1,46 +1,140 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>إرسال إشعار | مَعين</title>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>لوحة تحكم مَعين</title>
+<link rel="icon" href="assets/icons/admin-192.png"><link rel="manifest" href="admin.json"><link rel="apple-touch-icon" href="assets/icons/admin-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="تحكم مَعين"><meta name="theme-color" content="#0B3345">
 <style>
 @font-face{font-family:D;src:url(fonts/din-r.woff2)}@font-face{font-family:D;font-weight:700;src:url(fonts/din-b.woff2)}
 *{box-sizing:border-box}body{margin:0;font-family:D,sans-serif;background:#F3F6F5;color:#1F2D36}
-header{background:#0B3345;color:#fff;padding:18px 20px;font-weight:700;font-size:20px}header small{display:block;font-weight:400;font-size:13px;color:#9DB4BD}
-main{max-width:560px;margin:20px auto;padding:0 16px}.card{background:#fff;border:1px solid #E1E8EC;border-radius:14px;padding:18px;margin-bottom:16px}
+header{background:#0B3345;color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px}header b{font-size:20px}header small{display:block;font-size:12px;color:#9DB4BD}
+header button{font:inherit;font-size:13px;background:none;border:1px solid #ffffff40;color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+main{max-width:620px;margin:18px auto 40px;padding:0 16px}
+.tabs{display:flex;gap:6px;background:#fff;border:1px solid #E1E8EC;border-radius:14px;padding:6px;margin-bottom:14px;position:sticky;top:8px;z-index:5}
+.tabs button{flex:1;font:inherit;font-weight:700;font-size:14px;border:0;background:none;border-radius:10px;padding:10px 4px;color:#0B3345;cursor:pointer;position:relative}
+.tabs button[aria-selected=true]{background:#0B3345;color:#fff}.tabs .bd{position:absolute;top:2px;left:6px;background:#C9962E;color:#0B3345;border-radius:999px;font-size:11px;min-width:18px;padding:0 5px;line-height:18px}
+.card{background:#fff;border:1px solid #E1E8EC;border-radius:14px;padding:18px;margin-bottom:14px}.card h2{margin:0 0 12px;font-size:17px;color:#0B3345}
 label{display:block;margin:0 0 12px;font-size:14px;color:#5B6B75}input,textarea{width:100%;margin-top:5px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #CFDDE3;border-radius:10px;color:#0B3345}
-button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 18px;cursor:pointer;background:#0B3345;color:#fff}button.g{background:#C9962E;color:#0B3345}button:disabled{opacity:.5}
-#out{margin-top:12px;font-size:15px;white-space:pre-line}.prev{border:1px solid #E1E8EC;border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;background:#F8FAFB}.prev img{width:36px;height:36px;border-radius:8px}.prev b{display:block;color:#0B3345}.prev span{font-size:14px;color:#5B6B75}
-details{font-size:14px;color:#5B6B75}code{display:block;direction:ltr;text-align:left;background:#0B3345;color:#E9C77E;padding:8px;border-radius:8px;word-break:break-all;margin:4px 0 10px;font-size:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ck{display:flex;gap:8px;align-items:center;font-size:14px;color:#0B3345}.ck input{width:auto;margin:0}
+.seg{display:flex;gap:8px;margin-bottom:14px}.seg button{flex:1;font:inherit;font-weight:700;padding:10px;border-radius:10px;border:1px solid #CFDDE3;background:#fff;color:#0B3345;cursor:pointer}.seg button[aria-pressed=true]{background:#1B8FA3;border-color:#1B8FA3;color:#fff}
+button.p{font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 18px;background:#0B3345;color:#fff;cursor:pointer}button.g{font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 18px;background:#C9962E;color:#0B3345;cursor:pointer}button.l{font:inherit;border:1px solid #CFDDE3;border-radius:10px;padding:10px 14px;background:#fff;color:#0B3345;cursor:pointer}
+button:disabled{opacity:.5}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.msg{margin-top:10px;font-weight:700;color:#1B8FA3;white-space:pre-line}
+.cur{background:#F3F6F5;border-radius:12px;padding:14px;font-size:15px;line-height:1.7;color:#0B3345}.cur small{display:block;color:#5B6B75;margin-top:6px}
+.it{border:1px solid #E1E8EC;border-radius:12px;padding:12px;margin-bottom:10px}.it p{margin:0 0 8px;line-height:1.7;color:#0B3345;white-space:pre-line}.it small{display:block;color:#5B6B75}.it .row button{padding:8px 14px;font-size:14px}
+.empty{color:#5B6B75;text-align:center;padding:20px}.prev{border:1px solid #E1E8EC;border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;background:#F8FAFB;margin-bottom:12px}.prev img{width:36px;height:36px;border-radius:8px}.prev b{display:block;color:#0B3345}.prev span{font-size:14px;color:#5B6B75}
+code{display:block;direction:ltr;text-align:left;background:#0B3345;color:#E9C77E;padding:8px;border-radius:8px;word-break:break-all;margin:4px 0 10px;font-size:12px}
+.login{max-width:420px;margin:60px auto;padding:0 16px}.stat{display:flex;gap:10px}.stat div{flex:1;background:#F3F6F5;border-radius:12px;padding:12px;text-align:center}.stat b{display:block;font-size:26px;color:#0B3345}.stat span{font-size:13px;color:#5B6B75}
+.ph{display:flex;align-items:center;gap:12px;margin-bottom:12px}.ph .pv{width:60px;height:60px;border-radius:50%;background:#EAF3F5 center/cover;border:2px dashed #CFDDE3;flex:none}.ph .pv.on{border:2px solid #C9962E}
+.ph label{display:inline-flex;margin:0;cursor:pointer;color:#1B8FA3;font-weight:700;border:1px solid #CFDDE3;border-radius:10px;padding:8px 14px}.it .im{width:44px;height:44px;border-radius:50%;object-fit:cover;float:left;margin-right:8px;border:2px solid #C9962E}
+.alr{background:#FBF4E6;border:1px solid #EAD9B4;border-radius:12px;padding:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px;font-size:14px;color:#0B3345}
+[hidden]{display:none!important}
 </style></head><body>
-<header>إرسال إشعار لمستخدمي مَعين<small>الصفحة خاصة. لا تشارك رابطها.</small></header>
-<main>
-<div class="card">
- <label>كلمة السر<input id="pw" type="password" autocomplete="current-password"></label>
- <label>العنوان<input id="t" maxlength="80" placeholder="مثال: نموذج جديد في مَعين"></label>
- <label>النص<textarea id="b" rows="3" maxlength="240" placeholder="مثال: أُضيف نموذج سجل الحالات اليومية"></textarea></label>
- <label>الرابط عند الضغط<input id="u" value="index.html" dir="ltr"></label>
- <div class="prev"><img src="assets/icons/icon-192.png" alt=""><div><b id="pt">العنوان</b><span id="pb">النص</span></div></div>
- <p style="display:flex;gap:10px;margin:14px 0 0"><button id="send">إرسال للجميع</button><button id="cnt" class="g" type="button">عدد المشتركين</button></p>
- <div id="out" role="status"></div>
+<header><div><b>لوحة تحكم مَعين</b><small>صفحة خاصة. لا تشارك رابطها.</small></div><button id="out" hidden>خروج</button></header>
+
+<section class="login" id="login"><div class="card"><h2>الدخول</h2><label>كلمة السر<input id="pw" type="password" autocomplete="current-password"></label><button class="p" id="enter" style="width:100%">دخول</button><div class="msg" id="lm"></div></div></section>
+
+<main id="app" hidden>
+<div class="tabs" role="tablist">
+ <button role="tab" data-t="word" aria-selected="true">كلمة الأسبوع</button>
+ <button role="tab" data-t="inbox" aria-selected="false">الواردة <span class="bd" id="ib" hidden></span></button>
+ <button role="tab" data-t="push" aria-selected="false">الإشعارات</button>
+ <button role="tab" data-t="more" aria-selected="false">المزيد</button>
 </div>
-<div class="card"><details><summary>توليد مفاتيح VAPID (مرة واحدة فقط عند الإعداد)</summary>
- <p>اضغط الزر وانسخ القيمتين إلى أسرار Cloudflare. لا تحفظها في المستودع، ولا تولّد مفاتيح جديدة بعد الإعداد لأن المشتركين الحاليين سيتوقف وصول الإشعارات لهم.</p>
- <button id="gen" type="button" class="g">توليد</button><div id="keys"></div></details></div>
+
+<div class="alr" id="alr"><span id="alrT">فعّل تنبيهًا يصلك على هذا الجهاز عند وصول كلمة جديدة.</span><button class="g" id="alrB" type="button">فعّل التنبيهات</button></div>
+<div data-p="word">
+ <div class="card"><h2>المنشورة الآن</h2><div class="cur" id="cur">—</div><div class="row"><button class="l" id="clearW">إخفاء الكلمة من الموقع</button></div></div>
+ <div class="card"><h2>نشر كلمة جديدة</h2>
+  <div class="seg"><button type="button" data-m="me" aria-pressed="true">كلمتي</button><button type="button" data-m="guest" aria-pressed="false">ضيف الأسبوع</button></div>
+  <label>الكلمة<textarea id="wt" rows="4" maxlength="600"></textarea></label>
+  <div class="two"><label>اسم الكاتب<input id="wn" maxlength="60"></label><label>الصفة<input id="wr" maxlength="80"></label></div>
+  <div class="two"><label>المنشأة (اختياري)<input id="wo" maxlength="100"></label><label>شارة الأسبوع (اختياري)<input id="ww" maxlength="20" placeholder="الأسبوع 15"></label></div>
+  <div class="ph"><span class="pv" id="wpv"></span><label>صورة الكاتب (اختياري)<input type="file" accept="image/*" id="wpf" hidden></label><button type="button" class="l" id="wpx" hidden>إزالة</button></div>
+  <label class="ck" id="okL" hidden><input type="checkbox" id="ok"> أخذت موافقة الكاتب على نشر اسمه</label>
+  <label class="ck" style="margin-top:8px"><input type="checkbox" id="wp" checked> أرسل إشعارًا للمشتركين بالكلمة الجديدة</label>
+  <input type="hidden" id="wf">
+  <div class="row" style="margin-top:14px"><button class="p" id="pub">نشر الكلمة</button></div><div class="msg" id="wm"></div>
+ </div>
+</div>
+
+<div data-p="inbox" hidden><div class="card"><h2>الكلمات الواردة من الزملاء</h2><div id="list"><div class="empty">…</div></div></div></div>
+
+<div data-p="push" hidden>
+ <div class="card"><h2>إرسال إشعار</h2>
+  <label>العنوان<input id="t" maxlength="80" placeholder="مثال: نموذج جديد في مَعين"></label>
+  <label>النص<textarea id="b" rows="3" maxlength="240" placeholder="مثال: أُضيف نموذج سجل الحالات اليومية"></textarea></label>
+  <label>الرابط عند الضغط<input id="u" value="index.html" dir="ltr"></label>
+  <div class="prev"><img src="assets/icons/icon-192.png" alt=""><div><b id="pt">العنوان</b><span id="pb">النص</span></div></div>
+  <button class="p" id="send">إرسال للجميع</button><div class="msg" id="out2"></div></div>
+</div>
+
+<div data-p="more" hidden>
+ <div class="card"><h2>الإحصاءات</h2><div class="stat"><div><b id="sc">—</b><span>جهاز مشترك بالإشعارات</span></div><div><b id="sic">—</b><span>كلمة واردة</span></div></div></div>
+ <div class="card"><details><summary>توليد مفاتيح VAPID (مرة واحدة فقط عند الإعداد)</summary>
+ <p>لا تستخدمه بعد الإعداد، لأن المشتركين الحاليين يتوقف وصول الإشعارات لهم.</p><button class="g" id="gen" type="button">توليد</button><div id="keys"></div></details></div>
+</div>
 </main>
 <script>
-const $ = id => document.getElementById(id), out = $('out');
+const $ = id => document.getElementById(id), ME = { n: 'عبدالرحمن الحمودي', r: 'مشرف وحدة الخدمات الإرشادية', o: '' };
+let PW = sessionStorage.getItem('mpw') || '', WP = '';
+const api = async (path, o) => { const r = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ password: PW }, o || {})) }); const j = await r.json().catch(() => ({ error: 'خطأ في الاتصال' })); if (!r.ok) { if (r.status === 401) logout(); throw new Error(j.error || 'خطأ'); } return j; };
+function logout() { PW = ''; sessionStorage.removeItem('mpw'); $('app').hidden = true; $('out').hidden = true; $('login').hidden = false; }
+async function enter() { PW = $('pw').value || PW; $('lm').textContent = '…'; try { const j = await api('api/send', { count: 1 }); sessionStorage.setItem('mpw', PW); $('login').hidden = true; $('app').hidden = false; $('out').hidden = false; $('sc').textContent = j.count; loadWord(); loadInbox(); alrState().catch(() => {}); if (location.hash === '#inbox') document.querySelector('.tabs button[data-t=inbox]').click(); } catch (e) { $('lm').textContent = e.message; } }
+$('enter').onclick = enter; $('pw').onkeydown = e => { if (e.key === 'Enter') enter(); }; $('out').onclick = logout; if (PW) enter();
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b)); document.querySelectorAll('[data-p]').forEach(p => p.hidden = p.dataset.p !== b.dataset.t); if (b.dataset.t === 'inbox') loadInbox(); });
+// word
+let mode = 'me'; const setMode = m => { mode = m; document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.m === m)); $('okL').hidden = m !== 'guest'; if (m === 'me') { $('wn').value = ME.n; $('wr').value = ME.r; $('wo').value = ME.o; $('wf').value = ''; try { WP = localStorage.getItem('maeen-myphoto') || ''; } catch (e) {} if (typeof showP === 'function') showP(); } else if (!$('wf').value) { $('wn').value = ''; $('wr').value = 'مشرف وحدة الخدمات الإرشادية'; $('wo').value = ''; WP = ''; if (typeof showP === 'function') showP(); } };
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => setMode(b.dataset.m)); setMode('me');
+async function loadWord() { try { const w = await (await fetch('api/word', { cache: 'no-store' })).json(); $('cur').innerHTML = w.text ? '' : 'لا توجد كلمة منشورة.'; if (w.text) { $('cur').textContent = '«' + w.text + '»'; const s = document.createElement('small'); s.textContent = (w.guest ? 'ضيف الأسبوع: ' : 'كلمة الأسبوع: ') + w.name + (w.org ? ' — ' + w.org : '') + ' · ' + w.date; $('cur').appendChild(s); if (w.photo) { const im = document.createElement('img'); im.src = w.photo; im.style.cssText = 'width:44px;height:44px;border-radius:50%;object-fit:cover;float:left;border:2px solid #C9962E'; $('cur').prepend(im); } } } catch (e) {} }
+$('clearW').onclick = async () => { if (!confirm('إخفاء الكلمة من الصفحة الرئيسية؟')) return; await api('api/word', { clear: 1 }); loadWord(); };
+async function pushAll(title, body, url, out) { let c = null, s = 0; do { const j = await api('api/send', { title, body, url, cursor: c }); s += j.sent; c = j.cursor; } while (c); out.textContent += `\nوصل الإشعار إلى ${s} جهاز`; }
+$('pub').onclick = async () => { const m = $('wm');
+  if (!$('wt').value.trim() || !$('wn').value.trim()) { m.textContent = 'اكتب الكلمة واسم الكاتب.'; return; }
+  if (mode === 'guest' && !$('ok').checked) { m.textContent = 'أكّد أخذ موافقة الكاتب.'; return; }
+  $('pub').disabled = true; m.textContent = 'جارٍ النشر…';
+  try { await api('api/word', { text: $('wt').value, name: $('wn').value, role: $('wr').value, org: $('wo').value, week: $('ww').value, guest: mode === 'guest', fromId: $('wf').value, photo: WP });
+    m.textContent = 'نُشرت الكلمة في الصفحة الرئيسية ✓';
+    if ($('wp').checked) await pushAll(mode === 'guest' ? 'ضيف الأسبوع في مَعين' : 'كلمة الأسبوع في مَعين', $('wn').value + ': ' + $('wt').value.slice(0, 110) + ($('wt').value.length > 110 ? '…' : ''), 'index.html#word', m);
+    $('wt').value = ''; $('ok').checked = false; $('wf').value = ''; loadWord(); loadInbox();
+  } catch (e) { m.textContent = e.message; }
+  $('pub').disabled = false; };
+// inbox
+let INB = [];
+async function loadInbox() { try { const j = await api('api/inbox'); INB = j.items; $('ib').textContent = INB.length; $('ib').hidden = !INB.length; $('sic').textContent = INB.length;
+  $('list').innerHTML = INB.length ? '' : '<div class="empty">لا توجد كلمات واردة.</div>';
+  INB.forEach(x => { const d = document.createElement('div'); d.className = 'it'; const p = document.createElement('p'); p.textContent = x.text; const s = document.createElement('small'); s.textContent = `${x.name} · ${x.role || ''}${x.org ? ' · ' + x.org : ''}`; const s2 = document.createElement('small'); s2.textContent = `${x.contact ? 'للتواصل: ' + x.contact + ' · ' : ''}${x.date}`;
+    if (x.photo) { const im = document.createElement('img'); im.className = 'im'; im.src = x.photo; im.alt = ''; d.appendChild(im); }
+    const r = document.createElement('div'); r.className = 'row'; const a = document.createElement('button'); a.className = 'p'; a.textContent = 'انشرها'; const del = document.createElement('button'); del.className = 'l'; del.textContent = 'حذف';
+    a.onclick = () => { setMode('guest'); $('wt').value = x.text; $('wn').value = x.name; $('wr').value = x.role || ''; $('wo').value = x.org || ''; $('wf').value = x.id; $('ok').checked = true; WP = x.photo || ''; showP(); document.querySelector('.tabs button[data-t=word]').click(); scrollTo(0, 0); };
+    del.onclick = async () => { if (!confirm('حذف هذه الكلمة؟')) return; await api('api/inbox', { del: x.id }); loadInbox(); };
+    r.append(a, del); d.append(p, s, s2, r); $('list').appendChild(d); });
+} catch (e) {} }
+// push
 const up = () => { $('pt').textContent = $('t').value || 'العنوان'; $('pb').textContent = $('b').value || 'النص'; }; $('t').oninput = up; $('b').oninput = up;
-async function call(o) { const r = await fetch('api/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ password: $('pw').value }, o)) }); const j = await r.json().catch(() => ({ error: 'خطأ في الاتصال' })); if (!r.ok) throw new Error(j.error || 'خطأ'); return j; }
-$('cnt').onclick = async () => { out.textContent = '…'; try { const j = await call({ count: 1 }); out.textContent = 'عدد الأجهزة المشتركة: ' + j.count; } catch (e) { out.textContent = e.message; } };
-$('send').onclick = async () => {
-  if (!$('t').value.trim()) { out.textContent = 'اكتب العنوان.'; return; }
-  if (!confirm('إرسال الإشعار لكل المشتركين؟')) return;
+$('send').onclick = async () => { if (!$('t').value.trim()) { $('out2').textContent = 'اكتب العنوان.'; return; } if (!confirm('إرسال الإشعار لكل المشتركين؟')) return;
   $('send').disabled = true; let c = null, s = 0, f = 0, rm = 0;
-  try { do { const j = await call({ title: $('t').value.trim(), body: $('b').value.trim(), url: $('u').value.trim() || 'index.html', cursor: c }); s += j.sent; f += j.failed; rm += j.removed; c = j.cursor; out.textContent = `جارٍ الإرسال… وصل ${s}`; } while (c);
-    out.textContent = `تم الإرسال ✓\nوصل: ${s}\nتعذّر: ${f}\nأجهزة ألغت اشتراكها وحُذفت: ${rm}`; } catch (e) { out.textContent = e.message; }
-  $('send').disabled = false;
-};
-$('gen').onclick = async () => { const kp = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign']);
-  const enc = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  const pub = enc(await crypto.subtle.exportKey('raw', kp.publicKey)), priv = (await crypto.subtle.exportKey('jwk', kp.privateKey)).d;
-  $('keys').innerHTML = `<p>VAPID_PUBLIC</p><code>${pub}</code><p>VAPID_PRIVATE</p><code>${priv}</code>`; };
+  try { do { const j = await api('api/send', { title: $('t').value.trim(), body: $('b').value.trim(), url: $('u').value.trim() || 'index.html', cursor: c }); s += j.sent; f += j.failed; rm += j.removed; c = j.cursor; $('out2').textContent = `جارٍ الإرسال… وصل ${s}`; } while (c);
+    $('out2').textContent = `تم الإرسال ✓\nوصل: ${s}\nتعذّر: ${f}\nأجهزة ألغت اشتراكها وحُذفت: ${rm}`; } catch (e) { $('out2').textContent = e.message; }
+  $('send').disabled = false; };
+
+// ---- photo for the published word
+try { const mp = localStorage.getItem('maeen-myphoto'); if (mp) WP = mp; } catch (e) {}
+function showP() { $('wpv').style.backgroundImage = WP ? `url(${WP})` : ''; $('wpv').classList.toggle('on', !!WP); $('wpx').hidden = !WP; }
+const shrink = file => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { const S = 240, c = document.createElement('canvas'); c.width = c.height = S; const m = Math.min(im.width, im.height); c.getContext('2d').drawImage(im, (im.width - m) / 2, (im.height - m) / 2, m, m, 0, 0, S, S); ok(c.toDataURL('image/jpeg', .82)); }; im.onerror = no; im.src = r.result; }; r.readAsDataURL(file); });
+$('wpf').onchange = async e => { const f = e.target.files[0]; if (!f) return; WP = await shrink(f); if (mode === 'me') try { localStorage.setItem('maeen-myphoto', WP); } catch (x) {} showP(); e.target.value = ''; };
+$('wpx').onclick = () => { WP = ''; if (mode === 'me') try { localStorage.removeItem('maeen-myphoto'); } catch (x) {} showP(); };
+// ---- admin device alerts
+const b64 = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); };
+async function alrState() { const T = $('alrT'), B = $('alrB'); const ios = /iPhone|iPad|iPod/.test(navigator.userAgent), st = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (!('serviceWorker' in navigator) || !('PushManager' in window)) { if (ios && !st) { T.textContent = 'لتصلك تنبيهات الواردة على الآيفون: أضف هذه الصفحة للشاشة الرئيسية (مشاركة ← إضافة إلى الصفحة الرئيسية)، ثم افتحها من أيقونتها.'; B.hidden = true; } else { $('alr').hidden = true; } return; }
+  const r = await navigator.serviceWorker.register('sw.js'), sub = await (await navigator.serviceWorker.ready).pushManager.getSubscription();
+  if (sub && Notification.permission === 'granted' && localStorage.getItem('maeen-adm') === '1') { T.textContent = 'تنبيهات الواردة مفعّلة على هذا الجهاز ✓'; B.textContent = 'إيقاف'; } else { T.textContent = 'فعّل تنبيهًا يصلك على هذا الجهاز عند وصول كلمة جديدة.'; B.textContent = 'فعّل التنبيهات'; } }
+$('alrB').onclick = async () => { const B = $('alrB'); B.disabled = true;
+  try { const reg = await navigator.serviceWorker.ready; let s = await reg.pushManager.getSubscription();
+    if (B.textContent === 'إيقاف') { if (s) await api('api/admsub', { sub: s.toJSON(), off: 1 }); localStorage.removeItem('maeen-adm'); }
+    else { if ((await Notification.requestPermission()) !== 'granted') throw new Error('لم تُمنح الصلاحية'); if (!s) { const k = (await (await fetch('api/vapid')).json()).key; s = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(k) }); }
+      await api('api/admsub', { sub: s.toJSON() }); localStorage.setItem('maeen-adm', '1'); }
+  } catch (e) { $('alrT').textContent = e.message || 'تعذّر التفعيل'; }
+  B.disabled = false; alrState(); };
+
+$('gen').onclick = async () => { const kp = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign']); const enc = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  $('keys').innerHTML = `<p>VAPID_PUBLIC</p><code>${enc(await crypto.subtle.exportKey('raw', kp.publicKey))}</code><p>VAPID_PRIVATE</p><code>${(await crypto.subtle.exportKey('jwk', kp.privateKey)).d}</code>`; };
 </script>
 </body></html>
