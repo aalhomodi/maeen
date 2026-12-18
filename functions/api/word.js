@@ -1,8 +1,16 @@
 // Weekly word: GET is public; POST (admin) publishes or clears it.
 import { J, isAdmin, clip } from '../_lib/auth.js';
 export async function onRequestGet({ env }) {
-  const w = env.SUBS ? await env.SUBS.get('w:current') : null;
-  return new Response(w || '{}', { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=60' } });
+  const H = { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=60' };
+  if (!env.SUBS) return new Response('{}', { headers: H });
+  const auto = JSON.parse((await env.SUBS.get('w:auto')) || '{}');
+  if (auto.on) { const l = await env.SUBS.list({ prefix: 'pool:' });
+    if (l.keys.length) { const slot = Math.floor(Date.now() / (Math.max(1, auto.hours || 24) * 3600e3));
+      // shuffled order per cycle so it feels random but stays the same for everyone during the slot
+      const n = l.keys.length, cyc = Math.floor(slot / n), ord = l.keys.map((k, i) => ({ k: k.name, r: Math.sin((i + 1) * 9301 + cyc * 49297) })).sort((a, b) => a.r - b.r);
+      const v = await env.SUBS.get(ord[slot % n].k); if (v) { const w = JSON.parse(v); w.auto = 1; return new Response(JSON.stringify(w), { headers: H }); } } }
+  const w = await env.SUBS.get('w:current');
+  return new Response(w || '{}', { headers: H });
 }
 export async function onRequestPost({ request, env }) {
   let q; try { q = await request.json(); } catch (e) { return J({ error: 'bad' }, 400); }

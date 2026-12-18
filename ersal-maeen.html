@@ -27,6 +27,9 @@ code{display:block;direction:ltr;text-align:left;background:#0B3345;color:#E9C77
 .bank{border:1px solid #E1E8EC;border-radius:12px;padding:10px;margin-bottom:12px;max-height:420px;overflow:auto;background:#F8FAFB}
 .bf{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;position:sticky;top:-10px;background:#F8FAFB;padding:6px 0}.bf button{font:inherit;font-size:13px;border:1px solid #CFDDE3;background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;color:#0B3345}.bf button[aria-pressed=true]{background:#0B3345;color:#fff;border-color:#0B3345}
 .bi{background:#fff;border:1px solid #E1E8EC;border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer}.bi:hover{border-color:#1B8FA3}.bi em{font-style:normal;font-size:12px;font-weight:700;color:#0B3345;background:#FBF4E6;border-radius:6px;padding:1px 8px}.bi p{margin:6px 0 0;font-size:14px;line-height:1.7;color:#1F2D36}
+.rot{display:flex;gap:12px;align-items:center}.rot b{display:block;color:#0B3345;font-size:15px}.rot small{color:#5B6B75;font-size:13px}
+.sw{position:relative;display:inline-block!important;width:52px;height:30px;margin:0!important;flex:none}.sw input{opacity:0;width:0;height:0}.sw span{position:absolute;inset:0;background:#CFDDE3;border-radius:30px;transition:.2s;cursor:pointer}.sw span:before{content:"";position:absolute;width:24px;height:24px;top:3px;right:3px;background:#fff;border-radius:50%;transition:.2s}.sw input:checked+span{background:#1B8FA3}.sw input:checked+span:before{transform:translateX(-22px)}
+details summary{cursor:pointer;color:#1B8FA3;font-weight:700;margin-top:6px}.pi{display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid #E1E8EC;padding:10px 0;font-size:14px}.pi p{margin:0;flex:1;line-height:1.6;color:#0B3345}.pi small{display:block;color:#5B6B75}.pi button{flex:none;padding:6px 12px;font-size:13px}
 [hidden]{display:none!important}
 </style></head><body>
 <header><div><b>لوحة تحكم مَعين</b><small>صفحة خاصة. لا تشارك رابطها.</small></div><button id="out" hidden>خروج</button></header>
@@ -43,6 +46,11 @@ code{display:block;direction:ltr;text-align:left;background:#0B3345;color:#E9C77
 
 <div class="alr" id="alr"><span id="alrT">فعّل تنبيهًا يصلك على هذا الجهاز عند وصول كلمة جديدة.</span><button class="g" id="alrB" type="button">فعّل التنبيهات</button></div>
 <div data-p="word">
+ <div class="card"><h2>الاختيار العشوائي</h2>
+  <div class="rot"><label class="sw"><input type="checkbox" id="aOn"><span></span></label><div><b>اختيار عشوائي من قائمة التدوير</b><small id="aSt">متوقف: تظهر الكلمة التي تنشرها يدويًا.</small></div></div>
+  <label style="margin-top:12px">مدة بقاء كل كلمة<select id="aH"><option value="12">12 ساعة</option><option value="24" selected>24 ساعة</option><option value="48">يومان</option><option value="72">3 أيام</option><option value="168">أسبوع</option></select></label>
+  <details id="poolD"><summary>قائمة التدوير (<span id="pc">0</span>)</summary><div id="pool"></div></details>
+ </div>
  <div class="card"><h2>المنشورة الآن</h2><div class="cur" id="cur">—</div><div class="row"><button class="l" id="clearW">إخفاء الكلمة من الموقع</button></div></div>
  <div class="card"><h2>نشر كلمة جديدة</h2>
   <div class="seg"><button type="button" data-m="me" aria-pressed="true">باسمي</button><button type="button" data-m="guest" aria-pressed="false">كاتب ضيف</button></div>
@@ -56,7 +64,7 @@ code{display:block;direction:ltr;text-align:left;background:#0B3345;color:#E9C77
   <label class="ck" id="okL" hidden><input type="checkbox" id="ok"> أخذت موافقة الكاتب على نشر اسمه</label>
   <label class="ck" style="margin-top:8px"><input type="checkbox" id="wp" checked> أرسل إشعارًا للمشتركين بالكلمة الجديدة</label>
   <input type="hidden" id="wf">
-  <div class="row" style="margin-top:14px"><button class="p" id="pub">نشر الكلمة</button></div><div class="msg" id="wm"></div>
+  <div class="row" style="margin-top:14px"><button class="p" id="pub">نشر الكلمة</button><button class="l" id="toPool" type="button">أضفها لقائمة التدوير</button></div><div class="msg" id="wm"></div>
  </div>
 </div>
 
@@ -82,7 +90,7 @@ const $ = id => document.getElementById(id), ME = { n: 'عبدالرحمن ال�
 let PW = sessionStorage.getItem('mpw') || '', WP = '';
 const api = async (path, o) => { const r = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ password: PW }, o || {})) }); const j = await r.json().catch(() => ({ error: 'خطأ في الاتصال' })); if (!r.ok) { if (r.status === 401) logout(); throw new Error(j.error || 'خطأ'); } return j; };
 function logout() { PW = ''; sessionStorage.removeItem('mpw'); $('app').hidden = true; $('out').hidden = true; $('login').hidden = false; }
-async function enter() { PW = $('pw').value || PW; $('lm').textContent = '…'; try { const j = await api('api/send', { count: 1 }); sessionStorage.setItem('mpw', PW); $('login').hidden = true; $('app').hidden = false; $('out').hidden = false; $('sc').textContent = j.count; loadWord(); loadInbox(); alrState().catch(() => {}); if (location.hash === '#inbox') document.querySelector('.tabs button[data-t=inbox]').click(); } catch (e) { $('lm').textContent = e.message; } }
+async function enter() { PW = $('pw').value || PW; $('lm').textContent = '…'; try { const j = await api('api/send', { count: 1 }); sessionStorage.setItem('mpw', PW); $('login').hidden = true; $('app').hidden = false; $('out').hidden = false; $('sc').textContent = j.count; loadWord(); loadInbox(); loadPool(); alrState().catch(() => {}); if (location.hash === '#inbox') document.querySelector('.tabs button[data-t=inbox]').click(); } catch (e) { $('lm').textContent = e.message; } }
 $('enter').onclick = enter; $('pw').onkeydown = e => { if (e.key === 'Enter') enter(); }; $('out').onclick = logout; if (PW) enter();
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b)); document.querySelectorAll('[data-p]').forEach(p => p.hidden = p.dataset.p !== b.dataset.t); if (b.dataset.t === 'inbox') loadInbox(); });
 // word
@@ -114,7 +122,8 @@ async function loadInbox() { try { const j = await api('api/inbox'); INB = j.ite
     const r = document.createElement('div'); r.className = 'row'; const a = document.createElement('button'); a.className = 'p'; a.textContent = 'انشرها'; const del = document.createElement('button'); del.className = 'l'; del.textContent = 'حذف';
     a.onclick = () => { setMode('guest'); $('wt').value = x.text; $('wn').value = x.name; $('wr').value = x.role || ''; $('wo').value = x.org || ''; $('wf').value = x.id; $('ok').checked = true; WP = x.photo || ''; showP(); document.querySelector('.tabs button[data-t=word]').click(); scrollTo(0, 0); };
     del.onclick = async () => { if (!confirm('حذف هذه الكلمة؟')) return; await api('api/inbox', { del: x.id }); loadInbox(); };
-    r.append(a, del); d.append(p, s, s2, r); $('list').appendChild(d); });
+    const ap = document.createElement('button'); ap.className = 'l'; ap.textContent = 'للتدوير'; ap.onclick = async () => { await api('api/pool', { add: { text: x.text, name: x.name, role: x.role, org: x.org, guest: true, title: 'همسة زميل', photo: x.photo }, fromId: x.id }); loadInbox(); loadPool(); };
+    r.append(a, ap, del); d.append(p, s, s2, r); $('list').appendChild(d); });
 } catch (e) {} }
 // push
 const up = () => { $('pt').textContent = $('t').value || 'العنوان'; $('pb').textContent = $('b').value || 'النص'; }; $('t').oninput = up; $('b').oninput = up;
@@ -178,6 +187,20 @@ function drawBank() { const ws = ['الكل', ...new Set(BANK.map(b => b.w))];
 $('bankB').onclick = () => { $('bank').hidden = !$('bank').hidden; if (!$('bank').hidden) drawBank(); };
 $('bf').onclick = e => { if (e.target.tagName === 'BUTTON') { bw = e.target.textContent; drawBank(); } };
 $('bl').onclick = e => { const it = e.target.closest('.bi'); if (!it) return; const b = BANK[+it.dataset.i]; $('wt').value = b.t; if (b.w !== 'أي وقت' && b.w !== 'العناية بالذات') $('ww').value = b.w; $('bank').hidden = true; $('wt').focus(); };
+
+
+// ---- rotation pool
+async function loadPool() { try { const j = await api('api/pool'); $('aOn').checked = j.auto.on; $('aH').value = String(j.auto.hours || 24); $('pc').textContent = j.items.length;
+  $('aSt').textContent = j.auto.on ? (j.items.length ? `يعمل: كلمة عشوائية من ${j.items.length} تتغير كل ${$('aH').selectedOptions[0].text}.` : 'مفعّل، لكن القائمة فاضية؛ أضف كلمات لها.') : 'متوقف: تظهر الكلمة التي تنشرها يدويًا.';
+  $('pool').innerHTML = j.items.length ? '' : '<div class="empty">القائمة فاضية. أضف من الواردة أو من نموذج النشر.</div>';
+  j.items.forEach(x => { const d = document.createElement('div'); d.className = 'pi'; const p = document.createElement('p'); p.textContent = x.text; const sm = document.createElement('small'); sm.textContent = (x.title ? x.title + ' · ' : '') + x.name; p.appendChild(sm); const b = document.createElement('button'); b.className = 'l'; b.textContent = 'إزالة'; b.onclick = async () => { await api('api/pool', { del: x.id }); loadPool(); }; d.append(p, b); $('pool').appendChild(d); });
+} catch (e) {} }
+const saveAuto = async () => { await api('api/pool', { auto: { on: $('aOn').checked, hours: +$('aH').value } }); loadPool(); };
+$('aOn').onchange = saveAuto; $('aH').onchange = () => { if ($('aOn').checked) saveAuto(); };
+const curItem = () => ({ text: $('wt').value, name: $('wn').value, role: $('wr').value, org: $('wo').value, guest: mode === 'guest', title: ttlV(), photo: WP });
+$('toPool').onclick = async () => { const m = $('wm'); if (!$('wt').value.trim() || !$('wn').value.trim()) { m.textContent = 'اكتب الكلمة واسم الكاتب.'; return; }
+  if (mode === 'guest' && !$('ok').checked) { m.textContent = 'أكّد أخذ موافقة الكاتب.'; return; }
+  try { await api('api/pool', { add: curItem(), fromId: $('wf').value }); m.textContent = 'أُضيفت لقائمة التدوير ✓'; $('wt').value = ''; $('wf').value = ''; loadPool(); loadInbox(); } catch (e) { m.textContent = e.message; } };
 
 $('gen').onclick = async () => { const kp = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign']); const enc = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   $('keys').innerHTML = `<p>VAPID_PUBLIC</p><code>${enc(await crypto.subtle.exportKey('raw', kp.publicKey))}</code><p>VAPID_PRIVATE</p><code>${(await crypto.subtle.exportKey('jwk', kp.privateKey)).d}</code>`; };
