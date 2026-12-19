@@ -328,3 +328,4 @@ img{max-width:100%}
 @media(min-width:761px){.greet{border-radius:999px;white-space:nowrap}}
 @media(max-width:760px){.greet{display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:2px;padding:8px 14px 8px 10px}.greet .sun{grid-row:span 2;align-self:center}.greet b{font-size:14px;line-height:1.4}.greet .gt{font-size:12.5px;line-height:1.6}}
 .pushbox button{font-size:15px;padding:9px 22px;border-width:1.5px}
+.pushbox.on button{font-size:12.5px;padding:5px 14px;border-color:#ffffff33;color:#9FB8C2;border-width:1px}

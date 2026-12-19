@@ -242,17 +242,17 @@ if (document.getElementById('msgs')) {
   if (ios && !standalone) { btn.onclick = () => set('على الآيفون: أضف مَعين إلى الشاشة الرئيسية أولاً (مشاركة ← إضافة إلى الصفحة الرئيسية)، ثم افتحه من الأيقونة وفعّل الإشعارات.'); return; }
   if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) { box.hidden = true; return; }
   const b64 = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); };
-  async function state() { const r = await navigator.serviceWorker.ready, s = await r.pushManager.getSubscription(); if (s && Notification.permission === 'granted') box.hidden = true; else set('', 'فعّل الإشعارات'); return s; }
+  async function state() { const r = await navigator.serviceWorker.ready, s = await r.pushManager.getSubscription(); box.hidden = false; if (s && Notification.permission === 'granted') { box.classList.add('on'); set('', 'الإشعارات مفعّلة ✓ · إيقاف'); } else { box.classList.remove('on'); set('', 'فعّل الإشعارات'); } return s; }
   state().catch(() => {});
   btn.onclick = async () => {
     btn.disabled = true;
     try { const r = await navigator.serviceWorker.ready; let s = await r.pushManager.getSubscription();
-      if (s) { await fetch('api/subscribe', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint: s.endpoint }) }).catch(() => {}); await s.unsubscribe(); await state(); btn.disabled = false; return; }
+      if (s) { if (!confirm('إيقاف الإشعارات على هذا الجهاز؟')) { btn.disabled = false; return; } await fetch('api/subscribe', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint: s.endpoint }) }).catch(() => {}); await s.unsubscribe(); await state(); btn.disabled = false; return; }
       if ((await Notification.requestPermission()) !== 'granted') { set('لم تُمنح الصلاحية. فعّلها من إعدادات الجهاز ثم حاول مرة أخرى.', null, false); return; }
       const k = (await (await fetch('api/vapid', { cache: 'no-store' })).json()).key; if (!k) throw 0;
       s = await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(k) });
       const ok = (await fetch('api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(s.toJSON()) })).ok; if (!ok) throw 0;
-      box.hidden = false; set('تم تفعيل الإشعارات ✓', null, true); setTimeout(() => box.hidden = true, 2500); return;
+      await state(); btn.disabled = false; return;
     } catch (e) { set('تعذّر التفعيل الآن. حاول لاحقًا.', 'فعّل الإشعارات'); }
     btn.disabled = false;
   };
