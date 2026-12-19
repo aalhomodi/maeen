@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مَعين — وحدة الخدمات الإرشادية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: official, warm, practical — a counselor's toolkit
+   IDEA: «مَعين» — a spring the counselor draws from: programs, posters, forms
+   PICTURE: teal band with the TVTC eight-point star motif and the kit's three compartments
+   COLOUR/TYPE: TVTC navy + teal, each program keeps its own accent; DIN Next / IBM Plex Sans Arabic
+   LAYOUT: hero band, sticky section links, deck grid, posters, grouped forms, footer */
+:root{color-scheme:light dark;--bg:light-dark(#F4F7F8,#0A1F28);--card:light-dark(#fff,#11303C);--ink:light-dark(#0B3345,#E6F1F4);--mute:light-dark(#55606A,#9FB6BF);--line:light-dark(#D6E2E6,#21495A);--teal:#25758E;--navy:#0B3345;--mint:#5CD6C8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'DIN Next LT Arabic','IBM Plex Sans Arabic',Tahoma,sans-serif;overflow-x:clip}
+a{color:inherit}.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.15;margin:0 0 6px}.lead{color:var(--mute);margin:0 0 24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:linear-gradient(135deg,#0B3345 0%,#14506A 60%,#25758E 100%);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;padding-top:28px;padding-bottom:44px}
+.hero img{width:170px;display:block;filter:brightness(0) invert(1);opacity:.95;margin-bottom:30px}
+.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.08;margin:0 0 12px;text-wrap:balance}
+.hero p{color:#CFE6EB;font-size:17px;max-width:520px;margin:0 0 22px}
+.stats{display:flex;gap:28px;flex-wrap:wrap}.stats b{display:block;font-size:30px;color:var(--mint);line-height:1}.stats span{font-size:13px;color:#BFDCE3}
+.kit{position:relative;aspect-ratio:1;max-width:380px;justify-self:center;width:100%}
+.kit svg{width:100%;height:100%}
+.credit{position:absolute;left:max(4vw,16px);bottom:12px;display:flex;flex-direction:column;align-items:flex-end;line-height:1.5;font-size:12.5px;color:#9FD9D2}.credit b{color:#fff;font-weight:500}
+@media(max-width:760px){.credit{position:static;padding:0 16px 14px}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.kit{max-width:240px;order:-1}.hero img{margin-bottom:14px}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <img alt="المؤسسة العامة للتدريب التقني والمهني" src="data:image/png;base64,@@LOGO@@">
+      <h1>مَعين</h1>
+      <div style="font-size:20px;color:#5CD6C8;font-weight:500;margin:-4px 0 14px">منصة وحدة الخدمات الإرشادية</div>
+      <p>كل ما يحتاجه المرشد في مكان واحد: برامج توعوية جاهزة للعرض، ومنشورات، ونماذج إرشادية تُعبّأ إلكترونيًا وتُطبع.</p>
+      <div class="stats"><div><b>10</b><span>برامج</span></div><div><b>50</b><span>منشورًا</span></div><div><b>16</b><span>نموذجًا</span></div></div>
+    </div>
+    <div class="kit" aria-hidden="true">
+      <svg viewBox="0 0 200 200">
+        <defs><g id="st"><rect x="-40" y="-40" width="80" height="80" rx="4"/><rect x="-40" y="-40" width="80" height="80" rx="4" transform="rotate(45)"/></g></defs>
+        <use href="#st" transform="translate(100 100) scale(1.15)" fill="none" stroke="#5CD6C8" stroke-width="1.2" opacity=".6"/>
+        <use href="#st" transform="translate(100 100) scale(.82)" fill="#ffffff" opacity=".07"/>
+        <g transform="translate(58 70)"><rect width="84" height="64" rx="8" fill="#5CD6C8"/><rect y="0" width="84" height="18" rx="8" fill="#2FA79A"/><rect x="32" y="-10" width="20" height="14" rx="4" fill="none" stroke="#5CD6C8" stroke-width="4"/>
+          <rect x="10" y="28" width="18" height="26" rx="3" fill="#0B3345" opacity=".85"/><rect x="33" y="28" width="18" height="26" rx="3" fill="#fff" opacity=".9"/><rect x="56" y="28" width="18" height="26" rx="3" fill="#E0A13A"/></g>
+      </svg>
+    </div>
+  </div>
+  <div class="credit"><span>إعداد وتصميم: <b>عبدالرحمن الحمودي</b></span><span>© 2026 جميع الحقوق محفوظة</span></div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+.nav a{flex:none;text-decoration:none;padding:10px 16px;border-radius:999px;font-weight:500;font-size:15px;min-height:44px;display:flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{background:var(--card);outline:none;box-shadow:inset 0 0 0 2px var(--teal)}
+.note{font-size:13px;color:var(--mute);padding:6px 0}
+</style>
+<nav class="nav"><div class="wrap"><a href="#programs">البرامج التوعوية</a><a href="#posters">المنشورات</a><a href="#forms">النماذج الإرشادية</a><a href="#reports">منشئ التقارير</a><a href="#videos">المنصة الرقمية</a></div></nav>
+
+<style>
+section{padding:clamp(30px,5vw,60px) 0}
+.decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.deck{background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.deck .cv{height:118px;background:var(--c);position:relative;padding:16px 18px;color:#fff;display:flex;align-items:flex-end}
+.deck .cv svg{position:absolute;inset-inline-start:-20px;top:-20px;width:130px;height:130px;opacity:.22}
+.deck .cv b{font-size:21px;line-height:1.2;position:relative}
+.deck .bd{padding:14px 18px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.deck p{margin:0;color:var(--mute);font-size:14px;flex:1}
+.deck .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.btn{font:inherit;font-size:14px;font-weight:700;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--c,var(--teal));color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+</style>
+<section id="programs"><div class="wrap">
+  <h2>البرامج التوعوية</h2>
+  <p class="lead">عروض جاهزة بمقاس 4:3 على القالب المعتمد. حمّل العرض وعدّل عليه بما يناسب منشأتك.</p>
+  <div class="decks" id="decks"></div>
+  <p class="note" id="dlnote" role="status"></p>
+</div></section>
+
+<style>
+.ptabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:14px}
+.ptabs button{flex:none;font:inherit;font-size:14px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.ptabs button[aria-selected=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;padding:0;font:inherit;color:inherit;text-align:start}
+.pcard img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.pcard span{display:block;padding:10px 12px;font-size:14px;font-weight:500}
+.pcard:focus-visible{outline:3px solid var(--mint)}
+.lb{position:fixed;inset:0;z-index:20;background:#061820e6;display:flex;align-items:center;justify-content:center;padding:16px}
+.lb[hidden]{display:none}.lbin{max-width:min(1100px,100%);width:100%}
+.lbin img{width:100%;height:auto;border-radius:8px;display:block}
+.lbbar{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.soon{border:2px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--mute)}
+</style>
+<section id="posters" style="padding-top:0"><div class="wrap">
+  <h2>المنشورات التوعوية</h2>
+  <p class="lead">50 منشورًا على قالب المؤسسة، خمسة لكل برنامج. اضغط على المنشور لعرضه وتحميله.</p>
+  <div class="ptabs" id="ptabs" role="tablist"></div>
+  <div class="pgrid" id="pgrid"></div>
+</div></section>
+<div class="lb" id="lb" hidden><div class="lbin"><img id="lbimg" alt=""><div class="lbbar"><button class="btn" id="lbdl" type="button">تحميل الصورة</button><button class="btn" id="lbx" type="button" style="background:#55606A">إغلاق</button><span id="lbmsg" class="note" style="color:#fff"></span></div></div></div>
+
+<style>
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.grp h3{margin:0 0 8px;font-size:18px;color:var(--teal)}
+.frm{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);text-decoration:none;min-height:48px}
+.frm:first-of-type{border-top:0}
+.frm .code{flex:none;width:46px;font-weight:700;color:var(--teal);font-variant-numeric:tabular-nums}
+.frm .nm{flex:1}
+.frm .st{flex:none;font-size:12px;padding:3px 10px;border-radius:999px;background:var(--bg);color:var(--mute)}
+.frm a.st{background:var(--teal);color:#fff;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}.frm a.st.w{background:#2B579A}.frm a.nm{text-decoration:none}
+a.nm:hover,a.nm:focus-visible{text-decoration:underline}
+</style>
+<section id="forms" style="padding-top:0"><div class="wrap">
+  <h2>النماذج الإرشادية</h2>
+  <p class="lead">عبّئها إلكترونيًا ثم اطبعها أو احفظها PDF، أو حمّل نسخة Word وعدّل عليها كما تشاء. البيانات تبقى في جهازك فقط.</p>
+  <div class="groups" id="groups"></div>
+  <p class="note" id="fnote" role="status"></p>
+</div></section>
+
+<section id="reports" style="padding-top:0"><div class="wrap">
+  <a href="report.html" style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center;text-decoration:none;background:linear-gradient(135deg,#0B3345,#1B8FA3);color:#fff;border-radius:18px;padding:26px 28px">
+    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#5CD6C8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 18v-3M12 18v-6M16 18v-4"/></svg>
+    <div><h2 style="color:#fff;margin:0 0 4px">منشئ التقارير</h2><p style="margin:0;color:#CFE6EB">عبّئ بيانات البرنامج وارفع صوره، ويتجهّز تقرير متكامل بقالب المؤسسة: إحصائيات، ومؤشرات أداء، وصور، وتوصيات… جاهز للطباعة أو PDF.</p></div>
+    <span class="btn" style="background:#5CD6C8;color:#0B3345">ابدأ تقريرًا</span></a>
+</div></section>
+
+<section id="videos" style="padding-top:0"><div class="wrap">
+  <h2>المنصة الرقمية</h2>
+  <p class="lead">مقاطع فيديو توعوية قصيرة للمتدربين والمرشدين.</p>
+  <div class="soon">قيد التجهيز — تُضاف قريبًا</div>
+</div></section>
+
+<style>
+footer{background:var(--navy);color:#BFDCE3;padding:26px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer .cr{color:#5CD6C8;margin-inline-start:auto}
+</style>
+<footer><div class="wrap"><span>مَعين — وحدة الخدمات الإرشادية · المؤسسة العامة للتدريب التقني والمهني</span></div></footer>
+
+<script>
+{
+const DECKS = [
+  ['تهيئة المتدرب الجديد','بداية الرحلة، خدمات الوحدة، الحقوق والواجبات','orientation','#2F6FB0',12],
+  ['نزاهة','اليوم العالمي لمكافحة الفساد وقيم النزاهة','nazaha','#25758E',15],
+  ['الحماية الفكرية','الأمن الفكري، أسبابه ووسائل تحقيقه','fikri','#14506A',13],
+  ['التكامل المهني','المؤسسة، التخصصات، شروط القبول والمزايا','takamul','#1E8C7E',16],
+  ['الصحة النفسية','مفهومها، عاداتها، ومتى نطلب المساعدة','mental-health','#2A8FA0',15],
+  ['الوقاية من التدخين والمؤثرات العقلية','الأنواع، الأسباب، الآثار وعوامل الحماية','prevention','#B5534E',12],
+  ['سجل المهارات الشخصية','أهداف السجل، مجالاته، ومصادر الشهادات','skills','#C98A22',13],
+  ['البرنامج التحفيزي للتفوق العلمي','أساليب المذاكرة وتنظيم الوقت والأهداف','excellence','#2E9E6B',12],
+  ['التوعية الرقمية','البصمة الرقمية، الاحتيال، التنمر والابتزاز','digital','#5B4DB2',10],
+  ['التنمية السلوكية','ضبط النفس، العلاقات، وحل الخلافات','behavior','#C86B45',10]];
+const FORMS = [
+  ['البيانات', [['01','استمارة البيانات الأولية','forms/01.html'],['07','استمارة ذوي الإعاقة','forms/07.html']]],
+  ['الإرشاد والمتابعة', [['02','استمارة إرشاد فردي','forms/02.html'],['03','استمارة إرشاد جمعي','forms/03.html'],['04','دراسة حالة','forms/04.html'],['05','متابعة متدرب متدني المستوى','forms/05.html'],['06','المواقف الطارئة','forms/06.html']]],
+  ['الإحالات والإفادات', [['08','تحويل متدرب حسب درجة المخالفة','forms/08.html'],['09','إفادة عن حالة متدرب','forms/09.html'],['10','المخالفات التي تحال للوحدة','forms/10.html']]],
+  ['الطلبات', [['11','اعتراض أو تظلم','forms/11.html'],['12','طلبات الانسحاب والتأجيل','forms/12.html'],['13','طلب قرض أو إعانة مالية','forms/13.html']]],
+  ['الكشوف والإحصاءات', [['14','حصر المتدني مستواهم','forms/14.html'],['15','كشف المتعثرين','forms/15.html'],['16','إحصائية الحالات','forms/16.html']]]];
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const star = '<svg viewBox="-50 -50 100 100"><g fill="#fff"><rect x="-34" y="-34" width="68" height="68"/><rect x="-34" y="-34" width="68" height="68" transform="rotate(45)"/></g></svg>';
+document.getElementById('decks').innerHTML = DECKS.map(([t, d, f, c, n]) => `
+  <article class="deck" style="--c:${c}"><div class="cv">${star}<b>${esc(t)}</b></div>
+  <div class="bd"><p>${esc(d)}</p><div class="meta"><span>${n} شريحة · PowerPoint</span>
+  <a class="btn" href="decks/${f}.pptx" download="${esc(t)}.pptx" data-f="${f}" data-t="${esc(t)}">تحميل</a></div></div></article>`).join('');
+document.getElementById('groups').innerHTML = FORMS.map(([g, list]) => `<div class="grp"><h3>${esc(g)}</h3>${list.map(([c, t, u]) =>
+  u ? `<div class="frm"><span class="code">${c}</span><a class="nm" href="${u}">${esc(t)}</a><a class="st" href="${u}">نموذج إلكتروني</a><a class="st w" href="word/${c}.docx" download data-w>Word</a></div>`
+    : `<div class="frm"><span class="code">${c}</span><span class="nm">${esc(t)}</span><span class="st">قريبًا</span></div>`).join('')}</div>`).join('');
+
+document.getElementById('groups').addEventListener('click', e => { if (e.target.closest('[data-w]') && window.claude) { e.preventDefault(); document.getElementById('fnote').textContent = 'المعاينة: نسخ Word تُحمَّل من الموقع النهائي بعد الرفع.'; } });
+// In the preview viewer, downloads go through the platform; on the final site plain links work.
+let dl = null;
+const POST = [["تهيئة المتدرب الجديد", ["أسبوعك الأول", "حقوقك وواجباتك", "جهّز نفسك للفصل الأول", "نحن معك من أول يوم", "أسئلة تتكرر"]], ["نزاهة", ["النزاهة تبدأ منك", "صور قريبة منّا", "كيف تقول «لا» للتجاوز؟", "قنوات الإبلاغ عن الفساد", "ليش النزاهة؟"]], ["الحماية الفكرية", ["قبل ما تصدّق… تحقّق", "علامات الحساب المضلِّل", "فكّر بعقل ناقد", "الوسطية منهج حياة", "وصلك مقطع مثير؟"]], ["التكامل المهني", ["لماذا التدريب التقني؟", "المؤسسة بالأرقام", "من المعهد إلى سوق العمل", "اختر تخصصك بذكاء", "مكافأة التدريب"]], ["الصحة النفسية", ["تنفّس بالمربع", "عادات تحمي صحتك النفسية", "ضغط الاختبارات؟", "إذا ضاق صدرك تكلّم", "أين تجد الدعم؟"]], ["الوقاية من التدخين والمؤثرات العقلية", ["الفيب ليس آمنًا", "الشيشة… خرافات شائعة", "تبي تقلع عن التدخين؟", "عوامل تحميك", "تحتاج استشارة؟"]], ["سجل المهارات الشخصية", ["سجل مهاراتك", "مهارات معتمدة في السجل", "كيف أوثّق مهاراتي؟", "من أين أتعلم مجانًا؟", "نصيحة"]], ["البرنامج التحفيزي للتفوق العلمي", ["ذاكر بذكاء", "عادات المتفوقين", "استعد للاختبار", "هدفك الذكي", "من يساعدك؟"]], ["التوعية الرقمية", ["كلمة مرور قوية", "لا تضغط الرابط!", "إذا تعرّضت للتنمر", "بصمتك الرقمية", "تعرّضت لابتزاز؟"]], ["التنمية السلوكية", ["طبّق الإشارة", "سلوكيات تصنع الفرق", "خلاف مع زميل؟", "دوائر احترامك", "لائحة السلوك"]]];
+const tabs = document.getElementById('ptabs'), pg = document.getElementById('pgrid');
+tabs.innerHTML = POST.map(([p], i) => `<button role="tab" aria-selected="${i === 0}" data-i="${i}">${esc(p)}</button>`).join('');
+function showP(i) { tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.i == i));
+  const n = String(i + 1).padStart(2, '0');
+  pg.innerHTML = POST[i][1].map((t, k) => `<button class="pcard" data-src="posters/${n}_${k + 1}.jpg" data-t="${esc(t)}"><img loading="lazy" src="posters/${n}_${k + 1}.jpg" alt="${esc(t)}"><span>${esc(t)}</span></button>`).join(''); }
+tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showP(+b.dataset.i); });
+showP(0);
+const lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg'), lbmsg = document.getElementById('lbmsg'); let cur = null;
+pg.addEventListener('click', e => { const c = e.target.closest('.pcard'); if (!c) return; cur = c; lbimg.src = c.dataset.src; lbimg.alt = c.dataset.t; lbmsg.textContent = ''; lb.hidden = false; document.getElementById('lbx').focus(); });
+document.getElementById('lbx').addEventListener('click', () => { lb.hidden = true; cur?.focus(); });
+lb.addEventListener('click', e => { if (e.target === lb) lb.hidden = true; });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) lb.hidden = true; });
+document.getElementById('lbdl').addEventListener('click', async () => {
+  const src = cur.dataset.src, name = cur.dataset.t.replace(/[\\/:*?"<>|«»…؟]/g, '').trim() + '.jpg';
+  try { const b = await (await fetch(src)).blob();
+    if (dl) { await dl.save({ filename: name, data: b }); }
+    else { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
+    lbmsg.textContent = 'تم التحميل.'; } catch (err) { lbmsg.textContent = 'لم يكتمل التحميل.'; }
+});
+
+(async () => { try { dl = window.claude ? await window.claude.use('downloads') : null; } catch (e) { dl = null; } })();
+const note = document.getElementById('dlnote');
+document.getElementById('decks').addEventListener('click', async e => {
+  const a = e.target.closest('a[data-f]'); if (!a || !dl) return;
+  e.preventDefault(); note.textContent = 'جارٍ التحميل…';
+  try { const r = await fetch(a.getAttribute('href')); const b = await r.blob();
+    await dl.save({ filename: a.dataset.t + '.pptx', data: b }); note.textContent = 'تم التحميل.'; }
+  catch (err) { note.textContent = 'لم يكتمل التحميل. حاول مرة أخرى.'; }
+});
+}
+</script>
+</body>
+</html>

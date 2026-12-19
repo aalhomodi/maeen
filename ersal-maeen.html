@@ -8,7 +8,7 @@ header{background:#0B3345;color:#fff;padding:16px 20px;display:flex;align-items:
 header button{font:inherit;font-size:13px;background:none;border:1px solid #ffffff40;color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
 main{max-width:620px;margin:18px auto 40px;padding:0 16px}
 .tabs{display:flex;gap:6px;background:#fff;border:1px solid #E1E8EC;border-radius:14px;padding:6px;margin-bottom:14px;position:sticky;top:8px;z-index:5}
-.tabs button{flex:1;font:inherit;font-weight:700;font-size:14px;border:0;background:none;border-radius:10px;padding:10px 4px;color:#0B3345;cursor:pointer;position:relative}
+.tabs button{flex:1;font:inherit;font-weight:700;font-size:13px;border:0;background:none;border-radius:10px;padding:10px 4px;color:#0B3345;cursor:pointer;position:relative}
 .tabs button[aria-selected=true]{background:#0B3345;color:#fff}.tabs .bd{position:absolute;top:2px;left:6px;background:#C9962E;color:#0B3345;border-radius:999px;font-size:11px;min-width:18px;padding:0 5px;line-height:18px}
 .card{background:#fff;border:1px solid #E1E8EC;border-radius:14px;padding:18px;margin-bottom:14px}.card h2{margin:0 0 12px;font-size:17px;color:#0B3345}
 label{display:block;margin:0 0 12px;font-size:14px;color:#5B6B75}input,textarea,select{width:100%;margin-top:5px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #CFDDE3;border-radius:10px;color:#0B3345}
@@ -30,6 +30,7 @@ code{display:block;direction:ltr;text-align:left;background:#0B3345;color:#E9C77
 .rot{display:flex;gap:12px;align-items:center}.rot b{display:block;color:#0B3345;font-size:15px}.rot small{color:#5B6B75;font-size:13px}
 .sw{position:relative;display:inline-block!important;width:52px;height:30px;margin:0!important;flex:none}.sw input{opacity:0;width:0;height:0}.sw span{position:absolute;inset:0;background:#CFDDE3;border-radius:30px;transition:.2s;cursor:pointer}.sw span:before{content:"";position:absolute;width:24px;height:24px;top:3px;right:3px;background:#fff;border-radius:50%;transition:.2s}.sw input:checked+span{background:#1B8FA3}.sw input:checked+span:before{transform:translateX(-22px)}
 details summary{cursor:pointer;color:#1B8FA3;font-weight:700;margin-top:6px}.pi{display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid #E1E8EC;padding:10px 0;font-size:14px}.pi p{margin:0;flex:1;line-height:1.6;color:#0B3345}.pi small{display:block;color:#5B6B75}.pi button{flex:none;padding:6px 12px;font-size:13px}
+.gr{display:flex;gap:8px;margin-bottom:8px}.gr input{margin:0}.gr button{flex:none;padding:0 12px}
 [hidden]{display:none!important}
 </style></head><body>
 <header><div><b>لوحة تحكم مَعين</b><small>صفحة خاصة. لا تشارك رابطها.</small></div><button id="out" hidden>خروج</button></header>
@@ -40,6 +41,7 @@ details summary{cursor:pointer;color:#1B8FA3;font-weight:700;margin-top:6px}.pi{
 <div class="tabs" role="tablist">
  <button role="tab" data-t="word" aria-selected="true">الهمسة</button>
  <button role="tab" data-t="inbox" aria-selected="false">الواردة <span class="bd" id="ib" hidden></span></button>
+ <button role="tab" data-t="greet" aria-selected="false">التحية</button>
  <button role="tab" data-t="push" aria-selected="false">الإشعارات</button>
  <button role="tab" data-t="more" aria-selected="false">المزيد</button>
 </div>
@@ -70,6 +72,17 @@ details summary{cursor:pointer;color:#1B8FA3;font-weight:700;margin-top:6px}.pi{
 
 <div data-p="inbox" hidden><div class="card"><h2>الكلمات الواردة من الزملاء</h2><div id="list"><div class="empty">…</div></div></div></div>
 
+<div data-p="greet" hidden>
+ <div class="card"><h2>عبارات التحية</h2><p style="margin:-4px 0 12px;font-size:13px;color:#5B6B75">تظهر بجانب «صباح الخير / مساء الخير» أعلى الصفحة الرئيسية، وتتغير كل يوم.</p>
+  <label>عبارة يوم الأحد<input id="gSun" maxlength="160"></label>
+  <label>عبارة يوم الخميس<input id="gThu" maxlength="160"></label>
+  <label>عبارة يوم الجمعة<input id="gFri" maxlength="160"></label>
+  <span class="fl" style="display:block;font-size:14px;color:#5B6B75;margin-bottom:6px">عبارات باقي الأيام (تدور بالترتيب)</span>
+  <div id="gList"></div>
+  <div class="row"><button class="l" id="gAdd" type="button">+ إضافة عبارة</button></div>
+  <div class="row" style="margin-top:14px"><button class="p" id="gSave" type="button">حفظ</button><button class="l" id="gReset" type="button">استعادة العبارات الأصلية</button></div><div class="msg" id="gm"></div>
+ </div>
+</div>
 <div data-p="push" hidden>
  <div class="card"><h2>إرسال إشعار</h2>
   <label>العنوان<input id="t" maxlength="80" placeholder="مثال: نموذج جديد في مَعين"></label>
@@ -90,7 +103,7 @@ const $ = id => document.getElementById(id), ME = { n: 'عبدالرحمن ال�
 let PW = sessionStorage.getItem('mpw') || '', WP = '';
 const api = async (path, o) => { const r = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ password: PW }, o || {})) }); const j = await r.json().catch(() => ({ error: 'خطأ في الاتصال' })); if (!r.ok) { if (r.status === 401) logout(); throw new Error(j.error || 'خطأ'); } return j; };
 function logout() { PW = ''; sessionStorage.removeItem('mpw'); $('app').hidden = true; $('out').hidden = true; $('login').hidden = false; }
-async function enter() { PW = $('pw').value || PW; $('lm').textContent = '…'; try { const j = await api('api/send', { count: 1 }); sessionStorage.setItem('mpw', PW); $('login').hidden = true; $('app').hidden = false; $('out').hidden = false; $('sc').textContent = j.count; loadWord(); loadInbox(); loadPool(); alrState().catch(() => {}); if (location.hash === '#inbox') document.querySelector('.tabs button[data-t=inbox]').click(); } catch (e) { $('lm').textContent = e.message; } }
+async function enter() { PW = $('pw').value || PW; $('lm').textContent = '…'; try { const j = await api('api/send', { count: 1 }); sessionStorage.setItem('mpw', PW); $('login').hidden = true; $('app').hidden = false; $('out').hidden = false; $('sc').textContent = j.count; loadWord(); loadInbox(); loadPool(); loadGreet(); alrState().catch(() => {}); if (location.hash === '#inbox') document.querySelector('.tabs button[data-t=inbox]').click(); } catch (e) { $('lm').textContent = e.message; } }
 $('enter').onclick = enter; $('pw').onkeydown = e => { if (e.key === 'Enter') enter(); }; $('out').onclick = logout; if (PW) enter();
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b)); document.querySelectorAll('[data-p]').forEach(p => p.hidden = p.dataset.p !== b.dataset.t); if (b.dataset.t === 'inbox') loadInbox(); });
 // word
@@ -201,6 +214,16 @@ const curItem = () => ({ text: $('wt').value, name: $('wn').value, role: $('wr')
 $('toPool').onclick = async () => { const m = $('wm'); if (!$('wt').value.trim() || !$('wn').value.trim()) { m.textContent = 'اكتب الكلمة واسم الكاتب.'; return; }
   if (mode === 'guest' && !$('ok').checked) { m.textContent = 'أكّد أخذ موافقة الكاتب.'; return; }
   try { await api('api/pool', { add: curItem(), fromId: $('wf').value }); m.textContent = 'أُضيفت لقائمة التدوير ✓'; $('wt').value = ''; $('wf').value = ''; loadPool(); loadInbox(); } catch (e) { m.textContent = e.message; } };
+
+
+// ---- greetings
+const GD = { daily: ['يومك مليء بالأثر الطيب، وكل متدرب تسمعه اليوم خطوة نحو مستقبل أفضل.', 'الكلمة الطيبة في وقتها لا تُنسى.', 'خلف كل حالة قصة تستحق أن تُسمع بهدوء.', 'عملك يزرع الطمأنينة في قلب قد لا يعرف كيف يشكرك.', 'ابدأ يومك بابتسامة، فهي أول جلسة إرشادية.', 'الإصغاء مهارة، والصبر عليها رسالة.', 'قليل دائم من العمل الإرشادي خير من كثير منقطع.', 'كل متدرب استعاد ثقته بنفسه إنجاز يُحسب لك.', 'نظّم يومك، وخصّص وقتًا لنفسك أيضًا.', 'الوقاية بالتوعية أيسر من العلاج بعد المشكلة.', 'التواصل مع ولي الأمر نصف الحل.', 'سجّل ما تنجزه، فالتوثيق يحفظ أثرك.', 'رسالتك أكبر من مهمة، وأثرك أبعد من مكتب.'], sun: 'بداية أسبوع موفقة، وخطوة جديدة في أثرك الطيب.', thu: 'ختام أسبوع مبارك، وشكرًا على كل جهد قدّمته.', fri: 'جمعة مباركة، وأسبوع قادم مليء بالخير.' };
+function gRow(v) { const d = document.createElement('div'); d.className = 'gr'; const i = document.createElement('input'); i.maxLength = 160; i.value = v || ''; const b = document.createElement('button'); b.className = 'l'; b.type = 'button'; b.textContent = '×'; b.setAttribute('aria-label', 'حذف'); b.onclick = () => d.remove(); d.append(i, b); $('gList').appendChild(d); return i; }
+function gFill(G) { $('gSun').value = G.sun || ''; $('gThu').value = G.thu || ''; $('gFri').value = G.fri || ''; $('gList').innerHTML = ''; (G.daily || []).forEach(gRow); }
+async function loadGreet() { try { const G = await (await fetch('api/greet', { cache: 'no-store' })).json(); gFill(G && G.daily && G.daily.length ? G : GD); } catch (e) { gFill(GD); } }
+$('gAdd').onclick = () => gRow('').focus();
+$('gSave').onclick = async () => { const m = $('gm'); try { await api('api/greet', { daily: [...$('gList').querySelectorAll('input')].map(i => i.value.trim()).filter(Boolean), sun: $('gSun').value, thu: $('gThu').value, fri: $('gFri').value }); m.textContent = 'حُفظت العبارات ✓ تظهر في الموقع خلال دقائق.'; } catch (e) { m.textContent = e.message; } };
+$('gReset').onclick = async () => { if (!confirm('استعادة العبارات الأصلية؟')) return; await api('api/greet', { reset: 1 }); gFill(GD); $('gm').textContent = 'رجعت العبارات الأصلية ✓'; };
 
 $('gen').onclick = async () => { const kp = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign']); const enc = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   $('keys').innerHTML = `<p>VAPID_PUBLIC</p><code>${enc(await crypto.subtle.exportKey('raw', kp.publicKey))}</code><p>VAPID_PRIVATE</p><code>${(await crypto.subtle.exportKey('jwk', kp.privateKey)).d}</code>`; };

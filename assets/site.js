@@ -218,16 +218,31 @@ if (document.getElementById('msgs')) {
   addEventListener('pagehide', () => { if (sessionStorage.getItem('maeen-nb')) try { localStorage.setItem('maeen-last', today); } catch (e) {} });
 })();
 
+// ===== عدّاد الدوام =====
+(function () {
+  const w = document.getElementById('shift'); if (!w) return;
+  const S = 7 * 3600, E = 14 * 3600 + 10 * 60, p = v => String(v).padStart(2, '0');
+  const tick = () => { const n = new Date(), d = n.getDay(), t = n.getHours() * 3600 + n.getMinutes() * 60 + n.getSeconds();
+    if (d === 5 || d === 6 || t < S - 3600 || t >= E + 3600) { w.hidden = true; return; }
+    w.hidden = false;
+    if (t >= E) { w.classList.add('done'); w.querySelector('.sh-l').textContent = 'انتهى الدوام، يعطيك العافية'; return; }
+    w.classList.remove('done'); w.querySelector('.sh-l').textContent = 'المتبقي على الانصراف';
+    const r = E - Math.max(t, S);
+    document.getElementById('shH').textContent = p(Math.floor(r / 3600)); document.getElementById('shM').textContent = p(Math.floor(r % 3600 / 60)); document.getElementById('shS').textContent = p(r % 60);
+    document.getElementById('shB').style.width = Math.round((Math.max(t, S) - S) / (E - S) * 100) + '%'; };
+  tick(); setInterval(tick, 1000);
+})();
+
 // ===== إشعارات الجوال (Web Push) =====
 (function () {
   const box = document.getElementById('pushbox'); if (!box) return;
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent), standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-  const btn = box.querySelector('button'), msg = box.querySelector('p'), set = (t, b, dis) => { msg.textContent = t; if (b != null) btn.textContent = b; btn.disabled = !!dis; };
+  const btn = box.querySelector('button'), msg = box.querySelector('p'), set = (t, b, dis) => { msg.textContent = t || ''; msg.hidden = !t; if (b != null) btn.textContent = b; btn.disabled = !!dis; };
   if (/github\.io$/.test(location.hostname)) { box.hidden = true; return; }
-  if (ios && !standalone) { set('على الآيفون: أضف مَعين إلى الشاشة الرئيسية أولاً (مشاركة ← إضافة إلى الصفحة الرئيسية)، ثم افتحه من الأيقونة وفعّل الإشعارات.', 'فعّل الإشعارات', true); return; }
-  if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) { set('جهازك أو متصفحك لا يدعم الإشعارات.', null, true); btn.hidden = true; return; }
+  if (ios && !standalone) { btn.onclick = () => set('على الآيفون: أضف مَعين إلى الشاشة الرئيسية أولاً (مشاركة ← إضافة إلى الصفحة الرئيسية)، ثم افتحه من الأيقونة وفعّل الإشعارات.'); return; }
+  if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) { box.hidden = true; return; }
   const b64 = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); };
-  async function state() { const r = await navigator.serviceWorker.ready, s = await r.pushManager.getSubscription(); if (s && Notification.permission === 'granted') set('الإشعارات مفعّلة على هذا الجهاز ✓', 'إيقاف الإشعارات'); else set('يصلك تنبيه على جوالك عند إضافة محتوى جديد.', 'فعّل الإشعارات'); return s; }
+  async function state() { const r = await navigator.serviceWorker.ready, s = await r.pushManager.getSubscription(); if (s && Notification.permission === 'granted') box.hidden = true; else set('', 'فعّل الإشعارات'); return s; }
   state().catch(() => {});
   btn.onclick = async () => {
     btn.disabled = true;
@@ -237,22 +252,23 @@ if (document.getElementById('msgs')) {
       const k = (await (await fetch('api/vapid', { cache: 'no-store' })).json()).key; if (!k) throw 0;
       s = await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(k) });
       const ok = (await fetch('api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(s.toJSON()) })).ok; if (!ok) throw 0;
-      await state();
+      box.hidden = false; set('تم تفعيل الإشعارات ✓', null, true); setTimeout(() => box.hidden = true, 2500); return;
     } catch (e) { set('تعذّر التفعيل الآن. حاول لاحقًا.', 'فعّل الإشعارات'); }
     btn.disabled = false;
   };
 })();
 
 // ===== التحية التلقائية =====
+const GREET_DEF = { daily: ['يومك مليء بالأثر الطيب، وكل متدرب تسمعه اليوم خطوة نحو مستقبل أفضل.', 'الكلمة الطيبة في وقتها لا تُنسى.', 'خلف كل حالة قصة تستحق أن تُسمع بهدوء.', 'عملك يزرع الطمأنينة في قلب قد لا يعرف كيف يشكرك.', 'ابدأ يومك بابتسامة، فهي أول جلسة إرشادية.', 'الإصغاء مهارة، والصبر عليها رسالة.', 'قليل دائم من العمل الإرشادي خير من كثير منقطع.', 'كل متدرب استعاد ثقته بنفسه إنجاز يُحسب لك.', 'نظّم يومك، وخصّص وقتًا لنفسك أيضًا.', 'الوقاية بالتوعية أيسر من العلاج بعد المشكلة.', 'التواصل مع ولي الأمر نصف الحل.', 'سجّل ما تنجزه، فالتوثيق يحفظ أثرك.', 'رسالتك أكبر من مهمة، وأثرك أبعد من مكتب.'], sun: 'بداية أسبوع موفقة، وخطوة جديدة في أثرك الطيب.', thu: 'ختام أسبوع مبارك، وشكرًا على كل جهد قدّمته.', fri: 'جمعة مباركة، وأسبوع قادم مليء بالخير.' };
 (function () {
   const g = document.getElementById('greet'); if (!g) return;
-  const h = new Date().getHours(), d = new Date(), day = Math.floor(d / 864e5);
-  const P = ['يومك مليء بالأثر الطيب، وكل متدرب تسمعه اليوم خطوة نحو مستقبل أفضل.', 'الكلمة الطيبة في وقتها لا تُنسى.', 'خلف كل حالة قصة تستحق أن تُسمع بهدوء.', 'عملك يزرع الطمأنينة في قلب قد لا يعرف كيف يشكرك.', 'ابدأ يومك بابتسامة، فهي أول جلسة إرشادية.', 'الإصغاء مهارة، والصبر عليها رسالة.', 'قليل دائم من العمل الإرشادي خير من كثير منقطع.', 'كل متدرب استعاد ثقته بنفسه إنجاز يُحسب لك.', 'نظّم يومك، وخصّص وقتًا لنفسك أيضًا.', 'الوقاية بالتوعية أيسر من العلاج بعد المشكلة.', 'التواصل مع ولي الأمر نصف الحل.', 'سجّل ما تنجزه، فالتوثيق يحفظ أثرك.', 'رسالتك أكبر من مهمة، وأثرك أبعد من مكتب.', 'جمعة مباركة، وأسبوع قادم مليء بالخير.'];
-  const dw = d.getDay(), fri = dw === 5;
-  g.querySelector('b').textContent = h < 12 ? 'صباح الخير' : 'مساء الخير';
-  g.querySelector('.sun').textContent = h >= 5 && h < 18 ? '☀' : '☾';
-  g.querySelector('.gt').textContent = fri ? P[13] : dw === 0 ? 'بداية أسبوع موفقة، وخطوة جديدة في أثرك الطيب.' : dw === 4 ? 'ختام أسبوع مبارك، وشكرًا على كل جهد قدّمته.' : P[day % 13];
-  g.hidden = false;
+  const show = G => { const d = new Date(), h = d.getHours(), dw = d.getDay(), day = Math.floor(d / 864e5), L = (G.daily && G.daily.length) ? G.daily : GREET_DEF.daily;
+    g.querySelector('b').textContent = h < 12 ? 'صباح الخير' : 'مساء الخير';
+    g.querySelector('.sun').textContent = h >= 5 && h < 18 ? '☀' : '☾';
+    g.querySelector('.gt').textContent = (dw === 5 && G.fri) || (dw === 0 && G.sun) || (dw === 4 && G.thu) || L[day % L.length];
+    g.hidden = false; };
+  show(GREET_DEF);
+  if (!/github\.io$/.test(location.hostname)) fetch('api/greet').then(r => r.ok ? r.json() : {}).then(G => { if (G && G.daily && G.daily.length) show(G); }).catch(() => {});
 })();
 
 // ===== كلمة الأسبوع / ضيف الأسبوع =====

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@TITLE@@</title>
+
+
+<style>
+/* VOICE: formal, calm — an official paper form you can type into
+   IDEA: the printed A4 form itself, on screen
+   PICTURE: the sheet with teal section bars, ruled boxes and auto-filled dates
+   COLOUR/TYPE: TVTC teal #25758E + navy #0B3345 on white; DIN Next (if installed) / IBM Plex Sans Arabic
+   LAYOUT: toolbar on top, one sheet centered; phones get one column */
+:root{color-scheme:light;--teal:#25758E;--navy:#0B3345;--tint:#E8F1F3;--line:#B9CBD2;--gray:#55606A;--desk:#E9EEF0;--mint:#5CD6C8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);color:var(--navy);font:15px/1.5 'DIN Next LT Arabic','IBM Plex Sans Arabic',Tahoma,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.bk{display:inline-flex!important;align-items:center;gap:6px;background:#fff!important;color:#0B3345!important;font-weight:700;font-size:15px;padding:8px 16px 8px 14px;border-radius:999px;text-decoration:none!important;box-shadow:0 2px 8px #0003;margin-inline-end:12px!important;white-space:nowrap}.bk:hover{background:#C9962E!important}.bk svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<link rel="manifest" href="../manifest.json"><meta name="theme-color" content="#0B3345"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="مَعين"><link rel="apple-touch-icon" href="../assets/icons/icon-180.png"><script>if('serviceWorker' in navigator && location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').catch(()=>{}));</script><script>(function(){if(!/(github\.io|pages\.dev)$/.test(location.hostname))return;var s=document.createElement('script');s.async=1;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://maeen-tvtc.goatcounter.com/count');document.head.appendChild(s);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[download]');if(!a)return;var n=a.getAttribute('download')||a.textContent.trim();if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'تحميل/'+n,title:'تحميل: '+n,event:true});},true);})();</script></head>
+<body>
+<style>
+@font-face{font-family:'DIN Next LT Arabic';font-weight:400;font-display:swap;src:url(../fonts/din-r.woff2) format('woff2')}
+@font-face{font-family:'DIN Next LT Arabic';font-weight:500;font-display:swap;src:url(../fonts/din-m.woff2) format('woff2')}
+@font-face{font-family:'DIN Next LT Arabic';font-weight:700;font-display:swap;src:url(../fonts/din-b.woff2) format('woff2')}
+body{font-family:'DIN Next LT Arabic',Tahoma,sans-serif!important}
+.mh-top{background:#0B3345;color:#C9DDE4;font-size:13px}.mh-in{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center}
+.mh-top .mh-in{min-height:36px}
+.mh-hdr{background:#fff;border-bottom:1px solid #E1E8EC}.mh-hdr .mh-in{min-height:76px;gap:24px}
+.mh-brand{display:flex;align-items:center;gap:14px;text-decoration:none}.mh-brand img{height:54px}.mh-brand i{width:1px;height:40px;background:#E1E8EC}
+.mh-brand span{display:flex;flex-direction:column;line-height:1.25}.mh-brand b{font-size:22px;color:#0B3345}.mh-brand small{font-size:12.5px;color:#5B6B75}
+.mh-nav{display:flex;gap:2px;margin-inline-start:auto}.mh-nav a{padding:26px 12px;color:#0B3345;text-decoration:none;font-weight:500;font-size:15px;position:relative}
+.mh-nav a:hover,.mh-nav a.on{color:#1B8FA3}.mh-nav a.on::after{content:"";position:absolute;right:12px;left:12px;bottom:0;height:3px;background:#1B8FA3}
+@media(max-width:1000px){.mh-nav{display:none}.mh-top span+span{display:none}}
+.bar{position:sticky;top:0;background:#123F55!important}
+.mh-ftr{background:#0B3345;color:#C9DDE4;font-size:13.5px}.mh-ftr .mh-in{min-height:56px;flex-wrap:wrap;gap:8px}
+@media print{.mh-top,.mh-hdr,.mh-ftr{display:none!important}}
+</style>
+<div class="mh-top"><div class="mh-in"><span>منصة مَعين · وحدة الخدمات الإرشادية</span><span>البيانات تبقى في جهازك ولا تُرسل لأي جهة</span></div></div>
+<header class="mh-hdr"><div class="mh-in"><a class="mh-brand" href="../index.html"><span><b>مَعين</b><small>منصة وحدة الخدمات الإرشادية</small></span></a>
+<nav class="mh-nav" aria-label="القائمة الرئيسية"><a href="../index.html">الرئيسية</a><a href="../programs.html">البرامج الإرشادية</a><a href="../posters.html">المنشورات</a><a href="../forms.html" class="on">النماذج الإرشادية</a><a href="../reports.html">إعداد التقارير</a><a href="../videos.html">المنصة الرقمية</a><a href="../calendar.html">التقويم التدريبي</a></nav></div></header>
+<style>
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px max(4vw,14px);background:var(--navy);color:#fff}
+.bar a{color:var(--mint);text-decoration:none;margin-inline-end:10px}.bar b{font-size:15px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #fff3;background:#ffffff14;color:#fff;cursor:pointer}
+.btn.pri{background:var(--mint);color:var(--navy);border-color:var(--mint);font-weight:700}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.msg{width:100%;font-size:13px;color:#BFE3E8}
+</style>
+<div class="bar" id="bar">
+  <div><a class="bk" href="../forms.html"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>رجوع للنماذج</a><b>@@TITLE@@</b></div>
+  <div class="acts">
+    <a class="btn" id="word" href="../word/@@CODE@@.docx" download="@@TITLE@@.docx" style="display:inline-flex;align-items:center;text-decoration:none">نسخة Word للتعديل</a>
+    <button class="btn" id="gender" type="button" aria-pressed="false" title="التبديل بين صيغة المذكر والمؤنث">♀ صيغة المؤنث</button>
+    <button class="btn" id="clear" type="button">نموذج جديد</button>
+    <button class="btn" id="save" type="button">حفظ نسخة للتعديل لاحقًا</button>
+    <button class="btn pri" id="print" type="button">طباعة / حفظ PDF</button>
+  </div>
+  <div class="msg" id="msg" role="status">البيانات تبقى في جهازك فقط ولا تُرسل لأي جهة.</div>
+</div>
+
+<style>
+.sheet{width:min(@@W@@,100% - 24px);margin:22px auto 40px;background:#fff;padding:12mm 11mm 9mm;box-shadow:0 10px 30px #0b334522}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:3px solid var(--teal);padding-bottom:8px;margin-bottom:12px}
+.hd h1{margin:0;font-size:22px;line-height:1.15}.hd .u{color:var(--teal);font-size:13px;font-weight:500}
+.hd img{width:150px;height:auto;display:block}
+.sec{background:var(--teal);color:#fff;font-weight:700;font-size:14px;padding:5px 10px;margin:12px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);border-right:1px solid var(--line)}
+.sec+.grid{border-top:0}
+.f{display:grid;grid-template-columns:128px minmax(0,1fr);border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
+.f.wide{grid-column:1/-1}
+.f>label,.f>.lb{background:var(--tint);padding:6px 9px;font-weight:500;font-size:13px;display:flex;align-items:center}
+.f input[type=text],.f input:not([type]),.f select{border:0;font:inherit;font-size:16px;padding:6px 9px;color:var(--navy);background:transparent;width:100%}
+.opts{display:flex;flex-wrap:wrap;gap:2px 14px;padding:5px 9px;align-items:center}
+.opts label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:30px;font-size:14px}
+.opts input{width:18px;height:18px;accent-color:var(--teal);margin:0}
+.opts input.other{border:0;border-bottom:1px dotted var(--gray);width:130px;height:auto;font:inherit;font-size:14px;padding:2px 4px}
+.box{border:1px solid var(--line);margin-top:8px}
+.box .t{display:block;font-weight:700;font-size:14px;padding:6px 10px 0}
+.box textarea{display:block;width:100%;border:0;resize:vertical;font:inherit;font-size:16px;color:var(--navy);padding:2px 10px 8px;line-height:30px;background:repeating-linear-gradient(transparent 0 29px,var(--line) 29px 30px);background-attachment:local}
+.txt{white-space:pre-line;margin:10px 0 0;font-size:14px;line-height:1.8}
+.txt.note{background:var(--tint);padding:8px 12px;border-inline-start:4px solid var(--teal)}
+table.tb{width:100%;border-collapse:collapse;margin-top:0;font-size:13.5px}
+.tb th{background:var(--tint);font-weight:500;padding:6px 5px;border:1px solid var(--line);vertical-align:middle}
+.tb td{border:1px solid var(--line);padding:0;height:32px}
+.tb td.lbl{width:34%;padding:4px 8px;background:#f7fafb;font-size:13.5px}.tb td.n{width:34px;text-align:center;background:#f7fafb;color:var(--gray)}
+.tb td input{border:0;width:100%;font:inherit;font-size:15px;padding:5px 6px;color:var(--navy);background:transparent;text-align:center}
+.tb td input.l{text-align:right}
+.tb tfoot td{background:var(--tint);font-weight:700;text-align:center}
+.tb .yn{display:flex;gap:10px;justify-content:center;font-size:13px}.tb .yn label{display:flex;gap:4px;align-items:center}
+.addrow{font:inherit;font-size:14px;margin-top:6px;min-height:36px;padding:0 14px;border:1px dashed var(--teal);background:#fff;color:var(--teal);border-radius:6px;cursor:pointer}
+.ref td{padding:6px 8px;height:auto;font-size:13.5px}
+.ref .dg{background:var(--teal);color:#fff;font-weight:700}
+.tscroll{overflow-x:auto}
+.sig{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:16px;margin-top:18px;text-align:center}
+.sig b{display:block;font-size:14px;margin-bottom:4px}
+.sgbox{display:flex;align-items:center;justify-content:center;width:85%;height:64px;margin:4px auto 0;border:1px dashed var(--line);border-radius:8px;background:#FAFCFC;font:inherit;font-size:13px;color:var(--gray);cursor:pointer}
+.sgbox:hover{border-color:var(--teal);color:var(--teal)}.sgbox img{max-height:60px;max-width:100%}.sgbox.has{border-style:solid;border-color:transparent;background:none}
+.sgm{position:fixed;inset:0;background:#06202ccc;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}.sgm[hidden]{display:none}
+.sgp{background:#fff;border-radius:12px;padding:16px;width:min(560px,100%)}.sgp h3{margin:0 0 10px;font-size:17px;color:var(--navy)}
+.sgp canvas{width:100%;height:220px;border:1px solid var(--line);border-radius:8px;touch-action:none;background:#fff;cursor:crosshair;display:block}
+.sgp .row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}.sgp .row button{font:inherit;min-height:42px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}
+.sgp .row .ok{background:var(--teal);border-color:var(--teal);color:#fff}
+@media print{.sgbox{border:0!important;background:none!important}.sgbox span{visibility:hidden}.sgm{display:none!important}}
+.sig input{width:85%;border:0;border-bottom:1px dotted var(--gray);font:inherit;font-size:15px;text-align:center;padding:4px;color:var(--navy);margin-bottom:4px}
+.ft{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:18px;padding-top:6px;font-size:11px;color:var(--gray)}
+@media(max-width:640px){.sheet{padding:16px 10px}.grid{grid-template-columns:minmax(0,1fr)}.f{grid-template-columns:110px minmax(0,1fr)}.hd{flex-direction:column-reverse;align-items:flex-start}.hd img{width:120px}.sig{grid-template-columns:minmax(0,1fr)}}
+@page{size:@@PAGE@@;margin:9mm}
+@media print{body{background:#fff}.bar,.addrow{display:none!important}.sheet{width:auto;margin:0;padding:0;box-shadow:none;zoom:@@ZOOM@@}.tscroll{overflow:visible}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.box textarea{resize:none}.pb{break-before:page}}
+</style>
+<form class="sheet" id="sheet" autocomplete="off">
+  <div class="hd">
+    <div><div class="u">وحدة الخدمات الإرشادية</div><h1>@@TITLE@@</h1></div>
+    <img alt="المؤسسة العامة للتدريب التقني والمهني" src="data:image/png;base64,@@LOGO@@">
+  </div>
+  <div id="body"></div>
+  <div class="ft"><span>رمز النموذج: و.خ.إ - @@CODE@@</span><span>المؤسسة العامة للتدريب التقني والمهني</span></div>
+</form>
+
+<script>
+{
+const FORM = @@SPEC@@;
+const SLUG = '@@CODE@@';
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now = new Date();
+const hij = (() => { try { return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', {day:'numeric', month:'numeric', year:'numeric'}).format(now).replace(/\s*هـ/, '') + ' هـ'; } catch (e) { return ''; } })();
+const gre = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()} م`;
+const DAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const auto = { date: hij + '  —  ' + gre, hdate: hij, day: DAYS[now.getDay()], year: (() => { try { const y = +new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {year:'numeric'}).format(now).replace(/\D/g, ''); return `${y} / ${y + 1} هـ`; } catch (e) { return ''; } })() };
+let n = 0;
+const id = () => 'f' + (++n);
+function fld(f) {
+  const [l, kind, extra] = f; const i = id();
+  if (kind === 'opts' || kind === 'radio') return opts(l, extra, kind === 'opts' ? 'checkbox' : 'radio', false);
+  const v = auto[kind] || '';
+  return `<div class="f${kind === 'wide' ? ' wide' : ''}"><label for="${i}">${esc(l)}</label><input id="${i}" ${v ? `value="${esc(v)}" data-auto="${kind}"` : ''} placeholder="${esc(kind && !auto[kind] && kind !== 'wide' ? kind : '')}"></div>`;
+}
+function opts(l, list, type, wide = true) {
+  const nm = id();
+  return `<div class="f${wide ? ' wide' : ''}"><span class="lb">${esc(l)}</span><div class="opts">${list.map(o => o.endsWith('…')
+    ? `<label><input type="${type}" name="${nm}" value="${esc(o)}">${esc(o.slice(0, -1))}<input class="other" aria-label="${esc(o.slice(0, -1))}"></label>`
+    : `<label><input type="${type}" name="${nm}" value="${esc(o)}">${esc(o)}</label>`).join('')}</div></div>`;
+}
+function cellInput(c) {
+  if (c.t === 'yn') { const nm = id(); return `<div class="yn"><label><input type="radio" name="${nm}">نعم</label><label><input type="radio" name="${nm}">لا</label></div>`; }
+  if (c.t === 'chk') return `<div class="yn"><label><input type="checkbox" aria-label="${esc(c.h)}"></label></div>`;
+  return `<input ${c.t === 'num' ? 'inputmode="numeric" data-num' : ''} class="${c.t === 'txt' ? 'l' : ''}" aria-label="${esc(c.h)}">`;
+}
+function rowHtml(t, k, label, vals) {
+  return `<tr>${t.numbered === false ? '' : `<td class="${label != null ? 'lbl' : 'n'}">${label ?? k}</td>`}${t.cols.map((c, j) => `<td>${vals && vals[j] != null ? cellInput(c).replace('<input ', `<input value="${esc(vals[j])}" `) : cellInput(c)}</td>`).join('')}${t.sum ? '<td class="n rs">0</td>' : ''}</tr>`;
+}
+function table(t) {
+  const head = `<tr>${t.numbered === false ? '' : `<th>${esc(t.first || 'م')}</th>`}${t.cols.map(c => `<th${c.w ? ` style="width:${c.w}"` : ''}>${esc(c.h)}</th>`).join('')}${t.sum ? '<th>المجموع</th>' : ''}</tr>`;
+  const rows = t.pre ? t.pre.map((v, k) => rowHtml(t, k + 1, null, v)).join('') : t.labels ? t.labels.map((l, k) => rowHtml(t, k + 1, esc(l))).join('') : Array.from({length: t.rows}, (_, k) => rowHtml(t, k + 1)).join('');
+  const foot = t.sum ? `<tfoot><tr><td>المجموع</td>${t.cols.map(() => '<td class="cs">0</td>').join('')}<td class="cs all">0</td></tr></tfoot>` : '';
+  return `<div class="tscroll"><table class="tb" data-add="${t.add ? 1 : 0}" ${t.sum ? 'data-sum' : ''}><thead>${t.group ? `<tr>${t.numbered === false ? '' : '<th></th>'}${t.group.map(([g, s]) => `<th colspan="${s}">${esc(g)}</th>`).join('')}${t.sum ? '<th></th>' : ''}</tr>` : ''}${head}</thead><tbody>${rows}</tbody>${foot}</table></div>${t.add ? '<button type="button" class="addrow">+ إضافة صف</button>' : ''}`;
+}
+function render(x) {
+  if (x.s) return `<div class="sec${x.pb ? ' pb' : ''}">${esc(x.s)}</div>`;
+  if (x.g) return `<div class="grid">${x.g.map(fld).join('')}</div>`;
+  if (x.c) return `<div class="grid" style="border-top:0">${opts(x.c[0], x.c[1], 'checkbox')}</div>`;
+  if (x.r) return `<div class="grid" style="border-top:0">${opts(x.r[0], x.r[1], 'radio')}</div>`;
+  if (x.b) { const i = id(); return `<div class="box"><label class="t" for="${i}">${esc(x.b[0])}</label><textarea id="${i}" rows="${x.b[1]}"></textarea></div>`; }
+  if (x.p) return `<p class="txt${x.note ? ' note' : ''}">${esc(x.p)}</p>`;
+  if (x.t) return table(x.t);
+  if (x.ref) return `<table class="tb ref">${x.ref.map(([d, items, act]) => `<tr><td class="dg" colspan="3">${esc(d)}</td></tr>${items.map((it, k) => `<tr><td class="n">${k + 1}</td><td>${esc(it)}</td>${k === 0 ? `<td rowspan="${items.length}" style="width:30%;background:var(--tint);font-weight:500">${esc(act)}</td>` : ''}</tr>`).join('')}`).join('')}</table>`;
+  if (x.sig) return `<div class="sig" style="--n:${x.sig.length}">${x.sig.map(s => `<div><b>${esc(s)}</b><input aria-label="اسم ${esc(s)}" placeholder="الاسم"><br><button type="button" class="sgbox" aria-label="توقيع ${esc(s)}"><span>اضغط للتوقيع</span></button></div>`).join('')}</div>`;
+  return '';
+}
+const body = document.getElementById('body');
+if (!body.children.length) body.innerHTML = FORM.map(render).join('');
+
+// automation: row add, live sums
+body.addEventListener('click', e => {
+  const b = e.target.closest('.addrow'); if (!b) return;
+  const tb = b.previousElementSibling.querySelector('tbody');
+  const k = tb.rows.length + 1; const tpl = tb.rows[tb.rows.length - 1].cloneNode(true);
+  tpl.querySelectorAll('input').forEach(inp => { if (inp.type === 'radio') { inp.checked = false; inp.name = inp.name + '_' + k; } else if (inp.type === 'checkbox') inp.checked = false; else inp.value = ''; });
+  const nc = tpl.querySelector('td.n'); if (nc) nc.textContent = k;
+  tb.appendChild(tpl); tpl.querySelector('input')?.focus();
+});
+function sums() {
+  document.querySelectorAll('table[data-sum]').forEach(t => {
+    const cols = t.tFoot.rows[0].cells; let all = 0; const colT = [];
+    [...t.tBodies[0].rows].forEach(r => { let rs = 0; r.querySelectorAll('input[data-num]').forEach((inp, j) => { const v = parseFloat(inp.value.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))) || 0; rs += v; colT[j] = (colT[j] || 0) + v; }); r.querySelector('.rs').textContent = rs; all += rs; });
+    colT.forEach((v, j) => { if (cols[j + 1]) cols[j + 1].textContent = v; }); cols[cols.length - 1].textContent = all;
+  });
+}
+body.addEventListener('input', e => { if (e.target.matches('[data-num]')) sums(); });
+sums();
+
+const sheet = document.getElementById('sheet'), msg = document.getElementById('msg');
+const say = t => { msg.textContent = t; };
+// bake current values into attributes so a cloned copy keeps them
+function bake(root) {
+  root.querySelectorAll('input,textarea').forEach(el => {
+    if (el.type === 'checkbox' || el.type === 'radio') el.checked ? el.setAttribute('checked', '') : el.removeAttribute('checked');
+    else if (el.tagName === 'TEXTAREA') el.textContent = el.value;
+    else el.setAttribute('value', el.value);
+  });
+}
+function nameOf() { const el = [...sheet.querySelectorAll('.f')].find(f => /اسم المتدرب|^الاسم/.test(f.textContent.trim()))?.querySelector('input'); return (el?.value || '').trim().replace(/[\\/:*?"<>|]/g, '') || 'نموذج'; }
+function copy(editable) {
+  bake(sheet);
+  const html = document.documentElement.cloneNode(true);
+  html.querySelectorAll('.mh-top,.mh-hdr,.mh-ftr,.sgm').forEach(e => e.remove());
+  if (!editable) { html.querySelector('#bar').remove(); html.querySelectorAll('script').forEach(s => s.remove());
+    const a = document.createElement('script'); a.textContent = 'addEventListener("load",()=>setTimeout(()=>print(),400))'; html.querySelector('body').appendChild(a); }
+  return '<!DOCTYPE html>\n' + html.outerHTML;
+}
+let dl = null;
+(async () => { try { dl = window.claude ? await window.claude.use('downloads') : null; } catch (e) { dl = null; } })();
+async function give(filename, data) {
+  const blob = new Blob([data], { type: 'text/html' });
+  if (dl) { await dl.save({ filename, data: blob }); return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+document.getElementById('print').addEventListener('click', async () => {
+  if (!dl) { bake(sheet); window.print(); return; }
+  try { await give(`${document.title}_${nameOf()}.html`, copy(false)); say('تم التنزيل. افتح الملف وسيظهر أمر الطباعة مباشرة.'); } catch (e) { say('لم يكتمل. حاول مرة أخرى.'); }
+});
+document.getElementById('save').addEventListener('click', async () => {
+  try { await give(`${document.title}_${nameOf()}_مسودة.html`, copy(true)); say('تم حفظ نسخة في جهازك. افتحها متى شئت وأكمل التعبئة.'); } catch (e) { say('لم يكتمل الحفظ. حاول مرة أخرى.'); }
+});
+document.getElementById('word').addEventListener('click', e => { if (window.claude) { e.preventDefault(); say('المعاينة: نسخة Word تُحمَّل من الموقع النهائي بعد الرفع.'); } });
+document.getElementById('clear').addEventListener('click', () => {
+  sheet.querySelectorAll('input,textarea').forEach(el => { if (el.type === 'checkbox' || el.type === 'radio') { el.checked = false; el.removeAttribute('checked'); } else if (el.dataset.auto) { el.value = auto[el.dataset.auto]; } else { el.value = ''; el.removeAttribute('value'); if (el.tagName === 'TEXTAREA') el.textContent = ''; } });
+  sums(); say('نموذج جديد جاهز. التاريخ عُبّئ تلقائيًا.'); window.scrollTo(0, 0);
+});
+}
+
+// signature pad
+(() => {
+  const m = document.createElement('div'); m.className = 'sgm'; m.hidden = true;
+  m.innerHTML = '<div class="sgp" role="dialog" aria-modal="true" aria-label="التوقيع"><h3>وقّع داخل المربع بالماوس أو بإصبعك</h3><canvas></canvas><div class="row"><button type="button" data-a="del">حذف التوقيع</button><button type="button" data-a="clr">مسح</button><button type="button" data-a="x">إلغاء</button><button type="button" class="ok" data-a="ok">اعتماد</button></div></div>';
+  document.body.appendChild(m);
+  const cv = m.querySelector('canvas'), cx = cv.getContext('2d'); let box = null, drawing = false, inked = false;
+  const fit = () => { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = r.width * d; cv.height = r.height * d; cx.setTransform(d, 0, 0, d, 0, 0); cx.lineWidth = 2.4; cx.lineCap = cx.lineJoin = 'round'; cx.strokeStyle = '#0B3345'; inked = false; };
+  const pt = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  cv.addEventListener('pointerdown', e => { drawing = true; cv.setPointerCapture(e.pointerId); const [x, y] = pt(e); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + .1, y + .1); cx.stroke(); inked = true; });
+  cv.addEventListener('pointermove', e => { if (!drawing) return; const [x, y] = pt(e); cx.lineTo(x, y); cx.stroke(); });
+  addEventListener('pointerup', () => { drawing = false; });
+  const close = () => { m.hidden = true; box && box.focus(); };
+  m.addEventListener('click', e => { const a = e.target.dataset.a; if (!a) { if (e.target === m) close(); return; }
+    if (a === 'clr') fit();
+    if (a === 'x') close();
+    if (a === 'del') { box.innerHTML = '<span>اضغط للتوقيع</span>'; box.classList.remove('has'); close(); }
+    if (a === 'ok') { if (inked) { box.innerHTML = `<img alt="توقيع" src="${cv.toDataURL('image/png')}">`; box.classList.add('has'); } close(); } });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) close(); });
+  document.addEventListener('click', e => { const b = e.target.closest('.sgbox'); if (!b) return; box = b; m.hidden = false; fit(); });
+})();
+
+// gender toggle: مشرف/مشرفة، متدرب/متدربة
+(function(){
+  const gb=document.getElementById('gender'), ORIG=new WeakMap(), RX=/(متدرب|مشرف)(ين|ون)?(?![\u0621-\u064A])/g;
+  const conv=t=>t.replace(RX,(m,w,pl)=>w+(pl?'ات':'ة'));
+  let fem=false;
+  function walk(root){
+    const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest('script,style,#gender')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+    let n; while((n=tw.nextNode())){ if(!ORIG.has(n)) ORIG.set(n,n.nodeValue); const o=ORIG.get(n); const v=fem?conv(o):o; if(n.nodeValue!==v) n.nodeValue=v; }
+    root.querySelectorAll&&root.querySelectorAll('[placeholder],[aria-label]').forEach(el=>{['placeholder','aria-label'].forEach(a=>{ if(!el.hasAttribute(a))return; const k='data-o-'+a; if(!el.hasAttribute(k)) el.setAttribute(k,el.getAttribute(a)); el.setAttribute(a,fem?conv(el.getAttribute(k)):el.getAttribute(k)); });});
+  }
+  function apply(){ walk(document.body); document.title=fem?conv(document.title.replace(/ة(?= )/g,'ة')):document.title; gb.textContent=fem?'♂ صيغة المذكر':'♀ صيغة المؤنث'; gb.setAttribute('aria-pressed',fem); try{localStorage.setItem('maeen-fem',fem?'1':'0')}catch(e){} }
+  const T0=document.title;
+  gb.addEventListener('click',()=>{ fem=!fem; apply(); document.title=fem?conv(T0):T0; });
+  new MutationObserver(ms=>{ if(!fem)return; ms.forEach(m=>m.addedNodes.forEach(x=>{ if(x.nodeType===1&&!x.closest('#gender')) walk(x); })); }).observe(document.getElementById('sheet'),{childList:true,subtree:true});
+  try{ if(localStorage.getItem('maeen-fem')==='1'){ fem=true; apply(); document.title=conv(T0); } }catch(e){}
+})();
+</script>
+<footer class="mh-ftr"><div class="mh-in"><span>إعداد وتصميم: عبدالرحمن الحمودي</span><span>© 2026 جميع الحقوق محفوظة</span></div></footer>
+</body>
+</html>
