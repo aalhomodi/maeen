@@ -133,7 +133,7 @@ img{max-width:100%}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
 
 /* compact services: 5 small boxes in one row */
-.svc{grid-template-columns:repeat(5,1fr)!important;gap:14px}
+.svc{grid-template-columns:repeat(6,1fr)!important;gap:14px}
 .svc .card,.svc .card:nth-child(n+4){grid-column:auto!important;align-items:center;text-align:center;padding:22px 14px 16px}
 .svc .card h3{font-size:17px;margin:12px 0 4px}.svc .card p{font-size:13.5px;line-height:1.6;margin-bottom:12px}
 .svc .ico{width:50px;height:50px}
