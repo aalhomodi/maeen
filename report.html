@@ -615,7 +615,7 @@ function render() {
   let out = '';
   if (S.mode === 'p') {
     const name = progName();
-    out += cover(`${org} — وحدة الخدمات الإرشادية`, `تقرير برنامج<br>${esc(name)}`, `الفصل التدريبي ${sem} · ${yr}`, esc($('date').value));
+    out += cover('وحدة الخدمات الإرشادية', `تقرير برنامج<br>${esc(name)}`, `الفصل التدريبي ${sem} · ${yr}`, esc($('date').value), esc(org));
     out += txt($('intro').value.trim(), 'المقدمة');
     out += goals(lines($('goals').value), 'أهداف البرنامج');
     out += goals(lines($('steps').value), 'آلية التنفيذ');
