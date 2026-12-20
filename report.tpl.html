@@ -33,6 +33,16 @@ h3{font-size:15px;margin:18px 0 8px;color:var(--navy);border-inline-start:3px so
 .fl input:focus,.fl select:focus,.fl textarea:focus{outline:2px solid #1B8FA355;border-color:var(--teal)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .hint{font-size:12.5px;color:var(--gray);margin:-4px 0 8px}
+.upr{display:grid;grid-template-columns:1fr 1fr;gap:8px}.up.lib{font:inherit;font-size:14px;border-color:var(--gold,#C9962E);color:#8A6418;background:#FDF8EE}
+.lpk{position:fixed;inset:0;background:#0B3345b3;display:grid;place-items:center;z-index:99;padding:16px}.lpk[hidden]{display:none}
+.lpk>div{background:#fff;border-radius:14px;width:min(720px,100%);max-height:88vh;display:flex;flex-direction:column;overflow:hidden}
+.lpk h3{margin:0;padding:14px 18px;border-bottom:1px solid #E3EAED;font-size:16px;color:#0B3345}
+.lpk .g{padding:14px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.lpk label{position:relative;cursor:pointer;border-radius:8px;overflow:hidden;border:2px solid transparent}.lpk label:has(input:checked){border-color:#1B8FA3}
+.lpk img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.lpk input{position:absolute;top:6px;left:6px;width:20px;height:20px;accent-color:#1B8FA3}
+.lpk .e{padding:30px 18px;text-align:center;color:#5B6B75;line-height:1.8}
+.lpk .f{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:12px 18px;border-top:1px solid #E3EAED}.lpk .f span{font-size:13px;color:#5B6B75}
+.lpk .f button{font:inherit;border-radius:8px;padding:8px 16px;cursor:pointer;border:1px solid #CFDCE1;background:#fff}.lpk .f .ok{background:#1B8FA3;color:#fff;border-color:#1B8FA3}
 .up{display:flex;align-items:center;justify-content:center;gap:6px;border:1.5px dashed var(--teal);border-radius:8px;min-height:46px;color:var(--teal);cursor:pointer;background:#F7FBFC;font-size:14px}
 .up input{display:none}
 .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
@@ -525,7 +535,7 @@ function prgHtml(p, i) {
   ${p.name === '__o' ? `<label class="fl"><span>اكتب اسم البرنامج</span><input data-f="other" value="${esc(p.other)}"></label>` : ''}
   <div class="two"><label class="fl"><span>التاريخ</span><input data-f="date" value="${esc(p.date)}"></label><label class="fl"><span>المستفيدون</span><input data-f="att" inputmode="numeric" value="${esc(p.att)}"></label></div>
   <label class="fl"><span>نبذة</span><textarea data-f="desc" rows="2">${esc(p.desc)}</textarea></label>
-  <label class="up">+ صور البرنامج<input type="file" data-up="${i}" accept="image/*" multiple></label>
+  <div class="upr"><label class="up">+ صور البرنامج<input type="file" data-up="${i}" accept="image/*" multiple></label><button type="button" class="up lib" data-lib="${i}">من مكتبة صوري</button></div>
   <p class="cnt">${p.ph.length} صورة</p><div class="thumbs" data-th="${i}"></div></div>`;
 }
 function drawPrgs() {
@@ -540,6 +550,16 @@ $('prgs').addEventListener('change', async e => { const u = e.target.dataset.up;
 $('prgs').addEventListener('click', e => { if (e.target.dataset.rm != null) { if (confirm('حذف البرنامج وصوره؟')) { S.prgs.splice(+e.target.dataset.rm, 1); drawPrgs(); queue(); } return; }
   const d = e.target.dataset.d; if (d != null) { const b = e.target.closest('.prg'); S.prgs[+b.dataset.i].ph.splice(+d, 1); drawPrgs(); queue(); } });
 
+
+// ----- مكتبة صوري
+$('prgs').addEventListener('click', async e => { const b = e.target.closest('[data-lib]'); if (!b || !window.MLIB) return; const p = S.prgs[+b.dataset.lib], nm = p.name === '__o' ? p.other : p.name;
+  const a = await MLIB.list(MLIB.slugOf(nm)).catch(() => []), w = $('lpk'), g = w.querySelector('.g'), have = new Set(p.ph.map(x => x.src));
+  w.querySelector('h3').textContent = 'من مكتبة صوري: ' + (nm || 'برنامج');
+  g.innerHTML = a.length ? a.map((x, k) => `<label><img src="${x.src}" alt=""><input type="checkbox" value="${k}"${have.has(x.src) ? ' checked disabled' : ''}></label>`).join('') : '<p class="e">ما فيه صور لهذا البرنامج في مكتبتك.<br>أضفها من صفحة «مكتبة صوري» في المنصة.</p>';
+  const upd = () => w.querySelector('.f span').textContent = g.querySelectorAll('input:checked:not(:disabled)').length + ' صورة محددة'; g.onchange = upd; upd();
+  w.querySelector('.all').onclick = () => { g.querySelectorAll('input:not(:disabled)').forEach(c => c.checked = true); upd(); };
+  w.querySelector('.ok').onclick = () => { g.querySelectorAll('input:checked:not(:disabled)').forEach(c => { const x = a[+c.value]; p.ph.push({ src: x.src, cap: x.cap || '' }); }); w.hidden = true; drawPrgs(); queue(); };
+  w.hidden = false; });
 // ----- slides
 const COLS = ['#1B8FA3', '#1D4D88', '#26A69A', '#C9962E', '#2A6FB0', '#14506A'];
 const EXI={'تهيئة':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path d="M13 4h3a2 2 0 0 1 2 2v14" /> <path d="M2 20h3" /> <path d="M13 20h9" /> <path d="M10 12v.01" /> <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z" /> </svg>','نزاهة':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /> <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /> <path d="M7 21h10" /> <path d="M12 3v18" /> <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" /> </svg>','الحماية':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /> </svg>','التكامل':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /> </svg>','الصحة':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" /> <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z" /> <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4" /> <path d="M17.599 6.5a3 3 0 0 0 .399-1.375" /> <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5" /> <path d="M3.477 10.896a4 4 0 0 1 .585-.396" /> <path d="M19.938 10.5a4 4 0 0 1 .585.396" /> <path d="M6 18a4 4 0 0 1-1.967-.516" /> <path d="M19.967 17.484A4 4 0 0 1 18 18" /> </svg>','الوقاية':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path d="M12 12H3a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h13" /> <path d="M18 8c0-2.5-2-2.5-2-5" /> <path d="m2 2 20 20" /> <path d="M21 12a1 1 0 0 1 1 1v2a1 1 0 0 1-.5.866" /> <path d="M22 8c0-2.5-2-2.5-2-5" /> <path d="M7 12v4" /> </svg>','سجل':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /> </svg>','تفوق':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /> </svg>','الرقمية':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <rect width="14" height="20" x="5" y="2" rx="2" ry="2" /> <path d="M12 18h.01" /> </svg>','السلوكية':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /> </svg>','_':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /> <path d="M20 3v4" /> <path d="M22 5h-4" /> <path d="M4 17v2" /> <path d="M5 18H3" /> </svg>'};const exi=n=>{for(const k in EXI)if(k!=='_'&&n.includes(k))return EXI[k];return EXI._};
@@ -741,5 +761,7 @@ document.body.classList.add('mv-fill');
 defaults(); refreshAll();
 if (new URLSearchParams(location.search).get('m') === 'f') document.querySelector('.tabs button[data-m=f]').click();
 </script>
+<div class="lpk" id="lpk" hidden><div><h3></h3><div class="g"></div><div class="f"><span></span><div><button type="button" class="all">تحديد الكل</button> <button type="button" onclick="document.getElementById('lpk').hidden=true">إلغاء</button> <button type="button" class="ok">إضافة للتقرير</button></div></div></div></div>
+<script src="assets/lib/photos.js?v=2"></script>
 </body>
 </html>

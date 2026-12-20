@@ -283,22 +283,16 @@ const GREET_DEF = { daily: ['يومك مليء بالأثر الطيب، وكل 
     W.hidden = false;
   }).catch(() => {});
   const dlg = document.getElementById('wdlg'), f = document.getElementById('wform'), msg = f.querySelector('.wm');
-  const wOpen = () => { dlg.hidden = false; msg.textContent = ''; document.body.classList.add('wlock'); f.scrollTop = 0; try { history.pushState({ wdlg: 1 }, ''); } catch (x) {} if (!matchMedia('(pointer:coarse)').matches) f.querySelector('textarea').focus(); };
-  const wShut = () => { if (dlg.hidden) return; dlg.hidden = true; document.body.classList.remove('wlock'); };
-  const wClose = () => { if (history.state && history.state.wdlg) history.back(); else wShut(); };
-  window.addEventListener('popstate', wShut);
-  document.getElementById('shareW').onclick = wOpen;
-  document.getElementById('wclose').onclick = wClose;
-  document.getElementById('wx2').onclick = wClose;
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !dlg.hidden) wClose(); });
-  dlg.addEventListener('click', e => { if (e.target === dlg) wClose(); });
+  document.getElementById('shareW').onclick = () => { dlg.hidden = false; msg.textContent = ''; f.querySelector('textarea').focus(); };
+  document.getElementById('wclose').onclick = () => { dlg.hidden = true; };
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.hidden = true; });
   let PH = '';
   const shrink = file => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { const S = 240, c = document.createElement('canvas'); c.width = c.height = S; const m = Math.min(im.width, im.height), x = c.getContext('2d'); x.drawImage(im, (im.width - m) / 2, (im.height - m) / 2, m, m, 0, 0, S, S); ok(c.toDataURL('image/jpeg', .82)); }; im.onerror = no; im.src = r.result; }; r.onerror = no; r.readAsDataURL(file); });
   document.getElementById('wpf').onchange = async e => { const fl = e.target.files[0]; if (!fl) return; try { PH = await shrink(fl); const pv = document.getElementById('wpv'); pv.style.backgroundImage = `url(${PH})`; pv.classList.add('on'); document.getElementById('wpx').hidden = false; } catch (x) {} e.target.value = ''; };
   document.getElementById('wpx').onclick = () => { PH = ''; const pv = document.getElementById('wpv'); pv.style.backgroundImage = ''; pv.classList.remove('on'); document.getElementById('wpx').hidden = true; };
   f.onsubmit = async e => { e.preventDefault(); const b = f.querySelector('[type=submit]'); b.disabled = true; msg.textContent = 'جارٍ الإرسال…';
     try { const r = await fetch('api/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign(Object.fromEntries(new FormData(f)), { photo: PH })) }); const j = await r.json();
-      if (!r.ok) throw new Error(j.error || ''); msg.textContent = 'وصلت كلمتك، شكرًا لك ✓'; f.reset(); document.getElementById('wpx').click(); setTimeout(() => { wClose(); }, 1600);
+      if (!r.ok) throw new Error(j.error || ''); msg.textContent = 'وصلت كلمتك، شكرًا لك ✓'; f.reset(); document.getElementById('wpx').click(); setTimeout(() => { dlg.hidden = true; }, 1600);
     } catch (x) { msg.textContent = x.message || 'تعذّر الإرسال، حاول لاحقًا.'; }
     b.disabled = false; };
 })();

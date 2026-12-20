@@ -4,7 +4,7 @@
 <style>
 @font-face{font-family:D;src:url(fonts/din-r.woff2)}@font-face{font-family:D;font-weight:700;src:url(fonts/din-b.woff2)}
 *{box-sizing:border-box}body{margin:0;font-family:D,sans-serif;background:#F3F6F5;color:#1F2D36}
-header{background:#0B3345;color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px}header b{font-size:20px}header .hb{display:flex;gap:8px}#rf.spin{opacity:.6;pointer-events:none}header small{display:block;font-size:12px;color:#9DB4BD}
+header{background:#0B3345;color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px}header b{font-size:20px}header small{display:block;font-size:12px;color:#9DB4BD}
 header button{font:inherit;font-size:13px;background:none;border:1px solid #ffffff40;color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
 main{max-width:620px;margin:18px auto 40px;padding:0 16px}
 .tabs{display:flex;gap:6px;background:#fff;border:1px solid #E1E8EC;border-radius:14px;padding:6px;margin-bottom:14px;position:sticky;top:8px;z-index:5}
@@ -33,7 +33,7 @@ details summary{cursor:pointer;color:#1B8FA3;font-weight:700;margin-top:6px}.pi{
 .gr{display:flex;gap:8px;margin-bottom:8px}.gr input{margin:0}.gr button{flex:none;padding:0 12px}
 [hidden]{display:none!important}
 </style></head><body>
-<header><div><b>لوحة تحكم مَعين</b><small>صفحة خاصة. لا تشارك رابطها.</small></div><span class="hb"><button id="rf" hidden aria-label="تحديث">⟳ تحديث</button><button id="out" hidden>خروج</button></span></header>
+<header><div><b>لوحة تحكم مَعين</b><small>صفحة خاصة. لا تشارك رابطها.</small></div><button id="out" hidden>خروج</button></header>
 
 <section class="login" id="login"><div class="card"><h2>الدخول</h2><label>كلمة السر<input id="pw" type="password" autocomplete="current-password"></label><button class="p" id="enter" style="width:100%">دخول</button><div class="msg" id="lm"></div></div></section>
 
@@ -102,8 +102,8 @@ details summary{cursor:pointer;color:#1B8FA3;font-weight:700;margin-top:6px}.pi{
 const $ = id => document.getElementById(id), ME = { n: 'عبدالرحمن الحمودي', r: 'مشرف وحدة الخدمات الإرشادية', o: '' };
 let PW = sessionStorage.getItem('mpw') || '', WP = '';
 const api = async (path, o) => { const r = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ password: PW }, o || {})) }); const j = await r.json().catch(() => ({ error: 'خطأ في الاتصال' })); if (!r.ok) { if (r.status === 401) logout(); throw new Error(j.error || 'خطأ'); } return j; };
-function logout() { PW = ''; sessionStorage.removeItem('mpw'); $('app').hidden = true; $('out').hidden = true; $('rf').hidden = true; $('login').hidden = false; }
-async function enter() { PW = $('pw').value || PW; $('lm').textContent = '…'; try { const j = await api('api/send', { count: 1 }); sessionStorage.setItem('mpw', PW); $('login').hidden = true; $('app').hidden = false; $('out').hidden = false; $('rf').hidden = false; $('sc').textContent = j.count; loadWord(); loadInbox(); loadPool(); loadGreet(); alrState().catch(() => {}); if (location.hash === '#inbox') document.querySelector('.tabs button[data-t=inbox]').click(); } catch (e) { $('lm').textContent = e.message; } }
+function logout() { PW = ''; sessionStorage.removeItem('mpw'); $('app').hidden = true; $('out').hidden = true; $('login').hidden = false; }
+async function enter() { PW = $('pw').value || PW; $('lm').textContent = '…'; try { const j = await api('api/send', { count: 1 }); sessionStorage.setItem('mpw', PW); $('login').hidden = true; $('app').hidden = false; $('out').hidden = false; $('sc').textContent = j.count; loadWord(); loadInbox(); loadPool(); loadGreet(); alrState().catch(() => {}); if (location.hash === '#inbox') document.querySelector('.tabs button[data-t=inbox]').click(); } catch (e) { $('lm').textContent = e.message; } }
 $('enter').onclick = enter; $('pw').onkeydown = e => { if (e.key === 'Enter') enter(); }; $('out').onclick = logout; if (PW) enter();
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b)); document.querySelectorAll('[data-p]').forEach(p => p.hidden = p.dataset.p !== b.dataset.t); if (b.dataset.t === 'inbox') loadInbox(); });
 // word
@@ -228,6 +228,4 @@ $('gReset').onclick = async () => { if (!confirm('استعادة العبارا�
 $('gen').onclick = async () => { const kp = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign']); const enc = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   $('keys').innerHTML = `<p>VAPID_PUBLIC</p><code>${enc(await crypto.subtle.exportKey('raw', kp.publicKey))}</code><p>VAPID_PRIVATE</p><code>${(await crypto.subtle.exportKey('jwk', kp.privateKey)).d}</code>`; };
 </script>
-<script>
-$('rf').onclick = async () => { const b = $('rf'); b.classList.add('spin'); b.textContent = '… جارٍ التحديث'; try { const j = await api('api/send', { count: 1 }); $('sc').textContent = j.count; await Promise.allSettled([loadWord(), loadInbox(), loadPool(), loadGreet(), alrState()]); b.textContent = '✓ تم التحديث'; } catch (e) { location.reload(); } setTimeout(() => { b.textContent = '⟳ تحديث'; b.classList.remove('spin'); }, 1200); };
-</script></body></html>
+</body></html>
