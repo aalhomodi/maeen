@@ -1,5 +1,5 @@
-const C = 'maeen-v19';
-const CORE = ['./', './index.html', './programs.html', './posters.html', './forms.html', './reports.html', './videos.html', './view.html', './report.html', './library.html', './assets/lib/photos.js', './assets/library.js',
+const C = 'maeen-v20';
+const CORE = ['./', './index.html', './programs.html', './posters.html', './forms.html', './reports.html', './videos.html', './view.html', './report.html', './library.html', './adhkar.html', './assets/lib/photos.js', './assets/library.js',
   './assets/site.css', './assets/site.js', './assets/data.js', './assets/slides.js', './assets/logo.png', './fonts/din-r.woff2', './fonts/din-m.woff2', './fonts/din-b.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))).catch(() => {})); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k))))); self.clients.claim(); });

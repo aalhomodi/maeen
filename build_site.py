@@ -7,7 +7,7 @@ def ic(n, s=24):
     return t.replace('<svg', '<svg aria-hidden="true" focusable="false"').replace('class="lucide', 'class="i lucide').strip()
 
 NAV = [('index.html', 'الرئيسية', 'house'), ('programs.html', 'البرامج الإرشادية', 'presentation'), ('posters.html', 'المنشورات', 'image'), ('library.html', 'مكتبة صوري', 'images'),
-       ('forms.html', 'النماذج الإرشادية', 'file-text'), ('reports.html', 'إعداد التقارير', 'file-chart-column'), ('messages.html', 'رسائل توعوية', 'message-square-text'), ('videos.html', 'المنصة الرقمية', 'circle-play'), ('calendar.html', 'التقويم التدريبي', 'calendar-days'), ('timeline.html', 'الخط الزمني', 'clock'), ('#contact', 'تواصل معنا', 'mail')]
+       ('forms.html', 'النماذج الإرشادية', 'file-text'), ('reports.html', 'إعداد التقارير', 'file-chart-column'), ('messages.html', 'رسائل توعوية', 'message-square-text'), ('videos.html', 'المنصة الرقمية', 'circle-play'), ('adhkar.html', 'أذكار الصباح', 'sunrise'), ('calendar.html', 'التقويم التدريبي', 'calendar-days'), ('timeline.html', 'الخط الزمني', 'clock'), ('#contact', 'تواصل معنا', 'mail')]
 
 def page(fn, title, body, lead=None, crumb=True, scripts=''):
     MAIN = ['index.html', 'programs.html', 'forms.html', 'calendar.html', 'timeline.html']
@@ -17,7 +17,7 @@ def page(fn, title, body, lead=None, crumb=True, scripts=''):
     head = '' if not crumb else f'''<div class="phead"><div class="wrap"><nav class="crumb" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a><span>/</span><span>{title}</span></nav><h1>{title}</h1></div></div>'''
     return f'''<!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} | مَعين — وحدة الخدمات الإرشادية</title><link rel="stylesheet" href="assets/site.css?v=49"><link rel="icon" href="assets/icons/icon-192.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0B3345"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="مَعين"><link rel="apple-touch-icon" href="assets/icons/icon-180.png"><script>if('serviceWorker' in navigator && location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{{}}));</script><script>(function(){{if(!/(github\\.io|pages\\.dev)$/.test(location.hostname))return;var s=document.createElement('script');s.async=1;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://maeen-tvtc.goatcounter.com/count');document.head.appendChild(s);document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[download]');if(!a)return;var n=a.getAttribute('download')||a.textContent.trim();if(window.goatcounter&&goatcounter.count)goatcounter.count({{path:'تحميل/'+n,title:'تحميل: '+n,event:true}});}},true);}})();</script></head>
+<title>{title} | مَعين — وحدة الخدمات الإرشادية</title><link rel="stylesheet" href="assets/site.css?v=52"><link rel="icon" href="assets/icons/icon-192.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0B3345"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="مَعين"><link rel="apple-touch-icon" href="assets/icons/icon-180.png"><script>if('serviceWorker' in navigator && location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{{}}));</script><script>(function(){{if(!/(github\\.io|pages\\.dev)$/.test(location.hostname))return;var s=document.createElement('script');s.async=1;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://maeen-tvtc.goatcounter.com/count');document.head.appendChild(s);document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[download]');if(!a)return;var n=a.getAttribute('download')||a.textContent.trim();if(window.goatcounter&&goatcounter.count)goatcounter.count({{path:'تحميل/'+n,title:'تحميل: '+n,event:true}});}},true);}})();</script></head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <div class="top"><div class="wrap"><span>منصة مَعين · وحدة الخدمات الإرشادية</span><span class="tr"><span id="hdate"></span><span class="by">© عبدالرحمن الحمودي</span></span></div></div>
@@ -35,7 +35,7 @@ def page(fn, title, body, lead=None, crumb=True, scripts=''):
  <a href="mailto:a.alhomodi@tvtc.gov.sa">{ic('mail',18)}<bdi dir="ltr">a.alhomodi@tvtc.gov.sa</bdi></a></div>
  <div class="fcol"><h2>الخصوصية</h2><p>جميع البيانات في خصوصية وسرية تامة، تبقى في جهازك ولا يتم تخزينها أو إرسالها لأي مكان.</p></div>
 </div><div class="fbar"><div class="wrap"><span>© عبدالرحمن الحمودي</span><span>جميع الحقوق محفوظة</span></div></div></footer>
-<script src="assets/data.js?v=10"></script><script src="assets/slides.js?v=6"></script><script src="assets/site.js?v=32"></script>{scripts}
+<script src="assets/data.js?v=10"></script><script src="assets/slides.js?v=6"></script><script src="assets/site.js?v=35"></script>{scripts}
 </body></html>'''
 
 W = {}
@@ -45,7 +45,8 @@ cards = [('programs.html', 'presentation', 'البرامج الإرشادية', 
          ('forms.html', 'file-text', 'النماذج الإرشادية', 'نماذج سرية وخاصة، تُعبّأ وتُطبع، ولا تُحفظ إلا في جهازك.', '18 نموذج'),
          ('reports.html', 'file-chart-column', 'إعداد التقارير', 'أدخل بيانات البرنامج وارفع الصور، ويُخرج لك تقريرًا بشرائح احترافية.', 'تلقائي'),
          ('library.html', 'images', 'مكتبة صوري', 'احفظ صور تنفيذ كل برنامج أولاً بأول، وتلقاها جاهزة في التقرير الختامي.', 'في جهازك'),
-         ('videos.html', 'circle-play', 'المنصة الرقمية', 'مكتبة مقاطع مرئية توعوية مرتبطة ببرامج الوحدة.', 'مرئيات')]
+         ('videos.html', 'circle-play', 'المنصة الرقمية', 'مكتبة مقاطع مرئية توعوية مرتبطة ببرامج الوحدة.', 'مرئيات'),
+         ('adhkar.html', 'sunrise', 'أذكار الصباح', 'أذكار الصباح تبدأ بها يومك', 'يومي')]
 home = f'''<section class="hero"><div class="wrap">
  <div class="htxt"><div class="greet" id="greet" hidden><span class="sun" aria-hidden="true"></span><b></b><span class="gt"></span></div><div class="shift" id="shift" hidden><div class="sh-t"><span class="sh-l">المتبقي على الانصراف</span><span class="sh-c" dir="ltr"><span><b id="shH">00</b><i>ساعة</i></span><em>:</em><span><b id="shM">00</b><i>دقيقة</i></span><em>:</em><span><b id="shS">00</b><i>ثانية</i></span></span></div><div class="sh-b"><span id="shB"></span></div></div><h1>منصة مَعين</h1>
  <p>دليل شامل لمشرف وحدة الخدمات الإرشادية</p>
@@ -63,7 +64,7 @@ home = f'''<section class="hero"><div class="wrap">
   <path d="M246 136 C 250 214 202 250 160 250" fill="none" stroke="#E8C27A" stroke-width="16" stroke-linecap="round"/>
  </svg><div class="hwm"><b>مَعين</b><span>وحدة الخدمات الإرشادية</span></div></div>
 </div></section><section class="wk3" id="word" hidden><div class="in"><span class="t"><span class="wt">همسة إرشادية</span><em class="wn" hidden></em></span><p class="wx"></p><span class="s"><i class="wi"></i><span><b class="wa"></b><small class="wr"></small><small class="wo"></small></span></span><div class="ar">هل لديك كلمة لزملائك؟ <button type="button" class="lnk" id="shareW">شارك كلمتك</button></div></div></section>
-<div class="wdlg" id="wdlg" hidden><form class="wf" id="wform"><h3>شارك كلمة مع زملائك</h3><p class="wh">تصل كلمتك إلى مشرف المنصة، وقد تُنشر في الصفحة الرئيسية باسمك.</p>
+<div class="wdlg" id="wdlg" hidden><form class="wf" id="wform"><div class="wtop"><h3>شارك كلمة مع زملائك</h3><button type="button" class="wx2" id="wx2" aria-label="إغلاق">✕</button></div><p class="wh">تصل كلمتك إلى مشرف المنصة، وقد تُنشر في الصفحة الرئيسية باسمك.</p>
 <label>كلمتك<textarea name="text" rows="4" maxlength="600" required placeholder="نصيحة مهنية، تجربة، أو كلمة تحفيزية للزملاء المشرفين"></textarea></label>
 <div class="w2"><label>الاسم<input name="name" maxlength="60" required></label><label>الصفة<input name="role" maxlength="80" value="مشرف وحدة الخدمات الإرشادية"></label></div>
 <label>المنشأة<input name="org" maxlength="100"></label><div class="wph"><span class="pv" id="wpv"></span><label class="pb">صورتك (اختياري)<input type="file" accept="image/*" id="wpf" hidden></label><button type="button" class="lnk" id="wpx" hidden>إزالة</button></div><label>للتواصل (اختياري)<input name="contact" maxlength="80" placeholder="جوال أو بريد"></label>
