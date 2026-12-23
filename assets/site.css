@@ -386,3 +386,9 @@ body.wlock{overflow:hidden}
 .lgh{grid-column:1/-1;margin:14px 0 0;font-size:16px;color:var(--navy);display:flex;align-items:center;gap:8px}.lgh small{font-size:12px;background:var(--tint);color:var(--teal-d);border-radius:999px;padding:1px 9px}
 .lks{width:100%;border:0;border-top:1px solid var(--line);padding:7px 10px;font:inherit;font-size:13px;background:#F7FBFC;color:var(--navy)}
 @media(max-width:760px){.ladd{width:100%}.lk{flex:1}.lk select{min-width:0;width:100%}}
+/* جداول مضبوطة على المحتوى */
+@media(min-width:761px){.ctbl{width:auto;max-width:100%}.ctbl th,.ctbl td{padding-left:16px;padding-right:16px}.ctbl td bdi{white-space:nowrap}}
+.ctbl.tl td:nth-child(n+3),.ctbl.tl th:nth-child(n+3){white-space:nowrap}.ctbl.tl td:first-child{text-align:center;width:1%}
+@media(max-width:760px){.ctbl.tl td:nth-child(n+3){white-space:normal}}
+@media(min-width:761px){.ctbl.tl td:nth-child(2){max-width:460px;min-width:300px}.ctbl.tl{min-width:0}}
+@media(min-width:761px){.ctbl.tl{max-width:900px}}
