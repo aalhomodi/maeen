@@ -31,6 +31,13 @@ code{display:block;direction:ltr;text-align:left;background:#0B3345;color:#E9C77
 .sw{position:relative;display:inline-block!important;width:52px;height:30px;margin:0!important;flex:none}.sw input{opacity:0;width:0;height:0}.sw span{position:absolute;inset:0;background:#CFDDE3;border-radius:30px;transition:.2s;cursor:pointer}.sw span:before{content:"";position:absolute;width:24px;height:24px;top:3px;right:3px;background:#fff;border-radius:50%;transition:.2s}.sw input:checked+span{background:#1B8FA3}.sw input:checked+span:before{transform:translateX(-22px)}
 details summary{cursor:pointer;color:#1B8FA3;font-weight:700;margin-top:6px}.pi{display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid #E1E8EC;padding:10px 0;font-size:14px}.pi p{margin:0;flex:1;line-height:1.6;color:#0B3345}.pi small{display:block;color:#5B6B75}.pi button{flex:none;padding:6px 12px;font-size:13px}
 .gr{display:flex;gap:8px;margin-bottom:8px}.gr input{margin:0}.gr button{flex:none;padding:0 12px}
+.sth{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.sth h2{margin:0}
+#stP{display:flex;gap:4px;background:#EEF4F5;border-radius:10px;padding:3px}#stP button{white-space:nowrap;font:inherit;font-size:12.5px;border:0;background:none;padding:6px 10px;border-radius:8px;cursor:pointer;color:#0B3345}#stP button.on{background:#0B3345;color:#fff}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}.kp div{background:#F4F8F9;border-radius:12px;padding:12px}.kp small{display:block;font-size:12px;color:#5B6B75}.kp b{font-size:24px;color:#0B3345}
+.ch{display:flex;align-items:flex-end;gap:3px;height:130px;border-bottom:1px solid #E3EAED;margin-bottom:4px;direction:ltr}.ch i{flex:1;background:#1B8FA3;border-radius:4px 4px 0 0;min-height:2px;position:relative}.ch i:hover{background:#C9962E}
+.chl{display:flex;justify-content:space-between;font-size:11px;color:#8A9AA3;margin-bottom:18px;direction:ltr}
+.sl3 h3{font-size:14px;color:#0B3345;margin:16px 0 8px}.br{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:13.5px;margin-bottom:8px}.br span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.br b{font-size:13px;color:#0B3345}.br em{display:flex;direction:rtl;grid-column:1/-1;height:6px;background:#EEF4F5;border-radius:6px;overflow:hidden}.br em i{display:block;height:100%;background:#C9962E;border-radius:6px}
+.stn{font-size:11.5px;color:#8A9AA3;margin-top:12px}
 [hidden]{display:none!important}
 </style></head><body>
 <header><div><b>لوحة تحكم مَعين</b><small>صفحة خاصة. لا تشارك رابطها.</small></div><span class="hb"><button id="rf" hidden aria-label="تحديث">⟳ تحديث</button><button id="out" hidden>خروج</button></span></header>
@@ -42,6 +49,7 @@ details summary{cursor:pointer;color:#1B8FA3;font-weight:700;margin-top:6px}.pi{
  <button role="tab" data-t="word" aria-selected="true">الهمسة</button>
  <button role="tab" data-t="inbox" aria-selected="false">الواردة <span class="bd" id="ib" hidden></span></button>
  <button role="tab" data-t="greet" aria-selected="false">التحية</button>
+ <button role="tab" data-t="stats" aria-selected="false">الزيارات</button>
  <button role="tab" data-t="push" aria-selected="false">الإشعارات</button>
  <button role="tab" data-t="more" aria-selected="false">المزيد</button>
 </div>
@@ -72,6 +80,11 @@ details summary{cursor:pointer;color:#1B8FA3;font-weight:700;margin-top:6px}.pi{
 
 <div data-p="inbox" hidden><div class="card"><h2>الكلمات الواردة من الزملاء</h2><div id="list"><div class="empty">…</div></div></div></div>
 
+<div data-p="stats" hidden>
+ <div class="card"><div class="sth"><h2>زيارات المنصة</h2><div class="seg" id="stP"><button type="button" data-d="1">اليوم</button><button type="button" data-d="7" class="on">أسبوع</button><button type="button" data-d="30">شهر</button><button type="button" data-d="90">3 أشهر</button></div></div>
+  <div id="stBody"><p class="msg">…</p></div>
+ </div>
+</div>
 <div data-p="greet" hidden>
  <div class="card"><h2>عبارات التحية</h2><p style="margin:-4px 0 12px;font-size:13px;color:#5B6B75">تظهر بجانب «صباح الخير / مساء الخير» أعلى الصفحة الرئيسية، وتتغير كل يوم.</p>
   <label>عبارة يوم الأحد<input id="gSun" maxlength="160"></label>
@@ -225,9 +238,34 @@ $('gAdd').onclick = () => gRow('').focus();
 $('gSave').onclick = async () => { const m = $('gm'); try { await api('api/greet', { daily: [...$('gList').querySelectorAll('input')].map(i => i.value.trim()).filter(Boolean), sun: $('gSun').value, thu: $('gThu').value, fri: $('gFri').value }); m.textContent = 'حُفظت العبارات ✓ تظهر في الموقع خلال دقائق.'; } catch (e) { m.textContent = e.message; } };
 $('gReset').onclick = async () => { if (!confirm('استعادة العبارات الأصلية؟')) return; await api('api/greet', { reset: 1 }); gFill(GD); $('gm').textContent = 'رجعت العبارات الأصلية ✓'; };
 
+const esc = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// ---- visits
+const PGN = { '': 'الرئيسية', index: 'الرئيسية', programs: 'البرامج الإرشادية', forms: 'النماذج الإرشادية', posters: 'المنشورات', messages: 'الرسائل التوعوية', reports: 'التقارير', report: 'إعداد التقرير', library: 'مكتبة صوري', videos: 'المنصة الرقمية', calendar: 'التقويم التدريبي', timeline: 'الخطة الزمنية', adhkar: 'أذكار الصباح', view: 'عرض برنامج' };
+const pgName = p => { const k = String(p || '').replace(/^\/+/, '').replace(/\.html.*$/, '').replace(/\/$/, ''); if (PGN[k] !== undefined) return PGN[k]; if (/^forms\/\d+/.test(k)) return 'نموذج ' + k.split('/')[1]; return k || 'الرئيسية'; };
+const DEV = k => /phone/i.test(k) && !/tablet/i.test(k) ? 'جوال' : /tablet|large phone/i.test(k) ? 'جوال كبير / جهاز لوحي' : /computer|monitor|laptop/i.test(k) ? 'كمبيوتر' : 'غير معروف';
+const CTR = { 'Saudi Arabia': 'السعودية', 'United Arab Emirates': 'الإمارات', Kuwait: 'الكويت', Bahrain: 'البحرين', Qatar: 'قطر', Oman: 'عُمان', Egypt: 'مصر', Jordan: 'الأردن', 'United States': 'الولايات المتحدة' };
+const nf = n => Number(n || 0).toLocaleString('ar-SA');
+const bars = (rows, tot) => rows.map(r => `<div class="br"><span>${esc(r.k)}</span><b>${nf(r.n)}</b><em><i style="width:${tot ? Math.max(3, Math.round(r.n / tot * 100)) : 0}%"></i></em></div>`).join('');
+let stD = 7;
+async function loadStats(fresh) { const b = $('stBody'); b.innerHTML = '<p class="msg">جارٍ جلب الأرقام…</p>';
+  try { const d = await api('api/stats', { days: stD, fresh: fresh ? 1 : 0 });
+    const days = d.daily || [], mx = Math.max(1, ...days.map(x => x.n)), avg = days.length ? Math.round(d.total / days.length) : 0;
+    const dev = {}; (d.sizes || []).forEach(x => { const k = DEV(x.k); dev[k] = (dev[k] || 0) + x.n; }); const devT = Object.values(dev).reduce((a, c) => a + c, 0);
+    const devR = Object.entries(dev).sort((a, c) => c[1] - a[1]).map(([k, n]) => ({ k, n }));
+    const pg = {}; (d.pages || []).forEach(x => { const k = pgName(x.p); pg[k] = (pg[k] || 0) + x.n; }); const pgR = Object.entries(pg).sort((a, c) => c[1] - a[1]).slice(0, 8).map(([k, n]) => ({ k, n }));
+    const lcT = (d.locs || []).reduce((a, c) => a + c.n, 0), rfT = (d.refs || []).reduce((a, c) => a + c.n, 0);
+    const mob = devT ? Math.round(((dev['جوال'] || 0) + (dev['جوال كبير / جهاز لوحي'] || 0)) / devT * 100) : 0;
+    b.innerHTML = `<div class="kp"><div><small>الزيارات</small><b>${nf(d.total)}</b></div><div><small>${stD === 1 ? 'آخر 24 ساعة' : 'المعدل اليومي'}</small><b>${nf(stD === 1 ? d.total : avg)}</b></div><div><small>من الجوال</small><b>${nf(mob)}٪</b></div></div>`
+      + (days.length > 1 ? `<div class="ch">${days.map(x => `<i style="height:${Math.round(x.n / mx * 100)}%" title="${x.d}: ${x.n}"></i>`).join('')}</div><div class="chl"><span>${days[0].d}</span><span>${days[days.length - 1].d}</span></div>` : '')
+      + `<div class="sl3"><h3>أكثر الصفحات زيارة</h3>${bars(pgR, d.total) || '<p class="msg">لا يوجد</p>'}<h3>الأجهزة</h3>${bars(devR, devT)}${(d.refs || []).length ? `<h3>مصادر الزيارات</h3>${bars(d.refs, rfT)}` : ''}</div>`
+      + `<p class="stn">آخر تحديث: ${new Date(d.at).toLocaleTimeString('ar-SA', { hour: 'numeric', minute: '2-digit' })} · تتحدّث الأرقام كل 10 دقائق</p>`;
+  } catch (e) { b.innerHTML = `<p class="msg">${e.message === 'notoken' ? 'الإحصائيات غير مفعّلة بعد. أضف مفتاح GoatCounter في إعدادات Cloudflare باسم GOATCOUNTER_TOKEN.' : esc(e.message)}</p>`; } }
+$('stP').onclick = e => { const x = e.target.closest('button'); if (!x) return; stD = +x.dataset.d; $('stP').querySelectorAll('button').forEach(y => y.classList.toggle('on', y === x)); loadStats(); };
+document.querySelector('.tabs button[data-t=stats]').addEventListener('click', () => { if (!$('stBody').dataset.l) { $('stBody').dataset.l = 1; loadStats(); } });
+
 $('gen').onclick = async () => { const kp = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign']); const enc = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   $('keys').innerHTML = `<p>VAPID_PUBLIC</p><code>${enc(await crypto.subtle.exportKey('raw', kp.publicKey))}</code><p>VAPID_PRIVATE</p><code>${(await crypto.subtle.exportKey('jwk', kp.privateKey)).d}</code>`; };
 </script>
 <script>
-$('rf').onclick = async () => { const b = $('rf'); b.classList.add('spin'); b.textContent = '… جارٍ التحديث'; try { const j = await api('api/send', { count: 1 }); $('sc').textContent = j.count; await Promise.allSettled([loadWord(), loadInbox(), loadPool(), loadGreet(), alrState()]); b.textContent = '✓ تم التحديث'; } catch (e) { location.reload(); } setTimeout(() => { b.textContent = '⟳ تحديث'; b.classList.remove('spin'); }, 1200); };
+$('rf').onclick = async () => { const b = $('rf'); b.classList.add('spin'); b.textContent = '… جارٍ التحديث'; try { const j = await api('api/send', { count: 1 }); $('sc').textContent = j.count; await Promise.allSettled([loadWord(), loadInbox(), loadPool(), loadGreet(), alrState(), $('stBody').dataset.l ? loadStats(true) : 0]); b.textContent = '✓ تم التحديث'; } catch (e) { location.reload(); } setTimeout(() => { b.textContent = '⟳ تحديث'; b.classList.remove('spin'); }, 1200); };
 </script></body></html>

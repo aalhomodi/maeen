@@ -40,6 +40,7 @@ h3{font-size:15px;margin:18px 0 8px;color:var(--navy);border-inline-start:3px so
 .lpk .g{padding:14px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
 .lpk label{position:relative;cursor:pointer;border-radius:8px;overflow:hidden;border:2px solid transparent}.lpk label:has(input:checked){border-color:#1B8FA3}
 .lpk img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.lpk input{position:absolute;top:6px;left:6px;width:20px;height:20px;accent-color:#1B8FA3}
+.lpk .fk{display:flex;flex-wrap:wrap;gap:6px;padding:10px 18px 0}.lpk .fk:empty{display:none}.lpk .fk button{font:inherit;font-size:13px;border:1px solid #CFDCE1;background:#fff;border-radius:999px;padding:5px 14px;cursor:pointer}.lpk .fk button.on{background:#0B3345;color:#fff;border-color:#0B3345}.lpk .g h4{grid-column:1/-1;margin:6px 0 0;font-size:14px;color:#0B3345}
 .lpk .e{padding:30px 18px;text-align:center;color:#5B6B75;line-height:1.8}
 .lpk .f{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:12px 18px;border-top:1px solid #E3EAED}.lpk .f span{font-size:13px;color:#5B6B75}
 .lpk .f button{font:inherit;border-radius:8px;padding:8px 16px;cursor:pointer;border:1px solid #CFDCE1;background:#fff}.lpk .f .ok{background:#1B8FA3;color:#fff;border-color:#1B8FA3}
@@ -398,7 +399,7 @@ h3{font-size:15px;margin:18px 0 8px;color:var(--navy);border-inline-start:3px so
   <label class="fl"><span>آلية التنفيذ (خطوة في كل سطر)</span><textarea id="steps" rows="4"></textarea></label>
   <label class="fl"><span>إحصائية إضافية (اختياري) — بند في كل سطر، مثل: قسم الحاسب: 12</span><textarea id="stats" rows="3"></textarea></label>
   <h3>صور البرنامج</h3>
-  <div class="upr"><label class="up">+ إضافة صور<input type="file" id="pFiles" accept="image/*" multiple></label><button type="button" class="up lib" id="pLib">من مكتبة صوري</button></div>
+  <div class="upr"><label class="up">+ إضافة صور<input type="file" id="pFiles" accept="image/*" multiple></label><button type="button" class="up lib" id="pLib">استيراد من مكتبة صوري</button></div>
   <p class="cnt" id="pCnt"></p><div class="thumbs" id="pThumbs"></div>
   <h3>الختام</h3>
   <textarea id="str" hidden></textarea><textarea id="chal" hidden></textarea><textarea id="recs" hidden></textarea>
@@ -535,7 +536,7 @@ function prgHtml(p, i) {
   ${p.name === '__o' ? `<label class="fl"><span>اكتب اسم البرنامج</span><input data-f="other" value="${esc(p.other)}"></label>` : ''}
   <div class="two"><label class="fl"><span>التاريخ</span><input data-f="date" value="${esc(p.date)}"></label><label class="fl"><span>المستفيدون</span><input data-f="att" inputmode="numeric" value="${esc(p.att)}"></label></div>
   <label class="fl"><span>نبذة</span><textarea data-f="desc" rows="2">${esc(p.desc)}</textarea></label>
-  <div class="upr"><label class="up">+ صور البرنامج<input type="file" data-up="${i}" accept="image/*" multiple></label><button type="button" class="up lib" data-lib="${i}">من مكتبة صوري</button></div>
+  <div class="upr"><label class="up">+ صور البرنامج<input type="file" data-up="${i}" accept="image/*" multiple></label><button type="button" class="up lib" data-lib="${i}">استيراد من مكتبة صوري</button></div>
   <p class="cnt">${p.ph.length} صورة</p><div class="thumbs" data-th="${i}"></div></div>`;
 }
 function drawPrgs() {
@@ -555,7 +556,13 @@ $('prgs').addEventListener('click', e => { if (e.target.dataset.rm != null) { if
 async function openLib(nm, arr, done) { if (!window.MLIB) return;
   const a = await MLIB.list(MLIB.slugOf(nm)).catch(() => []), w = $('lpk'), g = w.querySelector('.g'), have = new Set(arr.map(x => x.src));
   w.querySelector('h3').textContent = 'من مكتبة صوري: ' + (nm || 'برنامج');
-  g.innerHTML = a.length ? a.map((x, k) => `<label><img src="${x.src}" alt=""><input type="checkbox" value="${k}"${have.has(x.src) ? ' checked disabled' : ''}></label>`).join('') : '<p class="e">ما فيه صور لهذا البرنامج في مكتبتك.<br>أضفها من صفحة «مكتبة صوري» في المنصة.</p>';
+  const KS = MLIB.KINDS || [], kOf = x => KS.includes(x.k) ? x.k : 'أخرى', ks = KS.filter(k => a.some(x => kOf(x) === k)); let fk = '';
+  const fl = w.querySelector('.fk');
+  const paint = () => { fl.innerHTML = ks.length > 1 ? [['', 'الكل']].concat(ks.map(k => [k, k])).map(([v, t]) => `<button type="button" data-k="${v}"${v === fk ? ' class="on"' : ''}>${t}</button>`).join('') : '';
+    const sel = new Set([...g.querySelectorAll('input:checked:not(:disabled)')].map(c => c.value));
+    g.innerHTML = a.length ? ks.filter(k => !fk || k === fk).map(k => `<h4>${k}</h4>` + a.map((x, i) => [x, i]).filter(([x]) => kOf(x) === k).map(([x, i]) => `<label><img src="${x.src}" alt=""><input type="checkbox" value="${i}"${have.has(x.src) ? ' checked disabled' : sel.has(String(i)) ? ' checked' : ''}></label>`).join('')).join('') : '<p class="e">ما فيه صور لهذا البرنامج في مكتبتك.<br>أضفها من صفحة «مكتبة صوري» في المنصة.</p>'; };
+  fl.onclick = e => { const b = e.target.closest('button'); if (!b) return; fk = b.dataset.k; paint(); upd(); };
+  paint();
   const upd = () => w.querySelector('.f span').textContent = g.querySelectorAll('input:checked:not(:disabled)').length + ' صورة محددة'; g.onchange = upd; upd();
   w.querySelector('.all').onclick = () => { g.querySelectorAll('input:not(:disabled)').forEach(c => c.checked = true); upd(); };
   w.querySelector('.ok').onclick = () => { g.querySelectorAll('input:checked:not(:disabled)').forEach(c => { const x = a[+c.value]; arr.push({ src: x.src, cap: x.cap || '' }); }); w.hidden = true; done(); };
@@ -763,7 +770,7 @@ document.body.classList.add('mv-fill');
 defaults(); refreshAll();
 if (new URLSearchParams(location.search).get('m') === 'f') document.querySelector('.tabs button[data-m=f]').click();
 </script>
-<div class="lpk" id="lpk" hidden><div><h3></h3><div class="g"></div><div class="f"><span></span><div><button type="button" class="all">تحديد الكل</button> <button type="button" onclick="document.getElementById('lpk').hidden=true">إلغاء</button> <button type="button" class="ok">إضافة للتقرير</button></div></div></div></div>
-<script src="assets/lib/photos.js?v=2"></script>
+<div class="lpk" id="lpk" hidden><div><h3></h3><div class="fk"></div><div class="g"></div><div class="f"><span></span><div><button type="button" class="all">تحديد الكل</button> <button type="button" onclick="document.getElementById('lpk').hidden=true">إلغاء</button> <button type="button" class="ok">إضافة للتقرير</button></div></div></div></div>
+<script src="assets/lib/photos.js?v=3"></script>
 </body>
 </html>
