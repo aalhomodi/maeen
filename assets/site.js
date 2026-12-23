@@ -208,11 +208,13 @@ if (document.getElementById('msgs')) {
   const days = n => n === 0 ? 'اليوم' : n === 1 ? 'يوم' : n === 2 ? 'يومين' : n <= 10 ? n + ' أيام' : n + ' يوم';
   const bd = td => { const b = td && td.querySelector('bdi'); return b ? b.textContent.trim() : null; };
   const peer = {}; tb.querySelectorAll('tr').forEach(tr => { const td = tr.children; if (td.length < 5) return; const a = bd(td[3]), z = bd(td[4]); if (a && z && (!peer[z] || a < peer[z])) peer[z] = a; });
+  const cnt = {}; tb.querySelectorAll('tr').forEach(tr => { const a = bd(tr.children[3]); if (a && !tr.children[3].hasAttribute('colspan')) cnt[a] = (cnt[a] || 0) + 1; });
+  const mode = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0];
   tb.querySelectorAll('tr').forEach(tr => { const td = tr.children; if (td.length < 4) return;
     const single = td[3].hasAttribute('colspan'), eh = bd(single ? td[3] : td[4]), sh = single ? null : (bd(td[3]) || peer[eh]), s = off(sh), e = off(eh); if (e == null) return;
     let c, t, sub = '';
-    if (single) { if (e > 0) { c = 'soon'; t = 'لم يحن موعده'; sub = 'بعد ' + days(e); } else if (e === 0) { c = 'run'; t = 'اليوم'; } else { c = 'done'; t = 'تم'; sub = 'منذ ' + days(-e); } }
-    else if (s != null && s > 0) { c = 'soon'; t = 'تبدأ بعد ' + days(s); }
+    if (single) { if (e > 0) { c = 'soon2'; t = 'بعد ' + days(e); } else if (e === 0) { c = 'run'; t = 'اليوم'; } else { c = 'done'; t = 'تم'; sub = 'منذ ' + days(-e); } }
+    else if (s != null && s > 0) { c = sh === mode ? 'soon' : 'soon2'; t = 'بعد ' + days(s); }
     else if (e >= 0) { c = 'run'; t = 'جارية'; sub = e === 0 ? 'اليوم آخر يوم' : 'يتبقى ' + days(e + 1); }
     else { c = 'done'; t = 'انتهت'; sub = 'منذ ' + days(-e); }
     if (c === 'done') tr.classList.add('isdone');

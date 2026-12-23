@@ -6,7 +6,7 @@ export async function onRequestPost({ request, env }) {
   if (!(await isAdmin(q.password, env))) return J({ error: 'كلمة السر غير صحيحة' }, 401);
   if (!env.GOATCOUNTER_TOKEN) return J({ error: 'notoken' }, 503);
   const days = [1, 7, 30, 90].includes(+q.days) ? +q.days : 7;
-  const ck = 'st2:' + days;
+  const ck = 'st3:' + days;
   if (env.SUBS && !q.fresh) { const c = await env.SUBS.get(ck); if (c) return J(JSON.parse(c)); }
   const end = new Date(), start = new Date(end - days * 864e5);
   const qs = `start=${encodeURIComponent(start.toISOString().slice(0, 19) + 'Z')}&end=${encodeURIComponent(end.toISOString().slice(0, 19) + 'Z')}`;

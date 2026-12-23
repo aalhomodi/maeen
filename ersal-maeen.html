@@ -242,7 +242,7 @@ const esc = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&': '&am
 // ---- visits
 const PGN = { '': 'الرئيسية', index: 'الرئيسية', programs: 'البرامج الإرشادية', forms: 'النماذج الإرشادية', posters: 'المنشورات', messages: 'الرسائل التوعوية', reports: 'التقارير', report: 'إعداد التقرير', library: 'مكتبة صوري', videos: 'المنصة الرقمية', calendar: 'التقويم التدريبي', timeline: 'الخطة الزمنية', adhkar: 'أذكار الصباح', view: 'عرض برنامج' };
 const FN = {"10": "المخالفات التي تحال للوحدة", "11": "اعتراض أو تظلم", "12": "طلبات الانسحاب والتأجيل", "13": "طلب قرض أو إعانة مالية", "14": "حصر المتدني مستواهم", "15": "كشف المتعثرين", "17": "اعتراض المتدرب على التقييم", "18": "نموذج متابعة الوحدة", "19": "خطة الوحدة الفصلية (قابلة للتعديل)", "01": "استمارة البيانات الأولية", "07": "استمارة ذوي الإعاقة", "02": "استمارة إرشاد فردي", "03": "استمارة إرشاد جمعي", "04": "دراسة حالة", "05": "متابعة متدني المستوى والمتعثر دراسيًا", "06": "المواقف الطارئة", "08": "تحويل متدرب حسب درجة المخالفة", "09": "إفادة عن حالة متدرب"};
-const pgName = p => { const k = String(p || '').replace(/^\/+/, '').replace(/\.html.*$/, '').replace(/\/$/, ''); if (PGN[k] !== undefined) return PGN[k]; if (/^forms\/\d+/.test(k)) { const n = k.split('/')[1]; return FN[n] || 'نموذج ' + n; } return k || 'الرئيسية'; };
+const pgName = (p, t) => { if (/^\/?forms\/\d+/.test(String(p || '')) && t) return String(t).replace(/\s*[|·–-]\s*مَعين.*$/, '').trim(); const k = String(p || '').replace(/^\/+/, '').replace(/\.html.*$/, '').replace(/\/$/, ''); if (PGN[k] !== undefined) return PGN[k]; if (/^forms\/\d+/.test(k)) { const n = k.split('/')[1]; return FN[n] || 'نموذج ' + n; } return k || 'الرئيسية'; };
 const DEV = k => /phone/i.test(k) && !/tablet/i.test(k) ? 'جوال' : /tablet|large phone/i.test(k) ? 'جوال كبير / جهاز لوحي' : /computer|monitor|laptop/i.test(k) ? 'كمبيوتر' : 'كمبيوتر';
 const CTR = { 'Saudi Arabia': 'السعودية', 'United Arab Emirates': 'الإمارات', Kuwait: 'الكويت', Bahrain: 'البحرين', Qatar: 'قطر', Oman: 'عُمان', Egypt: 'مصر', Jordan: 'الأردن', 'United States': 'الولايات المتحدة' };
 const nf = n => Number(n || 0).toLocaleString('ar-SA');
@@ -253,7 +253,7 @@ async function loadStats(fresh) { const b = $('stBody'); b.innerHTML = '<p class
     const days = d.daily || [], mx = Math.max(1, ...days.map(x => x.n)), avg = days.length ? Math.round(d.total / days.length) : 0;
     const dev = {}; (d.sizes || []).forEach(x => { const k = DEV(x.k); dev[k] = (dev[k] || 0) + x.n; }); const devT = Object.values(dev).reduce((a, c) => a + c, 0);
     const devR = Object.entries(dev).sort((a, c) => c[1] - a[1]).map(([k, n]) => ({ k, n }));
-    const pg = {}; (d.pages || []).forEach(x => { const k = pgName(x.p); pg[k] = (pg[k] || 0) + x.n; }); const pgR = Object.entries(pg).sort((a, c) => c[1] - a[1]).slice(0, 8).map(([k, n]) => ({ k, n }));
+    const pg = {}; (d.pages || []).forEach(x => { const k = pgName(x.p, x.t); pg[k] = (pg[k] || 0) + x.n; }); const pgR = Object.entries(pg).sort((a, c) => c[1] - a[1]).slice(0, 8).map(([k, n]) => ({ k, n }));
     const lcT = (d.locs || []).reduce((a, c) => a + c.n, 0), rfT = (d.refs || []).reduce((a, c) => a + c.n, 0);
     const mob = devT ? Math.round(((dev['جوال'] || 0) + (dev['جوال كبير / جهاز لوحي'] || 0)) / devT * 100) : 0;
     b.innerHTML = `<div class="kp"><div><small>الزيارات</small><b>${nf(d.total)}</b></div><div><small>${stD === 1 ? 'آخر 24 ساعة' : 'المعدل اليومي'}</small><b>${nf(stD === 1 ? d.total : avg)}</b></div><div><small>من الجوال</small><b>${nf(mob)}٪</b></div></div>`
