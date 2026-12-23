@@ -197,6 +197,28 @@ if (document.getElementById('msgs')) {
   show(DECKS[0][2]);
 }
 
+// ===== حالة إجراءات الخط الزمني (تتحدّث حسب تاريخ اليوم) =====
+(function () {
+  const tb = document.querySelector('.ctbl.tl tbody'); if (!tb) return;
+  let fmt; try { fmt = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { timeZone: 'Asia/Riyadh', year: 'numeric', month: '2-digit', day: '2-digit' }); } catch (e) { return; }
+  const hk = d => { const p = {}; fmt.formatToParts(d).forEach(x => p[x.type] = x.value); return `${p.year.replace(/\D/g, '')}/${p.month}/${p.day}`; };
+  const now = new Date(), today = hk(now), map = {};
+  for (let i = -400; i <= 420; i++) { const d = new Date(now.getTime() + i * 864e5), k = hk(d); if (!(k in map)) map[k] = i; }
+  const off = h => { if (!h) return null; if (h in map) return map[h]; const [y, m, d] = h.split('/').map(Number); for (let k = 1; k < 3; k++) { const n = `${y}/${String(m).padStart(2, '0')}/${String(d - k).padStart(2, '0')}`; if (n in map) return map[n] + k; } return null; };
+  const days = n => n === 0 ? 'اليوم' : n === 1 ? 'يوم واحد' : n === 2 ? 'يومان' : n <= 10 ? n + ' أيام' : n + ' يومًا';
+  const bd = td => { const b = td && td.querySelector('bdi'); return b ? b.textContent.trim() : null; };
+  const peer = {}; tb.querySelectorAll('tr').forEach(tr => { const td = tr.children; if (td.length < 5) return; const a = bd(td[3]), z = bd(td[4]); if (a && z && (!peer[z] || a < peer[z])) peer[z] = a; });
+  tb.querySelectorAll('tr').forEach(tr => { const td = tr.children; if (td.length < 4) return;
+    const single = td[3].hasAttribute('colspan'), eh = bd(single ? td[3] : td[4]), sh = single ? null : (bd(td[3]) || peer[eh]), s = off(sh), e = off(eh); if (e == null) return;
+    let c, t, sub = '';
+    if (single) { if (e > 0) { c = 'soon'; t = 'لم يحن موعده'; sub = 'بعد ' + days(e); } else if (e === 0) { c = 'run'; t = 'اليوم'; } else { c = 'done'; t = 'تم'; sub = 'منذ ' + days(-e); } }
+    else if (s != null && s > 0) { c = 'soon'; t = 'لم تبدأ'; sub = 'تبدأ بعد ' + days(s); }
+    else if (e >= 0) { c = 'run'; t = 'جارية'; sub = e === 0 ? 'اليوم آخر يوم' : 'يتبقى ' + days(e + 1); }
+    else { c = 'done'; t = 'انتهت'; sub = 'منذ ' + days(-e); }
+    if (c === 'done') tr.classList.add('isdone');
+    const x = document.createElement('div'); x.innerHTML = `<span class="tst ts-${c}">${t}${sub ? ` <small>· ${sub}</small>` : ''}</span>`; td[1].appendChild(x.firstChild); });
+})();
+
 // ===== تنبيه «جديد» منذ آخر زيارة (يُحفظ في جهاز المستخدم فقط) =====
 (function () {
   if (typeof UPDATES === 'undefined' || !UPDATES.length) return;
