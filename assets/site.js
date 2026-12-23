@@ -165,10 +165,10 @@ if ($('cal')) {
     ['عودة القيادات الإشرافية (عمداء الكليات – مدراء المعاهد – الوكلاء – رؤساء الأقسام)', '2027-08-10'], ['عودة أعضاء هيئة التدريب', '2027-08-15'], ['بداية التدريب للعام التدريبي 1449/1450هـ', '2027-08-22']];
   const EXTRA = [['الأحد', '2026-10-25', 'لكافة مناطق المملكة'], ['الأحد', '2026-11-29', 'لكافة مناطق المملكة باستثناء مكة المكرمة والمدينة المنورة وجدة والطائف'],
     ['الخميس', '2027-01-07', 'لكافة مناطق المملكة باستثناء مكة المكرمة والمدينة المنورة وجدة والطائف'], ['الأحد', '2027-04-11', 'لكافة مناطق المملكة باستثناء مكة المكرمة والمدينة المنورة وجدة والطائف']];
-  const rng = (a, b) => b ? `<bdi dir="ltr">${hs(a)} – ${hs(b)}</bdi>` : hs(a);
-  const grng = (a, b) => b ? `<bdi dir="ltr">${gs(a)} – ${gs(b)}</bdi>` : gs(a);
+  const rng = (a, b) => b ? `من <bdi>${hs(a)}</bdi> إلى <bdi>${hs(b)}</bdi>` : hs(a);
+  const grng = (a, b) => b ? `من <bdi>${gs(a)}</bdi> إلى <bdi>${gs(b)}</bdi>` : gs(a);
   const wkRows = s => s.map(w => { const a = w.days[0].g, e = w.days[4].g, now = w.start <= today && today <= add(w.start, 6);
-    const notes = [...new Set(w.days.filter(d => NOTE[d.g]).map(d => NOTE[d.g] + ' (' + d.day + ')'))].join('، ');
+    const ng = {}; w.days.filter(d => NOTE[d.g]).forEach(d => (ng[NOTE[d.g]] = ng[NOTE[d.g]] || []).push(d.day)); const notes = Object.entries(ng).map(([k, v]) => k + ' (' + v.join(' و') + ')').join('، ');
     return `<tr class="${w.hol ? 'hol' : ''}${now ? ' now' : ''}"><td>${w.t}${now ? ' ← الحالي' : ''}</td><td class="ft">من <bdi>${hs(a)}</bdi><br>إلى <bdi>${hs(e)}</bdi></td><td class="ft">من <bdi>${gs(a)}</bdi><br>إلى <bdi>${gs(e)}</bdi></td><td>${w.tag || notes || '—'}</td></tr>`; }).join('');
   const T = rows => `<table class="ctbl sm"><thead><tr><th>الأسبوع</th><th>هجري</th><th>ميلادي</th><th>ملاحظات</th></tr></thead><tbody>${rows}</tbody></table>`;
   $('cal').innerHTML = `<div class="cpane" id="s1" hidden><h2 class="calsec">الفصل التدريبي الأول</h2>${T(wkRows(S[0]))}</div><div class="cpane" id="s2" hidden><h2 class="calsec">الفصل التدريبي الثاني</h2>${T(wkRows(S[1]))}

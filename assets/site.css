@@ -395,3 +395,22 @@ body.wlock{overflow:hidden}
 @media(min-width:761px){.ctbl{margin-left:auto;margin-right:auto}}
 .ctbl td,.ctbl td:first-child,.ctbl.tl td:nth-child(2){text-align:center!important}.ctbl th{text-align:center}
 .calsec,.tlsrc{text-align:center}
+/* الخط الزمني في الجوال: بطاقات مدمجة */
+@media(max-width:760px){
+.ctbl.tl{display:block;border:0;background:none;font-size:13px}.ctbl.tl thead{display:none}.ctbl.tl tbody{display:block}
+.ctbl.tl tr{display:grid;grid-template-columns:24px minmax(0,1fr) auto;column-gap:8px;row-gap:6px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.ctbl.tl tr:nth-child(even) td,.ctbl.tl td{background:none!important;border:0;padding:0!important;white-space:normal!important}
+.ctbl.tl td:nth-child(1){grid-row:1;grid-column:1;width:24px;height:24px;border-radius:50%;background:var(--tint)!important;color:var(--teal-d);font-size:11.5px;font-weight:700;display:grid;place-items:center}
+.ctbl.tl td:nth-child(2){grid-row:1;grid-column:2;text-align:right!important;font-weight:500;line-height:1.6;color:var(--navy)}
+.ctbl.tl td:nth-child(3){grid-row:1;grid-column:3}
+.ctbl.tl td:nth-child(4),.ctbl.tl td:nth-child(5){grid-row:2;font-size:12px;color:#5B6B75;text-align:right!important}
+.ctbl.tl td:nth-child(4){grid-column:2}.ctbl.tl td:nth-child(5){grid-column:3;text-align:left!important}
+.ctbl.tl td:nth-child(4)::before{content:"من ";color:#8A9AA3}.ctbl.tl td:nth-child(5)::before{content:"إلى ";color:#8A9AA3}
+.ctbl.tl td[colspan]{grid-column:2/4!important}.ctbl.tl td[colspan]::before{content:"الموعد: "}
+.ctbl.tl .who{font-size:11px;padding:2px 8px}
+}
+@media(max-width:380px){.ctbl.tl{font-size:12.5px}.ctbl.tl tr{padding:9px 10px}.ctbl.tl td:nth-child(4),.ctbl.tl td:nth-child(5){font-size:11.5px}}
+@media(max-width:760px){.ctbl.tl tr td:nth-child(1){background:var(--tint)!important}.ctbl.tl td.nd::before{content:""}}
+@media(min-width:761px){.ctbl.tl{max-width:1000px}#cal .ctbl{min-width:760px}#cal .ctbl td,#cal .ctbl th{padding-left:20px;padding-right:20px}}
+@media(max-width:760px){#cal .ctbl.sm{font-size:12.5px}#cal .ctbl.sm th{padding:7px 6px;font-size:12.5px}#cal .ctbl.sm td{padding:6px 7px}#cal .ctbl td.ft{font-size:12px;line-height:1.65}#cal .calsec{font-size:16px}}
+@media(max-width:380px){#cal .ctbl.sm{font-size:11.5px}#cal .ctbl td.ft{font-size:11px}#cal .ctbl.sm td{padding:5px 5px}}
