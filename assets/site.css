@@ -392,3 +392,6 @@ body.wlock{overflow:hidden}
 @media(max-width:760px){.ctbl.tl td:nth-child(n+3){white-space:normal}}
 @media(min-width:761px){.ctbl.tl td:nth-child(2){max-width:460px;min-width:300px}.ctbl.tl{min-width:0}}
 @media(min-width:761px){.ctbl.tl{max-width:900px}}
+@media(min-width:761px){.ctbl{margin-left:auto;margin-right:auto}}
+.ctbl td,.ctbl td:first-child,.ctbl.tl td:nth-child(2){text-align:center!important}.ctbl th{text-align:center}
+.calsec,.tlsrc{text-align:center}
