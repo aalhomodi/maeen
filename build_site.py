@@ -86,7 +86,7 @@ W['programs.html'] = page('programs.html', 'البرامج الإرشادية', 
 
 # ---------- posters
 W['posters.html'] = page('posters.html', 'المنشورات التوعوية', '''<section class="sec"><div class="wrap side">
-<a class="qk qpost" href="post.html">''' + ic('image-plus', 34) + '''<span><b>إعداد منشور</b><small>صمّم إعلانًا أو تنبيهًا أو دعوة أو تهنئة بقالب جاهز للنشر</small></span>''' + ic('arrow-left', 22) + '''</a>
+<a class="qk qpost" href="post.html">''' + ic('image-plus', 34) + '''<span><b>إعداد منشور</b><small>تصميم إعلان أو تنبيه أو دعوة أو تهنئة بقالب جاهز للنشر</small></span>''' + ic('arrow-left', 22) + '''</a>
 <details class="cust" id="cust"><summary>تخصيص المنشورات باسم منشأتك (اختياري)</summary>
 <p>يُضاف شريط أسفل كل منشور فيه اسم المنشأة واسم المشرف، ويُطبّق على العرض والتحميل. يُحفظ في جهازك فقط.</p>
 <div class="cg"><label><span>اسم المنشأة</span><input id="cOrg" placeholder="مثال: الكلية التقنية بـ…"></label>
