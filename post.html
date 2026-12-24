@@ -1,0 +1,110 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>إعداد منشور · مَعين</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0B3345">
+<style>
+@font-face{font-family:D;font-weight:400;font-display:swap;src:url(fonts/din-r.woff2) format('woff2')}
+@font-face{font-family:D;font-weight:500;font-display:swap;src:url(fonts/din-m.woff2) format('woff2')}
+@font-face{font-family:D;font-weight:700;font-display:swap;src:url(fonts/din-b.woff2) format('woff2')}
+*{box-sizing:border-box}body{margin:0;font-family:D,Tahoma,sans-serif;background:#EEF3F4;color:#0B3345}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px;background:#0B3345;color:#fff}
+.bar a{color:#fff;text-decoration:none;font-size:14px;border:1px solid #ffffff40;border-radius:10px;padding:7px 12px}.bar h1{margin:0;font-size:17px}
+.wrapx{display:grid;grid-template-columns:380px minmax(0,1fr);gap:20px;padding:20px;max-width:1500px;margin:auto}
+.fm{background:#fff;border-radius:16px;padding:18px;border:1px solid #E1E9EC;align-self:start;position:sticky;top:70px}
+.fm h2{font-size:15px;margin:0 0 12px}.fm label{display:block;font-size:13px;color:#5B6B75;margin:10px 0 5px}
+.fm input,.fm textarea,.fm select{width:100%;font:inherit;font-size:14px;border:1px solid #CFDCE1;border-radius:10px;padding:9px 11px;background:#fff;color:#0B3345}
+.fm textarea{min-height:70px;resize:vertical}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.seg button{font:inherit;font-size:12.5px;border:1px solid #CFDCE1;background:#fff;border-radius:10px;padding:8px 2px;cursor:pointer;color:#0B3345}.seg button.on{background:#0B3345;color:#fff;border-color:#0B3345}
+.seg.s2{grid-template-columns:1fr 1fr}
+.icg{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.icg button{aspect-ratio:1;border:1px solid #CFDCE1;background:#fff;border-radius:9px;display:grid;place-items:center;cursor:pointer;padding:0}.icg button svg{width:19px;height:19px;stroke:#0B3345}.icg button.on{background:#0B3345;border-color:#0B3345}.icg button.on svg{stroke:#fff}
+@media(max-width:420px){.icg{grid-template-columns:repeat(5,1fr)}}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.go{width:100%;margin-top:16px;font:inherit;font-weight:700;font-size:15px;background:#C9962E;color:#0B3345;border:0;border-radius:12px;padding:12px;cursor:pointer}
+.hint{font-size:12px;color:#8A9AA3;margin-top:8px;line-height:1.7}
+.stage{background:#DDE6E9;border-radius:16px;padding:16px;overflow:hidden}
+.scale{transform-origin:top right;width:1600px;height:1200px}
+/* ===== المنشور 1600x1200 على نمط منشورات الموقع ===== */
+.pt{width:1600px;height:1200px;position:relative;overflow:hidden;font-family:D,Tahoma,sans-serif;direction:rtl}
+.pt.lt{background:#fff;color:#0B3345}.pt.dk{background:radial-gradient(1200px 900px at 30% 40%,#1D6A85 0%,#0E4660 45%,#0A3348 100%);color:#fff}
+.pt .side{position:absolute;left:0;top:0;bottom:0;width:640px}
+.pt.lt .side{background:linear-gradient(160deg,#1D8FB0,#0E5675);clip-path:polygon(0 0,100% 0,82% 100%,0 100%)}
+.pt .side:after{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff22 2px,transparent 2px);background-size:34px 34px;opacity:.5}
+.pt .lg{position:absolute;top:60px;right:90px;height:120px}
+.pt.dk .lg{filter:brightness(0) invert(1)}
+.pt .tx{position:absolute;right:90px;top:250px;width:760px}
+.pt .kc{font-size:30px;font-weight:700;color:var(--ac);margin-bottom:14px}
+.pt h2{font-size:92px;line-height:1.25;margin:0 0 16px;font-weight:700}
+.pt .sb{font-size:38px;line-height:1.6;margin:0 0 34px;opacity:.85}
+.pt .it{width:760px;border-radius:26px;overflow:hidden}
+.pt.lt .it{background:#F4F8FA;border:2px solid #E3EEF2}.pt.dk .it{background:#ffffff10;border:2px solid #ffffff22}
+.pt .it:empty{display:none}
+.pt .it>div{display:flex;align-items:center;gap:20px;padding:18px 26px}
+.pt .it>div+div{border-top:2px solid #0B334512}.pt.dk .it>div+div{border-top-color:#ffffff1a}
+.pt .it .ii{width:56px;height:56px;border-radius:16px;background:var(--ac);display:grid;place-items:center;flex:none}
+.pt .it .ii svg{width:29px;height:29px;stroke:#fff}
+.pt .it small{font-size:26px;opacity:.6;width:210px;flex:none}
+.pt .it b{font-size:33px;font-weight:700;line-height:1.35;flex:1;min-width:0}
+.pt .card{position:absolute;left:150px;top:330px;width:400px;height:460px;border-radius:40px;background:#fff;box-shadow:0 40px 80px #0b334540;display:grid;place-items:center}
+.pt .card svg{width:210px;height:210px;stroke:var(--ac);stroke-width:1.6}
+.pt .card .bd{position:absolute;top:-34px;right:-30px;width:100px;height:100px;border-radius:50%;background:var(--ac);display:grid;place-items:center;box-shadow:0 12px 30px #0003}
+.pt .card .bd svg{width:52px;height:52px;stroke:#fff;stroke-width:2.4}
+.pt .sh{position:absolute;left:150px;top:830px;width:400px;height:40px;border-radius:50%;background:#0b334533;filter:blur(10px)}
+.pt .ft{position:absolute;bottom:52px;right:90px;left:90px;display:flex;justify-content:space-between;align-items:flex-end;font-size:24px;opacity:.75}
+.pt .ft b{font-weight:500}
+.pt .ft span{color:#fff;opacity:.85}.pt.lt .ft b{color:#5B6B75}
+@media(max-width:900px){.wrapx{grid-template-columns:1fr;padding:12px}.fm{position:static}}
+</style></head><body>
+<div class="bar"><h1>إعداد منشور</h1><a href="posters.html">رجوع</a></div>
+<div class="wrapx">
+<form class="fm" id="fm" onsubmit="return false">
+<h2>عبّئ البيانات، والتصميم يتحدّث مباشرة</h2>
+<label>نوع المنشور</label><div class="seg" id="ty"><button type="button" data-t="ann" class="on">إعلان</button><button type="button" data-t="alert">تنبيه</button><button type="button" data-t="inv">دعوة</button><button type="button" data-t="cong">تهنئة</button></div>
+<label>الأيقونة</label><div class="icg" id="icg"></div>
+<label>الخلفية</label><div class="seg s2" id="bg"><button type="button" data-b="lt" class="on">فاتحة</button><button type="button" data-b="dk">داكنة</button></div>
+<label>العبارة الصغيرة فوق العنوان</label><input id="kc" maxlength="40">
+<label>العنوان</label><input id="ti" maxlength="40">
+<label>سطر توضيحي</label><input id="sb" maxlength="70">
+<div class="row2"><div><label>اليوم والتاريخ</label><input id="da" maxlength="30"></div><div><label>الوقت</label><input id="tm" maxlength="24"></div></div>
+<label>المكان</label><input id="pl" maxlength="50">
+<label>اسم الكلية أو المعهد (اختياري)</label><input id="og" maxlength="60">
+<button type="button" class="go" id="dl">تحميل المنشور صورة</button>
+<p class="hint">المقاس 1600×1200 مثل منشورات المنصة. الخانة الفارغة ما تظهر في التصميم.</p>
+</form>
+<div class="stage" id="stage"><div class="scale" id="sc"><div class="pt lt" id="pt">
+ <div class="side"></div>
+ <img class="lg" src="assets/logo.png" alt="">
+ <div class="tx"><div class="kc" id="pkc"></div><h2 id="pti"></h2><p class="sb" id="psb"></p><div class="it" id="pit"></div></div>
+ <div class="sh"></div><div class="card" id="pcard"></div>
+ <div class="ft"><b id="pog"></b><span>وحدة الخدمات الإرشادية</span></div>
+</div></div></div>
+</div>
+<script>
+const LIB = {"megaphone": "<svg   xmlns=\"http://www.w3.org/2000/svg\"    viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"m3 11 18-5v12L3 14v-3z\" />  <path d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\" /></svg>", "triangle-alert": "<svg   xmlns=\"http://www.w3.org/2000/svg\"    viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" />  <path d=\"M12 9v4\" />  <path d=\"M12 17h.01\" /></svg>", "mail-open": "<svg   xmlns=\"http://www.w3.org/2000/svg\"    viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0l8 6Z\" />  <path d=\"m22 10-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 10\" /></svg>", "award": "<svg   xmlns=\"http://www.w3.org/2000/svg\"    viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\" />  <circle cx=\"12\" cy=\"8\" r=\"6\" /></svg>", "users": "<svg   xmlns=\"http://www.w3.org/2000/svg\"    viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" />  <circle cx=\"9\" cy=\"7\" r=\"4\" />  <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" />  <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" /></svg>", "presentation": "<svg   xmlns=\"http://www.w3.org/2000/svg\"    viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M2 3h20\" />  <path d=\"M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3\" />  <path d=\"m7 21 5-5 5 5\" /></svg>", "book-open": "<svg   xmlns=\"http://www.w3.org/2000/svg\"    viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M12 7v14\" />  <path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\" /></svg>", "brain": "<svg   xmlns=\"http://www.w3.org/2000/svg\"    viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z\" />  <path d=\"M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z\" />  <path d=\"M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4\" />  <path d=\"M17.599 6.5a3 3 0 0 0 .399-1.375\" />  <path d=\"M6.003 5.125A3 3 0 0 0 6.401 6.5\" />  <path d=\"M3.477 10.896a4 4 0 0 1 .585-.396\" />  <path d=\"M19.938 10.5a4 4 0 0 1 .585.396\" />  <path d=\"M6 18a4 4 0 0 1-1.967-.516\" />  <path d=\"M19.967 17.484A4 4 0 0 1 18 18\" /></svg>", "lightbulb": "<svg   xmlns=\"http://www.w3.org/2000/svg\"    viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\" />  <path d=\"M9 18h6\" />  <path d=\"M10 22h4\" /></svg>", "heart-handshake": "<svg   xmlns=\"http://www.w3.org/2000/svg\"    viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\" />  <path d=\"M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66\" />  <path d=\"m18 15-2-2\" />  <path d=\"m15 18-2-2\" /></svg>", "hand-heart": "<svg   xmlns=\"http://www.w3.org/2000/svg\"    viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16\" />  <path d=\"m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\" />  <path d=\"m2 15 6 6\" />  <path d=\"M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z\" /></svg>", "shield-check": "<svg   xmlns=\"http://www.w3.org/2000/svg\"    viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />  <path d=\"m9 12 2 2 4-4\" /></svg>", "graduation-cap": "<svg   xmlns=\"http://www.w3.org/2000/svg\"    viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\" />  <path d=\"M22 10v6\" />  <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\" /></svg>", "trophy": "<svg   xmlns=\"http://www.w3.org/2000/svg\"    viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6\" />  <path d=\"M18 9h1.5a2.5 2.5 0 0 0 0-5H18\" />  <path d=\"M4 22h16\" />  <path d=\"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22\" />  <path d=\"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22\" />  <path d=\"M18 2H6v7a6 6 0 0 0 12 0V2Z\" /></svg>", "target": "<svg   xmlns=\"http://www.w3.org/2000/svg\"    viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <circle cx=\"12\" cy=\"12\" r=\"10\" />  <circle cx=\"12\" cy=\"12\" r=\"6\" />  <circle cx=\"12\" cy=\"12\" r=\"2\" /></svg>", "calendar-check": "<svg   xmlns=\"http://www.w3.org/2000/svg\"    viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M8 2v4\" />  <path d=\"M16 2v4\" />  <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" />  <path d=\"M3 10h18\" />  <path d=\"m9 16 2 2 4-4\" /></svg>", "clipboard-list": "<svg   xmlns=\"http://www.w3.org/2000/svg\"    viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" />  <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" />  <path d=\"M12 11h4\" />  <path d=\"M12 16h4\" />  <path d=\"M8 11h.01\" />  <path d=\"M8 16h.01\" /></svg>", "message-circle": "<svg   xmlns=\"http://www.w3.org/2000/svg\"    viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\" /></svg>", "smile": "<svg   xmlns=\"http://www.w3.org/2000/svg\"    viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <circle cx=\"12\" cy=\"12\" r=\"10\" />  <path d=\"M8 14s1.5 2 4 2 4-2 4-2\" />  <line x1=\"9\" x2=\"9.01\" y1=\"9\" y2=\"9\" />  <line x1=\"15\" x2=\"15.01\" y1=\"9\" y2=\"9\" /></svg>", "sparkles": "<svg   xmlns=\"http://www.w3.org/2000/svg\"    viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\" />  <path d=\"M20 3v4\" />  <path d=\"M22 5h-4\" />  <path d=\"M4 17v2\" />  <path d=\"M5 18H3\" /></svg>"};
+const DEF = { ann: 'megaphone', alert: 'triangle-alert', inv: 'mail-open', cong: 'award' };
+const IC = {"ann": "<svg   xmlns=\"http://www.w3.org/2000/svg\"    viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"m3 11 18-5v12L3 14v-3z\" />  <path d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\" /></svg>", "alert": "<svg   xmlns=\"http://www.w3.org/2000/svg\"    viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" />  <path d=\"M12 9v4\" />  <path d=\"M12 17h.01\" /></svg>", "inv": "<svg   xmlns=\"http://www.w3.org/2000/svg\"    viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0l8 6Z\" />  <path d=\"m22 10-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 10\" /></svg>", "cong": "<svg   xmlns=\"http://www.w3.org/2000/svg\"    viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\" />  <circle cx=\"12\" cy=\"8\" r=\"6\" /></svg>", "cal": "<svg   xmlns=\"http://www.w3.org/2000/svg\"    viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M8 2v4\" />  <path d=\"M16 2v4\" />  <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" />  <path d=\"M3 10h18\" /></svg>", "clock": "<svg   xmlns=\"http://www.w3.org/2000/svg\"    viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <circle cx=\"12\" cy=\"12\" r=\"10\" />  <polyline points=\"12 6 12 12 16 14\" /></svg>", "pin": "<svg   xmlns=\"http://www.w3.org/2000/svg\"    viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" />  <circle cx=\"12\" cy=\"10\" r=\"3\" /></svg>"};
+const T = { ann: { c: '#C9962E', k: 'إعلان', ti: 'برنامج النزاهة', sb: 'لقاء توعوي عن قيم النزاهة في بيئة التدريب' }, alert: { c: '#D8574A', k: 'تنبيه مهم', ti: 'آخر موعد لإعادة القيد', sb: 'يتم التقديم عن طريق المنشأة التدريبية' }, inv: { c: '#1B8FA3', k: 'دعوة', ti: 'ورشة إدارة الضغوط', sb: 'ندعوك لحضور ورشة عملية قبل الاختبارات' }, cong: { c: '#7A5AA8', k: 'تهنئة', ti: 'مبارك التفوق', sb: 'تهنئ الوحدة المتدربين المتفوقين بتميزهم' } };
+const $ = i => document.getElementById(i); let ty = 'ann', bg = 'lt', ico = 'megaphone';
+const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function fill(t) { const d = T[t]; $('kc').value = d.k; $('ti').value = d.ti; $('sb').value = d.sb; }
+function draw() { const d = T[ty], p = $('pt'); p.className = 'pt ' + bg; p.style.setProperty('--ac', d.c);
+  $('pkc').textContent = $('kc').value; $('pti').textContent = $('ti').value; $('psb').textContent = $('sb').value; $('psb').hidden = !$('sb').value.trim();
+  $('pit').innerHTML = [['cal', 'اليوم والتاريخ', $('da').value], ['clock', 'الوقت', $('tm').value], ['pin', 'المكان', $('pl').value]].filter(x => x[2].trim()).map(x => `<div><span class="ii">${IC[x[0]]}</span><small>${x[1]}</small><b>${esc(x[2])}</b></div>`).join('');
+  $('pcard').innerHTML = LIB[ico] + `<span class="bd">${IC[ty]}</span>`; $('icg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.i === ico)); $('pog').textContent = $('og').value; fit(); }
+function fit() { const w = $('stage').clientWidth - 32, s = Math.min(1, w / 1600); $('sc').style.transform = `scale(${s})`; $('sc').style.height = (1200 * s) + 'px'; $('sc').style.width = (1600 * s) + 'px'; $('sc').style.transform = 'none'; $('pt').style.transform = `scale(${s})`; $('pt').style.transformOrigin = 'top right'; }
+$('ty').onclick = e => { const b = e.target.closest('button'); if (!b) return; ty = b.dataset.t; ico = DEF[ty]; $('ty').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); fill(ty); draw(); };
+$('bg').onclick = e => { const b = e.target.closest('button'); if (!b) return; bg = b.dataset.b; $('bg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); draw(); };
+$('fm').addEventListener('input', draw); addEventListener('resize', fit);
+try { const o = localStorage.getItem('mpost-og'); if (o) $('og').value = o; } catch (e) {}
+$('og').addEventListener('change', () => { try { localStorage.setItem('mpost-og', $('og').value); } catch (e) {} });
+const loadJS = s => new Promise((r, j) => { const x = document.createElement('script'); x.src = s; x.onload = r; x.onerror = j; document.head.appendChild(x); });
+$('dl').onclick = async () => { const b = $('dl'); b.disabled = true; b.textContent = 'جارٍ التجهيز…';
+  try { if (!window.modernScreenshot) await loadJS('assets/lib/ms.js'); await document.fonts.ready;
+    const p = $('pt'), old = p.style.transform; p.style.transform = 'none';
+    const url = await modernScreenshot.domToPng(p, { width: 1600, height: 1200, scale: 1 }); p.style.transform = old;
+    const blob = await (await fetch(url)).blob(), f = new File([blob], ($('ti').value.trim() || 'منشور') + '.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [f] }) && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({ files: [f] }); } catch (e) {} }
+    else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+  } catch (e) { alert('تعذّر التجهيز، حاول مرة ثانية.'); }
+  b.disabled = false; b.textContent = 'تحميل المنشور صورة'; };
+$('icg').innerHTML = Object.keys(LIB).map(k => `<button type="button" data-i="${k}" aria-label="أيقونة">${LIB[k]}</button>`).join('');
+$('icg').onclick = e => { const b = e.target.closest('button'); if (!b) return; ico = b.dataset.i; draw(); };
+fill(ty); draw(); document.fonts && document.fonts.ready.then(fit);
+</script></body></html>
